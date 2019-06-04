@@ -24,4 +24,4 @@ This is a list of bugs that occur in the original Duke Nukem II, but are fixed i
 
 * When music playback is disabled, the Apogee Logo movie will keep playing forever until a key is pressed, instead of moving on to the intro movie
 * Placing a Blue Guard enemy in the air will cause the game to lock up due to infinite recursion
-* The missile ![](https://www.dropbox.com/s/n4u0a8ogxgtc6ws/95_0.png?dl=0) is missing one frame of animation in its "launch" sequence when shot from the left side
+* The missile ![](https://www.dropbox.com/s/n4u0a8ogxgtc6ws/95_0.png) is missing one frame of animation in its "launch" sequence when shot from the left side
