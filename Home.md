@@ -11,7 +11,12 @@ While in game, you can:
 
 ## Differences to the original Duke Nukem II executable
 
-### Major improvements
+### Optional modern enhancements
+
+* Widescreen mode: Uses the full width of the screen to draw the world during gameplay, instead of black bars on the left/right. This alters gameplay, since some enemies can come into view sooner than intended, and hidden parts of the level can become visible.
+
+
+### Improvements
 
 * No loading screen when starting a new game/loading a saved game
 * Menus are much more responsive
