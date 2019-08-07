@@ -30,7 +30,9 @@ Many commands are displaying images or text on screen. With most commands, this 
 
 What's important to understand is how commands work with/affect the palette used to display graphics on screen. Duke Nukem II is running a 16-color VGA display mode, which means that the pixels in images don't contain color values, but indices into a palette of color values instead. The same image can appear differently depending on which palette is loaded.
 
-Two types of graphics can be displayed using DukeScript: Full-screen images (`LOADRAW` command) come with a matching palette, and will thus always appear the same. Actor-based images (`XYTEXT` command) don't have a palette associated with them, so their appearance depends on the currently active palette. Full-screen images change the palette for all subsequent actor-based images as well. If a script doesn't use full-screen images, it can use the `GETPAL` command instead to load a specific palette.
+Two types of graphics can be displayed using DukeScript:
+1. Full-screen images (`LOADRAW` command) come with a matching palette, and will thus always appear the same. 
+2. Smaller images aka sprites (`XYTEXT` command) don't have a palette associated with them, so their appearance depends on the currently active palette. Full-screen images change the palette for all subsequent sprites as well. If a script doesn't use full-screen images, it can use the `GETPAL` command instead to load a specific palette.
 
 With all of this in mind, let's have a look at some of the available commands.
 
@@ -42,13 +44,21 @@ With all of this in mind, let's have a look at some of the available commands.
 
 `LOADRAW <filename>` - loads full-screen image and palette from the given file, draws the image onto the screen (replacing anything previously visible), and sets the palette for any subsequent drawing commands.
 
-`GETPAL <filename>` - loads a palette from the given file. Any subsequent actor-based image and text drawing commands will use this palette.
+`GETPAL <filename>` - loads a palette from the given file. Any subsequent sprite and text drawing commands will use this palette.
 
-`XYTEXT <x> <y> <text_or_image_spec>` - displays text, or an actor-based image, at the position specified by `x` and `y`. The unit for positions is tiles, i.e. blocks of 8x8 pixels. Position 0,0 is at the top-left of the screen. By default, this draws the text given in the 3rd argument (rest of the line) at the specified position, but there are special "markup" bytes that make it possible to draw larger text or an image instead.
+`XYTEXT <x> <y> <text_or_image_spec>` - displays text, or a sprite, at the position specified by `x` and `y`. The unit for positions is tiles, i.e. blocks of 8x8 pixels. Position 0,0 is at the top-left of the screen. By default, this draws the text given in the 3rd argument (rest of the line) at the specified position, but there are special "markup" bytes that make it possible to draw larger text or an image instead.
 
 Large text is triggered by a character with a value >= `0xF0`. Any text following this marker byte will be drawn with a larger font, and colorized according to the low nibble of the marker byte, which is treated as an index into the color palette. E.g. a marker byte of `F5` will use the color index 5. The marker byte can occur at the beginning of the text (entire text is drawn large) or in the middle of the text (text preceding the marker byte is drawn normally, all text afterwards is drawn large). The position of the large text will be offset to the right by 2 tiles from the specified position.
 
 Drawing images/sprites is triggered by starting the text with a character value of `0xEF`. The remaining text is then interpreted as a sequence of 2 numbers. The first always has 3 digits and indicates the actor ID (index into `ACTORINFO.MNI`). The next 2 digits make up the second number, which indicates the animation frame to draw for the specified actor's sprite. There is no space between these two numbers.
+
+### Timing control commands
+
+`WAIT` - pauses script execution until the user presses any key. Animations like the news reporter's talking mouth or the spinning arrow menu selection cursor continue to play.
+
+`DELAY <duration>` - pauses script execution until the specified amount of time has elapsed, or the user presses any key. Animations keep playing, like with `WAIT`. The duration is specified using ticks, which are based on a 140 Hz timer. This means that a value of 140 results in waiting roughly one second, and a value of 1 is roughly 7 ms.
+
+`EXITTODEMO` - enables a 30 second timer. When the time has elapsed, it launches Duke Nukem's intro/demo loop (aka "attract more"), where the game will repeatedly show a sequence consisting of the intro movies, a pre-recorded demo of the game etc. Any user input resets this timer back to 30 seconds. Used in the main menu only.
 
 ### Specialized drawing commands
 
@@ -58,6 +68,16 @@ Drawing images/sprites is triggered by starting the text with a character value 
 
 `GETNAMES <selected_index>` - shows the names of all saved games as 8 lines of big text. The line corresponding to the given selected index will be drawn in a brighter color. The positions of the lines are hardcoded.
 
-`BABBLEON <duration>`
+`BABBLEON <duration>` - starts a sprite-based animation of a talking mouth (actor ID 297), matching the "news reporter" background image `STORY1.MNI`. The animation will continue to play while a `DELAY` or `WAIT` command is running. The animation stops after the given duration has elapsed, or when a `BABBLEOFF` command is issued. The duration is specified in ticks (see above).
 
-`BABBLEOFF`
+`BABBLEOFF` - stops a currently running news reporter talking mouth animation (started via `BABBLEON`), and draws the "closed mouth" sprite frame onto the screen.
+
+### Message boxes
+
+These commands allow showing a message box on screen, which has a brief slide in animation, and automatically resizes to be big enough for the text that's to be shown. A message box is defined using multiple commands, one to start the declaration, and one subsequent command for each line of text.
+
+`CENTERWINDOW` - marks the start of a message box declaration. Any subsequent `CWTEXT` and `SKLINE` commands will be included in the message box. The message box declaration is complete once any other type of command besides the aforementioned two is encountered. At that point, the message box slide in animation is shown, the text drawn into the message box, and then script execution continues.
+
+`CWTEXT <text>` - adds the given text to the message box.
+
+`SKLINE` - adds an empty line to the message box.
