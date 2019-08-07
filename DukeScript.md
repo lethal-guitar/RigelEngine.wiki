@@ -52,6 +52,8 @@ Large text is triggered by a character with a value >= `0xF0`. Any text followin
 
 Drawing images/sprites is triggered by starting the text with a character value of `0xEF`. The remaining text is then interpreted as a sequence of 2 numbers. The first always has 3 digits and indicates the actor ID (index into `ACTORINFO.MNI`). The next 2 digits make up the second number, which indicates the animation frame to draw for the specified actor's sprite. There is no space between these two numbers.
 
+`SETCURRENTPAGE` - TBD
+
 ### Timing control commands
 
 `WAIT` - pauses script execution until the user presses any key. Animations like the news reporter's talking mouth or the spinning arrow menu selection cursor continue to play.
@@ -70,14 +72,22 @@ Drawing images/sprites is triggered by starting the text with a character value 
 
 `BABBLEON <duration>` - starts a sprite-based animation of a talking mouth (actor ID 297), matching the "news reporter" background image `STORY1.MNI`. The animation will continue to play while a `DELAY` or `WAIT` command is running. The animation stops after the given duration has elapsed, or when a `BABBLEOFF` command is issued. The duration is specified in ticks (see above).
 
-`BABBLEOFF` - stops a currently running news reporter talking mouth animation (started via `BABBLEON`), and draws the "closed mouth" sprite frame onto the screen.
+`BABBLEOFF` - stops currently running news reporter talking mouth animation (started via `BABBLEON`), and draws the "closed mouth" sprite frame onto the screen, to restore the image back to a "not talking" state.
 
 ### Message boxes
 
 These commands allow showing a message box on screen, which has a brief slide in animation, and automatically resizes to be big enough for the text that's to be shown. A message box is defined using multiple commands, one to start the declaration, and one subsequent command for each line of text.
 
-`CENTERWINDOW` - marks the start of a message box declaration. Any subsequent `CWTEXT` and `SKLINE` commands will be included in the message box. The message box declaration is complete once any other type of command besides the aforementioned two is encountered. At that point, the message box slide in animation is shown, the text drawn into the message box, and then script execution continues.
+`CENTERWINDOW` - marks the start of a message box declaration. Any subsequent `CWTEXT` and `SKLINE` commands will be included in the message box. The message box declaration is complete once any other type of command besides the aforementioned two is encountered. At that point, the message box slide in animation is shown, the text is drawn into the message box, and then script execution continues.
 
 `CWTEXT <text>` - adds the given text to the message box.
 
 `SKLINE` - adds an empty line to the message box.
+
+`SHIFTWIN` - offsets any subsequent message boxes to the left by 3 tiles. Cannot be undone except by executing a new script. This is used for in-game message boxes, to make them appear centered inside the gameplay area of the screen (which is made smaller compared to the full screen due to the HUD). Note that this command has no arguments, the offset is hardcoded. But some of the DukeScript files supply an argument when using this command. My theory is that the command required an argument at some point, but this was changed during development, and not at all the scripts were updated.
+
+### Paged scripts
+
+### Menus
+
+## Examples
