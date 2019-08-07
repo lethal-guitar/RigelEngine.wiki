@@ -1,4 +1,4 @@
-DukeScript is a textual file format used by Duke Nukem II to implement help/info screens, the main story cutscene, and all of the menus. The the story sequences shown after defeating a boss don't use DukeScript, and no in-game functionality is using it either.
+DukeScript is a textual file format used by Duke Nukem II to implement help/info screens, the main story cutscene, and all of the menus. The story sequences shown after defeating a boss don't use DukeScript, and no in-game functionality is using it either.
 
 ## Structure of a DukeScript file
 
@@ -44,7 +44,11 @@ With all of this in mind, let's have a look at some of the available commands.
 
 `GETPAL <filename>` - loads a palette from the given file. Any subsequent actor-based image and text drawing commands will use this palette.
 
-`XYTEXT <x> <y> <text_or_image_spec>`
+`XYTEXT <x> <y> <text_or_image_spec>` - displays text, or an actor-based image, at the position specified by `x` and `y`. The unit for positions is tiles, i.e. blocks of 8x8 pixels. Position 0,0 is at the top-left of the screen. By default, this draws the text given in the 3rd argument (rest of the line) at the specified position, but there are special "markup" bytes that make it possible to draw larger text or an image instead.
+
+Large text is triggered by a character with a value >= `0xF0`. Any text following this marker byte will be drawn with a larger font, and colorized according to the low nibble of the marker byte, which is treated as an index into the color palette. E.g. a marker byte of `F5` will use the color index 5. The marker byte can occur at the beginning of the text (entire text is drawn large) or in the middle of the text (text preceding the marker byte is drawn normally, all text afterwards is drawn large). The position of the large text will be offset to the right by 2 tiles from the specified position.
+
+Drawing images/sprites is triggered by starting the text with a character value of `0xEF`. The remaining text is then interpreted as a sequence of 2 numbers. The first always has 3 digits and indicates the actor ID (index into `ACTORINFO.MNI`). The next 2 digits make up the second number, which indicates the animation frame to draw for the specified actor's sprite. There is no space between these two numbers.
 
 ### Specialized drawing commands
 
@@ -55,3 +59,5 @@ With all of this in mind, let's have a look at some of the available commands.
 `GETNAMES <selected_index>` - shows the names of all saved games as 8 lines of big text. The line corresponding to the given selected index will be drawn in a brighter color. The positions of the lines are hardcoded.
 
 `BABBLEON <duration>`
+
+`BABBLEOFF`
