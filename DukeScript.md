@@ -1,6 +1,6 @@
 DukeScript is a textual file format used by Duke Nukem II to implement help/info screens, the main story cutscene, and all of the menus. The story sequences shown after defeating a boss don't use DukeScript, and no in-game functionality is using it either.
 
-DukeScript (a name made up by me) is not a scripting language in the sense that it would allow arbitrary programming. But it is a means to describe a series of actions that result in a UI being drawn/changed over time, and it's possible to execute those actions on request.
+DukeScript (a name made up by me) is not a "scripting language" as it doesn't allow arbitrary logic to be programmed. But it's a means to describe a series of actions that result in a UI being drawn/changed over time, and it's possible to execute those actions on request - "scripting" the UI.
 
 ## Structure of a DukeScript file
 
@@ -24,13 +24,13 @@ The example file above declares two scripts, named `ExampleScript` and `AnotherE
 
 ## Commands and command execution
 
-Commands consist of a command name identifying the command to run, and optionally one or more parameters. `FADEIN` and `FADEOUT` in the example above are commands without arguments. `DELAY` and `LOADRAW` are commands with one argument. The type and number of arguments depends on the command. Arguments are separated by a space.
+Commands consist of a command name identifying the command to run, and optionally one or more parameters/arguments. `FADEIN` and `FADEOUT` in the example above are commands without arguments. `DELAY` and `LOADRAW` are commands with one argument. The type and number of arguments depends on the command. Arguments are separated by a space.
 
-Commands are usually executed in linear fashion from top to bottom, although there are some mechanisms for more complex execution sequences. But let's focus on regular commands first.
+Commands are usually executed in linear fashion from top to bottom, although there are some mechanisms for more complex execution sequences. But let's focus on regular execution first.
 
 Many commands are displaying images or text on screen. With most commands, this will be drawn on top of what's already visible on screen, which makes it possible to build up an image out of smaller elements.
 
-What's important to understand is how commands work with/affect the palette used to display graphics on screen. Duke Nukem II is running a 16-color VGA display mode, which means that the pixels in images don't contain color values, but indices into a palette of color values instead. The same image can appear differently depending on which palette is loaded.
+What's important to understand is how commands work with/affect the palette used to display graphics on screen. Duke Nukem II is running a 16-color VGA display mode, which means that the pixels in images don't contain color values, but indices into a palette of color values. The same image can appear differently depending on which palette is loaded.
 
 Two types of graphics can be displayed using DukeScript:
 1. Full-screen images (`LOADRAW` command) come with a matching palette, and will thus always appear the same. 
@@ -62,7 +62,7 @@ Drawing images/sprites is triggered by starting the text with a character value 
 
 `DELAY <duration>` - pauses script execution until the specified amount of time has elapsed, or the user presses any key. Animations keep playing, like with `WAIT`. The duration is specified using ticks, which are based on a 140 Hz timer. This means that a value of 140 results in waiting roughly one second, and a value of 1 is roughly 7 ms.
 
-`EXITTODEMO` - enables a 30 second timer. When the time has elapsed, it launches Duke Nukem's intro/demo loop (aka "attract more"), where the game will repeatedly show a sequence consisting of the intro movies, a pre-recorded demo of the game etc. Any user input resets this timer back to 30 seconds. Used in the main menu only.
+`EXITTODEMO` - enables a 30 second timer. When the time has elapsed, it launches Duke Nukem's intro/demo loop (aka "attract mode"), where the game will repeatedly show a sequence consisting of the intro movies, a pre-recorded demo of the game etc. Any user input resets this timer back to 30 seconds. Used in the main menu only.
 
 ### Specialized drawing commands
 
