@@ -1,5 +1,7 @@
 DukeScript is a textual file format used by Duke Nukem II to implement help/info screens, the main story cutscene, and all of the menus. The story sequences shown after defeating a boss don't use DukeScript, and no in-game functionality is using it either.
 
+DukeScript (a name made up by me) is not a scripting language in the sense that it would allow arbitrary programming. But it is a means to describe a series of actions that result in a UI being drawn/changed over time, and it's possible to execute those actions on request.
+
 ## Structure of a DukeScript file
 
 A DukeScript file contains a collection of named scripts. A named script is introduced by stating its name on a single line, followed by an empty line. Each script consists of a list of commands, with each command occupying a single line starting with `//`. The command `//END` completes each named script. Here is an example file:
@@ -80,14 +82,14 @@ These commands allow showing a message box on screen, which has a brief slide in
 
 `CENTERWINDOW` - marks the start of a message box declaration. Any subsequent `CWTEXT` and `SKLINE` commands will be included in the message box. The message box declaration is complete once any other type of command besides the aforementioned two is encountered. At that point, the message box slide in animation is shown, the text is drawn into the message box, and then script execution continues.
 
-`CWTEXT <text>` - adds the given text to the message box.
+`CWTEXT <text>` - adds the given text to the message box as one line.
 
 `SKLINE` - adds an empty line to the message box.
 
 `SHIFTWIN` - offsets any subsequent message boxes to the left by 3 tiles. Cannot be undone except by executing a new script. This is used for in-game message boxes, to make them appear centered inside the gameplay area of the screen (which is made smaller compared to the full screen due to the HUD). Note that this command has no arguments, the offset is hardcoded. But some of the DukeScript files supply an argument when using this command. My theory is that the command required an argument at some point, but this was changed during development, and not at all the scripts were updated.
 
-### Paged scripts
+## Paged scripts
 
-### Menus
+## Menus
 
 ## Examples
