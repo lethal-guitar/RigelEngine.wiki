@@ -1,4 +1,4 @@
-DukeScript is a textual file format used by Duke Nukem II to implement help/info screens, the main story cutscene, and all of the menus. The story sequences shown after defeating a boss don't use DukeScript, and no in-game functionality is using it either.
+DukeScript is a textual file format used by Duke Nukem II to implement various UI, most notably the help/info screens, the main story cutscene, and all of the menus. The story sequences shown after defeating a boss don't use DukeScript, and no in-game functionality is using it either.
 
 DukeScript (a name made up by me) is not a "scripting language" as it doesn't allow arbitrary logic to be programmed. But it's a means to describe a series of actions that result in a UI being drawn/changed over time, and it's possible to execute those actions on request - "scripting" the UI.
 
@@ -90,6 +90,32 @@ These commands allow showing a message box on screen, which has a brief slide in
 
 ## Paged scripts
 
+So far, we've seen purely linear scripts, which run through a list of actions from top to bottom (possibly including some waiting time at certain points). The game's main story cutscene is done this way. But DukeScript offers two additional ways to structure script execution, paged scripts and menus. Let's focus on the former first.
+
+A paged script is a script that contains a list of sub-scripts called pages. When the script is executed, it runs the actions for the first page. Afterwards, it switches to the next page, runs its actions, etc. When the last page has been executed, control restarts with the first page.
+
+By using `WAIT` as the last command on each page, script execution will halt until a key is pressed, and then move to the next page. This allows the user to "page" through content. The instructions/help screen is done this way, for example.
+
+A paged script is setup like this:
+
+```
+TODO
+```
+
+`NOSOUNDS` - 
+
+`PAGESSTART`
+
+`APAGE`
+
+`PAGESEND`
+
 ## Menus
+
+`MENU <index>`
+
+`TOGGS <x_pos> <count> [<y_pos> <id>]`
+
+`Z <index>`
 
 ## Examples
