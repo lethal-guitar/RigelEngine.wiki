@@ -30,7 +30,7 @@ Commands are usually executed in linear fashion from top to bottom, although the
 
 Many commands are displaying images or text on screen. With most commands, this will be drawn on top of what's already visible on screen, which makes it possible to build up an image out of smaller elements.
 
-What's important to understand is how commands work with/affect the palette used to display graphics on screen. Duke Nukem II is running a 16-color VGA display mode, which means that the pixels in images don't contain color values, but indices into a palette of color values. The same image can appear differently depending on which palette is loaded.
+The appearance of UI elements depends on the color palette. Duke Nukem II is running a 16-color VGA display mode, which means that the pixels in images don't contain color values, but indices into a palette (an array of color values). The same image can appear differently depending on which palette is loaded.
 
 Two types of graphics can be displayed using DukeScript:
 1. Full-screen images (`LOADRAW` command) come with a matching palette, and will thus always appear the same. 
