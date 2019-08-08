@@ -2,8 +2,10 @@
 
 ## Debugging features
 
-While in game, you can:
+At any time, you can press `F6` to toggle showing a FPS counter.
 
+While in game, you can:
+* press `D` to toggle showing some debug info text
 * press `B` to toggle showing objects' bounding boxes. objects that harm the player on contact will have their box drawn in red, others in green.
 * press `C` to toggle showing collision data. This draws yellow lines on top of the map in all the places where tiles are considered solid. It also colors in ladders and climbable pipes.
 * press `G` to toggle drawing a tile grid on top of the map
@@ -18,6 +20,7 @@ While in game, you can:
 
 ### Improvements
 
+* Sound and music volume can be adjusted
 * No loading screen when starting a new game/loading a saved game
 * Menus are much more responsive
 * Multiple sound effects can play at the same time
@@ -30,3 +33,4 @@ This is a list of bugs that occur in the original Duke Nukem II, but are fixed i
 * When music playback is disabled, the Apogee Logo movie will keep playing forever until a key is pressed, instead of moving on to the intro movie
 * Placing a Blue Guard enemy in the air will cause the game to lock up due to infinite recursion
 * The missile is missing one frame of animation in its "launch" sequence when shot from the left side
+* The horizontal sliding door actor has incorrect collision initially: The rightmost tile is not solid, and shots can pass through. Once the door has opened and closed once, it behaves correctly.
