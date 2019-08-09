@@ -1,1 +1,11 @@
-TODO
+The logic determining how enemies/hazards in the game behave is implemented as native code in the Duke Nukem II executable. Reverse-engineering an enemy thus requires understanding the corresponding assembly code. Fortunately, this is relatively easy for the majority of enemies, because the logic is fairly self-contained. There are only a few exceptions featuring unique interactions with the player: The spider, the snake and the ceiling sucker, and all of these have already been reverse-engineered and implemented in RigelEngine.
+
+# Duke Nukem II's actor system
+
+The original Duke Nukem engine is based on the notion of "actors", which are game objects with a visual representation (sprite) and associated behavior. Each type of actor is identified by a numerical ID ("actor ID"). In many cases, the actor ID is equivalent to the numerical index of the sprite representing the actor. For example, actor ID 134 identifies the walking skeleton enemy. Sprite ID 134 (i.e., index 134 in `ACTRINFO.MNI`) is the visual representation of that actor. See the [`ActorID` enum](https://github.com/lethal-guitar/RigelEngine/blob/3682e3f14e7260f25b428130fcd17b4b1dbf11a2/src/data/actor_ids.hpp#L21) in RigelEngine's code for a list of all actor IDs currently used by RigelEngine (some of the entries only have sprites associated with them, no actor).
+
+The behavior of an actor has up to three parts to it:
+
+1. Update function. A function that is called every frame to update the actor's state. Every actor has this. The function is assigned based on the actor ID.
+2. Player collision handler. Code that is executed whenever the actor touches the player. For the majority of actors, this causes damage to the player and does nothing else, but some actors have special behavior (spiders for example).
+3. Damage handler. Code that is executed whenever the actor takes damage (from a player's shot, fire bomb fire, or reactor debris). For most actors, this simply defines what effects should happen if the actor is destroyed, but again, some actors have special behavior, like the laser turret (which cannot be destroyed by Duke's normal weapon).
