@@ -1,4 +1,4 @@
-DukeScript is a textual file format used by Duke Nukem II to implement various UI, most notably the help/info screens, the main story cutscene, and all of the menus. The story sequences shown after defeating a boss don't use DukeScript, and no in-game functionality is using it either.
+DukeScript is a textual file format used by Duke Nukem II to implement various UI, most notably the help screens, the main story cutscene, and all of the menus. The story sequences shown after defeating a boss don't use DukeScript, and no in-game functionality is using it either.
 
 DukeScript (a name made up by me) is not a scripting language as it doesn't allow arbitrary logic to be programmed. But it's a means to describe a series of actions that result in a UI being drawn/changed over time, and it's possible to execute those actions on request - "scripting" the UI.
 
@@ -24,11 +24,11 @@ The example file above declares two scripts, named `ExampleScript` and `AnotherE
 
 ## Commands and command execution
 
-Commands consist of a command name identifying the command to run, and optionally one or more parameters/arguments. `FADEIN` and `FADEOUT` in the example above are commands without arguments. `DELAY` and `LOADRAW` are commands with one argument. The type and number of arguments depends on the command. Arguments are separated by a space.
+Commands consist of a command name identifying the command to run, and optionally one or more parameters/arguments. `FADEIN` and `FADEOUT` in the example above are commands without arguments. `DELAY` and `LOADRAW` are commands with one argument. The number of arguments and their type depends on the command. Arguments are separated by a space.
 
-Commands are usually executed in linear fashion from top to bottom, although there are some mechanisms for more complex execution sequences. But let's focus on regular execution first.
+Commands are usually executed in linear fashion from top to bottom, unless paging or menus are used (see below). But let's focus on regular execution first.
 
-Many commands are displaying images or text on screen. With most commands, this will be drawn on top of what's already visible on screen, which makes it possible to build up an image out of smaller elements.
+Many commands are displaying images or text on screen. Drawing is done in a "canvas" style: Once a command has run once to draw something, the result will stay visible on the screen until something else is drawn on top of it.
 
 The appearance of UI elements depends on the color palette. Duke Nukem II is running a 16-color VGA display mode, which means that the pixels in images don't contain color values, but indices into a palette (an array of color values). The same image can appear differently depending on which palette is loaded.
 
@@ -48,7 +48,7 @@ With all of this in mind, let's have a look at the available commands.
 
 `GETPAL <filename>` - loads a palette from the given file. Any subsequent sprite and text drawing commands will use this palette.
 
-`XYTEXT <x> <y> <text_or_image_spec>` - displays text, or a sprite, at the position specified by `x` and `y`. The unit for positions is tiles, i.e. blocks of 8x8 pixels. Position 0,0 is at the top-left of the screen. By default, this command draws the text given in the 3rd argument (rest of the line) at the specified position, but there are special "markup" bytes that make it possible to draw larger text or an image instead.
+`XYTEXT <x> <y> <text_or_image_spec>` - displays text, or a sprite, at the position specified by `x` and `y`. The unit for positions is tiles, i.e. blocks of 8x8 pixels. Position 0,0 is at the top-left of the screen. By default, this command draws the text given in the 3rd argument (rest of the line, may contain spaces) at the specified position, but there are special "markup" bytes that make it possible to draw larger text or an image instead.
 
 Large text is triggered by a character with a value >= `0xF0`. Any text following this marker byte will be drawn with a larger font, and colorized according to the low nibble of the marker byte, which is treated as an index into the color palette. E.g. a marker byte of `F5` will use the color index 5. The marker byte can occur at the beginning of the text (entire text is drawn large) or in the middle of the text (text preceding the marker byte is drawn normally, all text afterwards is drawn large). The position of the large text will be offset to the right by 2 tiles from the specified position.
 
@@ -62,15 +62,15 @@ Here's an example (using an escape character for the marker byte):
 
 This will draw sprite 134, frame 2 at position 3,6.
 
-I don't know why the ability to draw images was implemented this way, it seems a dedicated "draw sprite" command would have been easier to use/implement - but that's what they did.
+I don't know why the ability to draw images was implemented this way, it seems a dedicated "draw sprite" command would have been easier to use - but that's what they did.
 
 `SETCURRENTPAGE` - TBD
 
 ### Timing control commands
 
-`WAIT` - pauses script execution until the user presses any key. Animations like the news reporter's talking mouth or the spinning arrow menu selection cursor continue to play.
+`WAIT` - pauses script execution until the user presses any key. Animations like the news reporter's talking mouth or the spinning arrow menu selection cursor continue to play. If the Escape key is pressed, script execution will be terminated immediately.
 
-`DELAY <duration>` - pauses script execution until the specified amount of time has elapsed, or the user presses any key. Animations keep playing, like with `WAIT`. The duration is specified using ticks, which are based on a 140 Hz timer. This means that a value of 140 results in waiting roughly one second, and a value of 1 is roughly 7 ms.
+`DELAY <duration>` - pauses script execution until the specified amount of time has elapsed, or the user presses any key. If the Escape key is pressed, script execution will be terminated immediately. Animations keep playing, like with `WAIT`. The duration is specified using ticks, which are based on a 140 Hz timer. This means that a value of 140 results in waiting roughly one second, and a value of 1 is roughly 7 ms.
 
 `EXITTODEMO` - enables a 30 second timer. When the time has elapsed, it launches Duke Nukem's intro/demo loop (aka "attract mode"), where the game will repeatedly show a sequence consisting of the intro movies, a pre-recorded demo of the game etc. Any user input resets this timer back to 30 seconds. Used in the main menu only.
 
@@ -104,7 +104,7 @@ So far, we've seen purely linear scripts, which run through a list of actions fr
 
 A paged script is a script that contains a list of sub-scripts called pages. When the script is executed, it runs the actions for the first page. Afterwards, it switches to the next page, runs its actions, etc. When the last page has been executed, control restarts with the first page.
 
-By using `WAIT` as the last command on each page, script execution will halt until a key is pressed, and then move to the next page. This allows the user to "page" through content. The instructions/help screen is done this way, for example.
+By using `WAIT` as the last command on each page, script execution will halt until a key is pressed, and then move to the next page. This allows the user to "page" through content. The instructions/help screen is done this way, for example. This is enhanced further by switching to the _previous_ page if the left or up arrow key is pressed. Any other key will switch to the next page.
 
 The following commands are relevant for declaring paged scripts:
 
@@ -124,11 +124,11 @@ TODO
 
 ## Menus
 
-The way menus are done in DukeScript is somewhat convoluted, it seems more like a hack on top of the paged content functionality to me. It would seem most natural to me to describe a menu by listing all the entries, and then handling selection etc. in the script runner. But DukeScript works differently.
+The way menus are done in DukeScript is somewhat convoluted, it looks a bit like a hack on top of the paged content functionality. It would seem most natural to me to describe a menu by simply listing all the entries, and then handling selection etc. in the script runner. But DukeScript works differently.
 
-Menus are almost the same as paged content, but all the pages are identical except for which menu item is highlighted/selected. In other words, there is one page for each menu item. Selecting different menu items is accomplished by switching pages. The script runner plays a sound effect each time a page is switched. Finally, pressing Enter is treated as confirming the current selection, and terminates the script (as opposed to switching to the next page). After the script has completed executing, the selected index can be retrieved and used to take appropriate action, e.g. starting a new game, or executing a different script to show another menu. These actions are not part of DukeScript, but are implemented as native code in the executable.
+Menus are practically the same as paged content, but all the pages are identical except for the selection state. Thus, selecting different menu items is accomplished by switching pages. The script runner plays a sound effect each time a page is switched. Pressing Enter is treated as confirming the current selection, and terminates the script (as opposed to switching to the next page). After the script has completed executing, the selected index can be retrieved and used to take appropriate action, e.g. starting a new game, or executing a different script to show another menu. These actions are not part of DukeScript, but are implemented as native code in the executable.
 
-The paged setup could be done by having each page contain all the content, but the scripts shipping with the game are more optimized to avoid most of the duplication. The script has commands before the paged content to draw the background and all the menu items once. The pages then only contain commands to redraw the previously selected item (to make it appear unselected again) as well as the newly selected item (to make it appear selected). This means that the text for all menu items still needs to be duplicated several times, but at least the background and other elements occur only once.
+This kind of setup could be done by having each page contain all the content, but the scripts shipping with the game are more optimized to avoid most of the duplication. The script has commands before the paged content to draw the background and all the menu items. The individual pages only contain commands to redraw the previously selected item (to make it appear unselected again) as well as redraw the newly selected item (to make it appear selected). This means that the text for all menu items needs to be duplicated several times, but at least the background and other elements occur only once.
 
 This is probably best illustrated by example:
 
@@ -136,10 +136,18 @@ TODO
 
 I'm not sure why menus were done this way, it seems quite cumbersome to edit the scripts and make sure everything is consistent. Maybe there was a helper program which would generate DukeScript out of a more high-level definition?
 
-`MENU <index>`
+The basic principle is enhanced by a few additional commands.
 
-`TOGGS <x_pos> <count> [<y_pos> <id>]`
+`MENU <index>` - sets up persistent selection for the current script. This means that the selected page index will be stored when the script terminates, and restored when the script is executed again later, even if other scripts have been run in the meantime. This isn't saved on disk however, so it gets reset when quitting and restarting the game.
 
-`Z <index>`
+The index argument specifies a slot to use for persisting selection. There are TODO persistent selection storage slots in total. Different scripts can use different slots in order to have their selection persisted independently of each other. The initial value for all slots is 0, except for slot TODO, which is initially 1 - this is so that the difficulty selection menu, which uses that slot index, starts out at "Medium" by default.
 
-## Examples
+`TOGGS <x_pos> <count> [<y_pos> <id>]` - sets up a series (with `count` specifying the number) of check boxes at the specified x position (given in tiles). For each checkbox, a pair of y position (in tiles) and ID has to be specified. The ID numbers are used to TODO.
+
+To specify three checkboxes at positions `4,4`, `4,6`, and `4,9` with IDs 1, 4, and 6, you would write:
+
+```
+//TOGGS 4 3 4 1 6 4 9 6
+```
+
+`Z <index>` - enables the animated menu selection indicator (spinning arrow). The animation continues while a `WAIT` command is executing. The index argument specifies the vertical position as menu item index. The actual positions are hardcoded, with index 0 placed at TODO, the next one at 2 tiles down etc. Once enabled, the cursor cannot be disabled again except by executing a different script.
