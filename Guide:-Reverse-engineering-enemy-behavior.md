@@ -21,7 +21,7 @@ For each actor that's currently in the game, the original engine keeps a bit of 
 ```cpp
 struct Actor {
   int16_t id; // current actor ID. Determines which sprite is drawn for the actor
-  int8_t animation frame; // current animation frame to draw for the sprite
+  int8_t animationFrame; // current animation frame to draw for the sprite
 
   int16_t posX; // position on the game map, in tiles. Determines where the sprite is drawn.
   int16_t posY; // position continued
@@ -52,6 +52,8 @@ All the behavior code associated with an actor references the different fields i
 
 When an actor is created, all struct fields are initialized according to the actor ID. To see how the different fields are set for different actor IDs, take a look at 
 [this spreadsheet](https://docs.google.com/spreadsheets/d/1zI-kjbi3DspsV8EiIySgYhGuXG9VGEhbLdUs71GaBhw/edit?usp=drivesdk). The data in that sheet has been extracted from the executable in an automated fashion, so it should be accurate.
+
+## Actor behavior
 
 ### Multi-sprite actors
 
