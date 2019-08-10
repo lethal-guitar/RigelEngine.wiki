@@ -85,7 +85,25 @@ When an actor is created, all struct fields are initialized according to the act
 
 The engine automatically draws a sprite for the actor every frame, using the values for `id`, `animationFrame`, and `drawStyle`. Drawing happens after calling the update function. It's possible to freely change the `id` from the update function, and it will only affect the visual appearance (and collision box). 
 
-Some actors are composes out of multiple sprites. In that case, the update function will call a function to draw additional sprites. Since the update function is called before rendering the actor's sprite, anything drawn from within the update function will appear below the actor's main sprite. These additional components are also purely visible, they don't participate in collision detection.
+Some actors are composes out of multiple sprites. In that case, the update function will call a function to draw additional sprites. Since the update function is called before rendering the actor's sprite, anything drawn from within the update function will appear below the actor's main sprite. These additional components are purely visual, they don't participate in collision detection.
+
+## Other types of game objects
+
+The original Duke Nukem engine features additional game objects which are not actors. These don't have a generic update function. Instead, their behavior is pre-defined. Sometimes, different behaviors can be chosen. The state for these objects is tracked separately from actor state, and they are updated after updating all actors.
+
+### Effect sprites
+
+Effect sprites have a visual representation (sprite) and some pre-defined behavior, like floating upwards. They are mostly used to show visual effects like explosions, smoke and debris. Some effect sprites damage the player on contact (determined based on their sprite id). The fire spawned by fire bombs is an effect sprite, for example.
+
+Effect sprites can be created at any time by calling `spawn_fx_actor`. A delay value can be passed, which delays creation of the effect sprite by the given number of frames. This allows an actor's code to request creation of various effects in a fire-amd-forget manner (e.g. when the actor is destroyed), and the effects will appear over the course of several frames, without the actor code having to manage that process.
+
+### Projectiles
+
+This includes shots fired by the player or by the player's space ship, and debris from destroyed reactors. Deal damage to enemies on collision. How projectiles interact with the map (pass through walls or explode?), their speed and direction etc. all depend on their type.
+
+### Exploding map tiles
+
+Some actions in the game cause destruction of parts of the map. A visual effect consisting of map tiles flying away in all directions embellishes this. The individual flying tiles are tracked separately.
 
 ## Actor behavior
 
