@@ -109,6 +109,21 @@ Some actions in the game cause destruction of parts of the map. A visual effect 
 
 ### Actor movement
 
+
+
 ### Functions typically called by actor code
 
+### Collision and damage handler
+
+# Using Ida Pro
+
+Todo: move to beginning
+
+I'm using Ida Pro 6 for reverse-engineering, as it's available for free. Nowadays, you can get Ida 7 as freeware, but the database format isn't compatible with version 6, so I'm sticking to the older version.
+
+I have already spent a lot of time reverse engineering the original executable (registered version), so almost all of the functions and variables are already named, some places have comments. You can download my Ida Pro database file here: TODO link
+
+For the rest of this page, I'm assuming basic familiarity with Ida Pro, and a rough understanding of 16-bit x86 assembly code. Some good starting points to learn about these topics are: TODO
+
 # Reverse-engineering example: The walking skeleton enemy
+
