@@ -4,9 +4,9 @@ The logic determining how enemies/hazards in the game behave is implemented as n
 
 The original Duke Nukem engine is based on the notion of "actors", which are game objects with a visual representation (sprite) and associated behavior. Each type of actor is identified by a numerical ID ("actor ID"). In many cases, the actor ID is equivalent to the numerical ID of the sprite representing the actor. For example, actor ID 134 identifies the walking skeleton enemy. Sprite ID 134 (i.e., index 134 in `ACTRINFO.MNI`) is the visual representation of that actor. See the [`ActorID` enum](https://github.com/lethal-guitar/RigelEngine/blob/3682e3f14e7260f25b428130fcd17b4b1dbf11a2/src/data/actor_ids.hpp#L21) in RigelEngine's code for a list of all actor IDs currently used by RigelEngine (some of the entries only have sprites associated with them, no actor).
 
-The behavior of an actor has up to three parts to it:
+The behavior of an actor has three parts to it:
 
-1. Update function. A function that is called every frame to update the actor's state. Every actor has this. The function is assigned based on the actor ID.
+1. Update function. A function that is called every frame to update the actor's state. The function is assigned based on the actor ID. This is where the bulk of the reverse-engineering work needs to happen.
 2. Player collision handler. Code that is executed whenever the actor touches the player. For the majority of actors, this causes damage to the player and does nothing else, but some actors have special behavior (spiders for example).
 3. Damage handler. Code that is executed whenever the actor takes damage (from a player's shot, fire bomb fire, or reactor debris). For most actors, this simply defines what effects should happen if the actor is destroyed, but again, some actors have special behavior, like the laser turret (which cannot be destroyed by Duke's normal weapon).
 
@@ -19,12 +19,22 @@ To understand the update function, we first need to understand actor state.
 For each actor that's currently in the game, the original engine keeps a bit of data in a struct. This structure has the same size for each type of actor. Some fields are general, while some are used in actor-specific ways. The struct looks as follows:
 
 ```cpp
+enum class DrawStyle : uint8_t {
+  DontDraw = 0, // actor is invisible, and won't collide with the player/projectiles
+  Regular = 1,
+  FlashingWhite = 2, // used when an actor takes damage
+  Translucent = 3 // used for Duke when having the cloaking device
+};
+
 struct Actor {
-  int16_t id; // current actor ID. Determines which sprite is drawn for the actor
+  // current actor ID. Determines which sprite is drawn for the actor. Also determines the actor's
+  // collision box, which is always identical to the sprite's size.
+  int16_t id;
   int8_t animationFrame; // current animation frame to draw for the sprite
 
-  int16_t posX; // position on the game map, in tiles. Determines where the sprite is drawn.
-  int16_t posY; // position continued
+  // position on the game map, in tiles. Determines where the sprite is drawn.
+  int16_t posX;
+  int16_t posY;
 
   uint8_t flags; // a bit-mask determining various properties of the actor. The bits are
                  // interpreted as follows:
@@ -33,7 +43,25 @@ struct Actor {
                  // 2      : Alternative movement (see below)
                  // 3      : Affected by gravity when set
                  // 4      : Destroyed. Actor is skipped during update when bit is set.
-  int8_t gravityState; // Current gravity state. 
+
+  // Current gravity state. If gravity is enabled (gravity bit set in flags), this determines
+  // how quickly the actor is falling down. It's updated automatically by the engine, so it's often
+  // not necessary to do anything with this value in the update function. It can be used to determine
+  // if the actor has landed on the ground, however.
+  //
+  // It can take on the following values:
+  //   0 - actor is on the ground. If it was falling previously, this means it has landed.
+  //   1 - actor is in the air, but not falling yet
+  //   2 - actor is falling with a speed of 1
+  //   3 - same as 2
+  //   4 - actor is falling with a speed of 2 (max falling speed)
+  int8_t gravityState;
+
+  // How to draw the actor's sprite. When set to anything except DrawStyle::Regular, the engine eill
+  // reset it back to Regular on the next frame. This means you can make an actor flash white for
+  // one frame by setting it to DrawStyle::FlashingWhite, and it will reset back to normal on the next
+  // frame.
+  DrawStyle drawStyle;
 
   int16_t health; // how much damage the actor can take before being destroyed
 
@@ -51,11 +79,15 @@ struct Actor {
 All the behavior code associated with an actor references the different fields in that struct, so it's important to be familiar with their meaning in order to understand an actor's assembly code.
 
 When an actor is created, all struct fields are initialized according to the actor ID. To see how the different fields are set for different actor IDs, take a look at 
-[this spreadsheet](https://docs.google.com/spreadsheets/d/1zI-kjbi3DspsV8EiIySgYhGuXG9VGEhbLdUs71GaBhw/edit?usp=drivesdk). The data in that sheet has been extracted from the executable in an automated fashion, so it should be accurate.
+[this spreadsheet](https://docs.google.com/spreadsheets/d/1zI-kjbi3DspsV8EiIySgYhGuXG9VGEhbLdUs71GaBhw/edit?usp=drivesdk). The data in that sheet has been extracted from the executable in an automated fashion.
+
+## Actor rendering
+
+The engine automatically draws a sprite for the actor every frame, using the values for `id`, `animationFrame`, and `drawStyle`. Drawing happens after calling the update function. It's possible to freely change the `id` from the update function, and it will only affect the visual appearance (and collision box). 
+
+Some actors are composes out of multiple sprites. In that case, the update function will call a function to draw additional sprites. Since the update function is called before rendering the actor's sprite, anything drawn from within the update function will appear below the actor's main sprite. These additional components are also purely visible, they don't participate in collision detection.
 
 ## Actor behavior
-
-### Multi-sprite actors
 
 ### Actor movement
 
