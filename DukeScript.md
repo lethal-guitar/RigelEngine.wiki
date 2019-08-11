@@ -110,16 +110,38 @@ The following commands are relevant for declaring paged scripts:
 
 `NOSOUNDS` - sets up paged content without menu functionality. If this command is omitted, a menu is declared instead (see below). More concretely, this command has two effects: No sound effect is played when switching pages (as the name suggests), and pressing Enter/Space will go to the next page instead of terminating the script.
 
-`PAGESSTART` - marks the beginning of the paged content declaration.
+`PAGESSTART` - marks the beginning of the paged content declaration, and defines the first page. Any commands following this one are included in the first page.
 
 `APAGE` - marks the beginning of a new page. Any subsequent commands will be part of the newly created page. As soon as another `APAGE` command is encountered, the current page is completed and the next page is started.
 
 `PAGESEND` - marks the end of the paged content.
 
-Here's an example:
+Here's an example, a trimmed down version of the script for the "Instructions" screen:
 
 ```
-TODO
+Instructions
+
+//PAGESSTART
+//NOSOUNDS
+//SETCURRENTPAGE
+//FADEOUT
+//LOADRAW KEYBORD1.MNI
+//FADEIN
+//WAIT
+
+//APAGE
+//FADEOUT
+//LOADRAW ITEMS.MNI
+//FADEIN
+//WAIT
+
+//APAGE
+//FADEOUT
+//LOADRAW HINTS.MNI
+//FADEIN
+//WAIT
+//PAGESEND
+//END
 ```
 
 ## Menus
