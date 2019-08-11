@@ -159,7 +159,7 @@ Skill_Select
 
 //FADEOUT
 //LOADRAW MESSAGE.MNI
-//XYTEXT 0 0 ï28300
+//XYTEXT 0 0 \xEF28300
 //MENU 0
 
 
@@ -168,9 +168,6 @@ Skill_Select
 //XYTEXT 9 9 óEasy
 //XYTEXT 9 12 òMedium
 //XYTEXT 9 15 òHard
-//XYTEXT 5 18                               ð
-//XYTEXT 5 19                               ð
-//XYTEXT 6 18  Less enemies, more powerups.
 //WAIT
 
 //APAGE
@@ -178,8 +175,6 @@ Skill_Select
 //XYTEXT 9 9 òEasy
 //XYTEXT 9 12 óMedium
 //XYTEXT 9 15 òHard
-//XYTEXT 5 18                               ð
-//XYTEXT 5 19                               ð
 //WAIT
 
 //APAGE
@@ -187,10 +182,6 @@ Skill_Select
 //XYTEXT 9 9 òEasy
 //XYTEXT 9 12 òMedium
 //XYTEXT 9 15 óHard
-//XYTEXT 5 18                               ð
-//XYTEXT 5 19                               ð
-//XYTEXT 10 18 Tougher/more enemies.
-//XYTEXT 10 19    Less powerups.
 //WAIT
 //PAGESEND
 //END
