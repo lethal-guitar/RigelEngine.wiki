@@ -88,9 +88,9 @@ I don't know why the ability to draw images was implemented this way, it seems a
 
 ### Message boxes
 
-These commands allow showing a message box on screen, which has a brief slide in animation, and automatically resizes to be big enough for the text that's to be shown. A message box is defined using multiple commands, one to start the declaration, and one subsequent command for each line of text.
+These commands allow showing a message box on screen. A message box is defined using multiple commands, one to start the declaration, and one subsequent command for each line of text.
 
-`CENTERWINDOW` - marks the start of a message box declaration. Any subsequent `CWTEXT` and `SKLINE` commands will be included in the message box. The message box declaration is complete once any other type of command besides the aforementioned two is encountered. At that point, the message box slide in animation is shown, the text is drawn into the message box, and then script execution continues.
+`CENTERWINDOW <y> <width> <height>` - marks the start of a message box declaration of the given size, at the given y position. Any subsequent `CWTEXT` and `SKLINE` commands will be included in the message box. The message box declaration is complete once any other type of command besides the aforementioned two is encountered. At that point, the message box slide in animation is shown, the text is drawn into the message box, and then script execution continues.
 
 `CWTEXT <text>` - adds the given text to the message box as one line.
 
@@ -132,7 +132,47 @@ This kind of setup could be done by having each page contain all the content, bu
 
 This is probably best illustrated by example:
 
-TODO
+```
+Skill_Select
+
+//FADEOUT
+//LOADRAW MESSAGE.MNI
+//XYTEXT 0 0 ï28300
+//MENU 0
+
+
+//PAGESSTART
+//Z 9
+//XYTEXT 9 9 óEasy
+//XYTEXT 9 12 òMedium
+//XYTEXT 9 15 òHard
+//XYTEXT 5 18                               ð
+//XYTEXT 5 19                               ð
+//XYTEXT 6 18  Less enemies, more powerups.
+//WAIT
+
+//APAGE
+//Z 12
+//XYTEXT 9 9 òEasy
+//XYTEXT 9 12 óMedium
+//XYTEXT 9 15 òHard
+//XYTEXT 5 18                               ð
+//XYTEXT 5 19                               ð
+//WAIT
+
+//APAGE
+//Z 15
+//XYTEXT 9 9 òEasy
+//XYTEXT 9 12 òMedium
+//XYTEXT 9 15 óHard
+//XYTEXT 5 18                               ð
+//XYTEXT 5 19                               ð
+//XYTEXT 10 18 Tougher/more enemies.
+//XYTEXT 10 19    Less powerups.
+//WAIT
+//PAGESEND
+//END
+```
 
 I'm not sure why menus were done this way, it seems quite cumbersome to edit the scripts and make sure everything is consistent. Maybe there was a helper program which would generate DukeScript out of a more high-level definition?
 
@@ -140,14 +180,14 @@ The basic principle is enhanced by a few additional commands.
 
 `MENU <index>` - sets up persistent selection for the current script. This means that the selected page index will be stored when the script terminates, and restored when the script is executed again later, even if other scripts have been run in the meantime. This isn't saved on disk however, so it gets reset when quitting and restarting the game.
 
-The index argument specifies a slot to use for persisting selection. There are TODO persistent selection storage slots in total. Different scripts can use different slots in order to have their selection persisted independently of each other. The initial value for all slots is 0, except for slot TODO, which is initially 1 - this is so that the difficulty selection menu, which uses that slot index, starts out at "Medium" by default.
+The index argument specifies a slot to use for persisting selection. There are 8 persistent selection storage slots in total. Different scripts can use different slots in order to have their selection persisted independently of each other. The initial value for all slots is 0, except for slot 0, which is initially 2 (1-based indexing) - this is so that the difficulty selection menu, which uses that slot index, starts out at "Medium" by default.
 
-`TOGGS <x_pos> <count> [<y_pos> <id>]` - sets up a series (with `count` specifying the number) of check boxes at the specified x position (given in tiles). For each checkbox, a pair of y position (in tiles) and ID has to be specified. The ID numbers are used to TODO.
+`TOGGS <x_pos> <count> [<y_pos> <id>]` - sets up a series (with `count` specifying the number) of check boxes at the specified x position (given in tiles). For each checkbox, a pair of y position (in tiles) and ID has to be specified. The IDs are used to TODO.
 
-To specify three checkboxes at positions `4,4`, `4,6`, and `4,9` with IDs 1, 4, and 6, you would write:
+To specify three checkboxes at positions `4,4`, `4,6`, and `4,9` with IDs A, B, and C, you would write:
 
 ```
-//TOGGS 4 3 4 1 6 4 9 6
+//TOGGS 4 3 4 A 6 B 9 C
 ```
 
-`Z <index>` - enables the animated menu selection indicator (spinning arrow). The animation continues while a `WAIT` command is executing. The index argument specifies the vertical position as menu item index. The actual positions are hardcoded, with index 0 placed at TODO, the next one at 2 tiles down etc. Once enabled, the cursor cannot be disabled again except by executing a different script.
+`Z <y_pos>` - enables the animated menu selection indicator (spinning arrow). The animation continues while a `WAIT` command is executing. The `y_pos` argument specifies the vertical position in tiles. Once enabled, the cursor cannot be disabled again except by executing a different script.
