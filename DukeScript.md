@@ -82,7 +82,7 @@ Has no effect in RigelEngine. In the original implementation, this command makes
 
 #### `WAIT`
 
-Pases script execution until the user presses any key. Animations like the news reporter's talking mouth or the spinning arrow menu selection cursor continue to play. If the Escape key is pressed, script execution will be terminated immediately.
+Pauses script execution until the user presses any key. Animations like the news reporter's talking mouth or the spinning arrow menu selection cursor continue to play. If the Escape key is pressed, script execution will be terminated immediately.
 
 #### `DELAY <duration>`
 
