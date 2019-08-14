@@ -118,13 +118,21 @@ Stops currently running news reporter talking mouth animation (started via `BABB
 
 These commands allow showing a message box on screen. A message box is defined using multiple commands, one to start the declaration, and one subsequent command for each line of text.
 
-`CENTERWINDOW <y> <width> <height>` - marks the start of a message box declaration of the given size, at the given y position. Any subsequent `CWTEXT` and `SKLINE` commands will be included in the message box. The message box declaration is complete once any other type of command besides the aforementioned two is encountered. At that point, the message box slide in animation is shown, the text is drawn into the message box, and then script execution continues.
+#### `CENTERWINDOW <y> <width> <height>`
 
-`CWTEXT <text>` - adds the given text to the message box as one line.
+Marks the start of a message box declaration of the given size, at the given y position. Any subsequent `CWTEXT` and `SKLINE` commands will be included in the message box. The message box declaration is complete once any other type of command besides the aforementioned two is encountered. At that point, the message box slide in animation is shown, the text is drawn into the message box, and then script execution continues.
 
-`SKLINE` - adds an empty line to the message box.
+#### `CWTEXT <text>`
 
-`SHIFTWIN` - offsets any subsequent message boxes to the left by 3 tiles. Cannot be undone except by executing a new script. This is used for in-game message boxes, to make them appear centered inside the gameplay area of the screen (which is made smaller compared to the full screen due to the HUD). Note that this command has no arguments, the offset is hardcoded. But some of the DukeScript files supply an argument when using this command. My theory is that the command required an argument at some point, but this was changed during development, and not at all the scripts were updated.
+Adds the given text to the message box as one line.
+
+#### `SKLINE`
+
+Adds an empty line to the message box.
+
+#### `SHIFTWIN`
+
+Offsets any subsequent message boxes to the left by 3 tiles. Cannot be undone except by executing a new script. This is used for in-game message boxes, to make them appear centered inside the gameplay area of the screen (which is made smaller compared to the full screen due to the HUD). Note that this command has no arguments, the offset is hardcoded. But some of the DukeScript files supply an argument when using this command. My theory is that the command required an argument at some point, but this was changed during development, and not at all the scripts were updated.
 
 ## Paged scripts
 
@@ -136,15 +144,23 @@ By using `WAIT` as the last command on each page, script execution will halt unt
 
 The following commands are relevant for declaring paged scripts:
 
-`NOSOUNDS` - sets up paged content without menu functionality. If this command is omitted, a menu is declared instead (see below). More concretely, this command has two effects: No sound effect is played when switching pages (as the name suggests), and pressing Enter/Space will go to the next page instead of terminating the script.
+#### `NOSOUNDS`
 
-`PAGESSTART` - marks the beginning of the paged content declaration, and defines the first page. Any commands following this one are included in the first page.
+Sets up paged content without menu functionality. If this command is omitted, a menu is declared instead (see below). More concretely, this command has two effects: No sound effect is played when switching pages (as the name suggests), and pressing Enter/Space will go to the next page instead of terminating the script.
 
-`APAGE` - marks the beginning of a new page. Any subsequent commands will be part of the newly created page. As soon as another `APAGE` command is encountered, the current page is completed and the next page is started.
+#### `PAGESSTART`
 
-`PAGESEND` - marks the end of the paged content.
+Marks the beginning of the paged content declaration, and defines the first page. Any commands following this one are included in the first page.
 
-Here's an example, a trimmed down version of the script for the "Instructions" screen:
+#### `APAGE`
+
+Marks the beginning of a new page. Any subsequent commands will be part of the newly created page. As soon as another `APAGE` command is encountered, the current page is completed and the next page is started.
+
+#### `PAGESEND`
+
+Marks the end of the paged content.
+
+Here's an example for a paged script, a trimmed down version of the script for the "Instructions" screen:
 
 ```
 Instructions
@@ -171,6 +187,8 @@ Instructions
 //PAGESEND
 //END
 ```
+
+Notice how each page contains a `FADEOUT` and a `FADEIN` command - this makes for a smooth transition between pages instead of an abrupt switch.
 
 ## Menus
 
@@ -219,11 +237,15 @@ I'm not sure why menus were done this way, it seems quite cumbersome to edit the
 
 The basic principle is enhanced by a few additional commands.
 
-`MENU <index>` - sets up persistent selection for the current script. This means that the selected page index will be stored when the script terminates, and restored when the script is executed again later, even if other scripts have been run in the meantime. This isn't saved on disk however, so it gets reset when quitting and restarting the game.
+#### `MENU <index>`
+
+Sets up persistent selection for the current script. This means that the selected page index will be stored when the script terminates, and restored when the script is executed again later, even if other scripts have been run in the meantime. This isn't saved on disk however, so it gets reset when quitting and restarting the game.
 
 The index argument specifies a slot to use for persisting selection. There are 8 persistent selection storage slots in total. Different scripts can use different slots in order to have their selection persisted independently of each other. The initial value for all slots is 0, except for slot 0, which is initially 2 (1-based indexing) - this is so that the difficulty selection menu, which uses that slot index, starts out at "Medium" by default.
 
-`TOGGS <x_pos> <count> [<y_pos> <id>]` - sets up a series (with `count` specifying the number) of check boxes at the specified x position (given in tiles). For each checkbox, a pair of y position (in tiles) and ID has to be specified. The IDs are used to TODO.
+#### `TOGGS <x_pos> <count> [<y_pos> <id>]`
+
+Sets up a series (with `count` specifying the number) of check boxes at the specified x position (given in tiles). For each checkbox, a pair of y position (in tiles) and ID has to be specified. The IDs are used to TODO.
 
 To specify three checkboxes at positions `4,4`, `4,6`, and `4,9` with IDs A, B, and C, you would write:
 
@@ -231,4 +253,6 @@ To specify three checkboxes at positions `4,4`, `4,6`, and `4,9` with IDs A, B, 
 //TOGGS 4 3 4 A 6 B 9 C
 ```
 
-`Z <y_pos>` - enables the animated menu selection indicator (spinning arrow). The animation continues while a `WAIT` command is executing. The `y_pos` argument specifies the vertical position in tiles. Once enabled, the cursor cannot be disabled again except by executing a different script.
+#### `Z <y_pos>`
+
+Enables the animated menu selection indicator (spinning arrow). The animation continues while a `WAIT` command is executing. The `y_pos` argument specifies the vertical position in tiles. Once enabled, the cursor cannot be disabled again except by executing a different script.
