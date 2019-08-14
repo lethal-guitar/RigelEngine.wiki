@@ -4,7 +4,7 @@ DukeScript (a name made up by me) is not a scripting language as it doesn't allo
 
 ## Structure of a DukeScript file
 
-A DukeScript file contains a collection of named scripts. A named script is introduced by stating its name on a single line, followed by an empty line. Each script consists of a list of commands, with each command occupying a single line starting with `//`. The command `//END` completes each named script. Here is an example file:
+A DukeScript file contains a collection of named scripts. A named script is introduced by stating its name on a single line, followed by an empty line. Each script consists of a list of commands, with each command occupying a single line starting with `//`. Empty lines between commands are allowed, and will be ignored. The command `//END` completes each named script. Here is an example file:
 
 ```
 ExampleScript
