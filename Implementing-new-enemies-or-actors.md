@@ -60,6 +60,6 @@ your behavior controller into a `BehaviorController` component:
 
 For an example, look at `enemies\boss_episode_1.hpp`.
 
-# Using state machines
+## Using state machines
 
-# Movement, collision detection etc.
+## Movement, collision detection etc.
