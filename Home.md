@@ -6,7 +6,7 @@
 * [Implementing new enemies/actors](Implementing-new-enemies-or-actors)
 * [DukeScript](DukeScript)
 
-## Debugging features
+### Debugging features
 
 At any time, you can press `F6` to toggle showing a FPS counter.
 
