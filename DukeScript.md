@@ -40,15 +40,25 @@ With all of this in mind, let's have a look at the available commands.
 
 ### General drawing commands
 
-`FADEOUT` - does a fade-out of the whole screen. The screen will remain dark until a `FADEIN` command is issued. But other drawing commands still work while the screen is black, there won't be anything visible immediately but they still draw to the canvas. This makes it possible to compose an image out of several elements by issuing various drawing commands, and then making everything visible at once with a fade-in.
+#### `FADEOUT`
 
-`FADEIN` - does a fade-in of the whole screen.
+Does a fade-out of the whole screen. The screen will remain dark until a `FADEIN` command is issued. But other drawing commands still work while the screen is black, there won't be anything visible immediately but they still draw to the canvas. This makes it possible to compose an image out of several elements by issuing various drawing commands, and then making everything visible at once with a fade-in.
 
-`LOADRAW <filename>` - loads full-screen image and palette from the given file, draws the image onto the screen (replacing anything previously visible), and sets the palette for any subsequent drawing commands.
+#### `FADEIN`
 
-`GETPAL <filename>` - loads a palette from the given file. Any subsequent sprite and text drawing commands will use this palette.
+Does a fade-in of the whole screen.
 
-`XYTEXT <x> <y> <text_or_image_spec>` - displays text, or a sprite, at the position specified by `x` and `y`. The unit for positions is tiles, i.e. blocks of 8x8 pixels. Position 0,0 is at the top-left of the screen. By default, this command draws the text given in the 3rd argument (rest of the line, may contain spaces) at the specified position, but there are special "markup" bytes that make it possible to draw larger text or an image instead.
+#### `LOADRAW <filename>`
+
+Loads full-screen image and palette from the given file, draws the image onto the screen (replacing anything previously visible), and sets the palette for any subsequent drawing commands.
+
+#### `GETPAL <filename>`
+
+Loads a palette from the given file. Any subsequent sprite and text drawing commands will use this palette.
+
+#### `XYTEXT <x> <y> <text_or_image_spec>`
+
+Displays text, or a sprite, at the position specified by `x` and `y`. The unit for positions is tiles, i.e. blocks of 8x8 pixels. Position 0,0 is at the top-left of the screen. By default, this command draws the text given in the 3rd argument (rest of the line, may contain spaces) at the specified position, but there are special "markup" bytes that make it possible to draw larger text or an image instead.
 
 Large text is triggered by a character with a value >= `0xF0`. Any text following this marker byte will be drawn with a larger font, and colorized according to the low nibble of the marker byte, which is treated as an index into the color palette. E.g. a marker byte of `F5` will use the color index 5. The marker byte can occur at the beginning of the text (entire text is drawn large) or in the middle of the text (text preceding the marker byte is drawn normally, all text afterwards is drawn large). The position of the large text will be offset to the right by 2 tiles from the specified position.
 
@@ -64,27 +74,45 @@ This will draw sprite 134, frame 2 at position 3,6.
 
 I don't know why the ability to draw images was implemented this way, it seems a dedicated "draw sprite" command would have been easier to use - but that's what they did.
 
-`SETCURRENTPAGE` - TBD
+#### `SETCURRENTPAGE`
+
+Has no effect in RigelEngine. In the original implementation, this command makes sure that any subsequent commands draw to the front buffer, and thus show up on screen. This is my hypothesis, but it needs more detailed inspection to figure out what exactly it's doing. Since it's unnecessary for RigelEngine, I didn't bother investigating further so far.
 
 ### Timing control commands
 
-`WAIT` - pauses script execution until the user presses any key. Animations like the news reporter's talking mouth or the spinning arrow menu selection cursor continue to play. If the Escape key is pressed, script execution will be terminated immediately.
+#### `WAIT`
 
-`DELAY <duration>` - pauses script execution until the specified amount of time has elapsed, or the user presses any key. If the Escape key is pressed, script execution will be terminated immediately. Animations keep playing, like with `WAIT`. The duration is specified using ticks, which are based on a 140 Hz timer. This means that a value of 140 results in waiting roughly one second, and a value of 1 is roughly 7 ms.
+Pases script execution until the user presses any key. Animations like the news reporter's talking mouth or the spinning arrow menu selection cursor continue to play. If the Escape key is pressed, script execution will be terminated immediately.
 
-`EXITTODEMO` - enables a 30 second timer. When the time has elapsed, it launches Duke Nukem's intro/demo loop (aka "attract mode"), where the game will repeatedly show a sequence consisting of the intro movies, a pre-recorded demo of the game etc. Any user input resets this timer back to 30 seconds. Used in the main menu only.
+#### `DELAY <duration>`
+
+Pauses script execution until the specified amount of time has elapsed, or the user presses any key. If the Escape key is pressed, script execution will be terminated immediately. Animations keep playing, like with `WAIT`. The duration is specified using ticks, which are based on a 140 Hz timer. This means that a value of 140 results in waiting roughly one second, and a value of 1 is roughly 7 ms.
+
+#### `EXITTODEMO`
+
+Enables a 30 second timer. When the time has elapsed, it launches Duke Nukem's intro/demo loop (aka "attract mode"), where the game will repeatedly show a sequence consisting of the intro movies, a pre-recorded demo of the game etc. Any user input resets this timer back to 30 seconds. Used in the main menu only.
 
 ### Specialized drawing commands
 
-`PAK` - *P*ress *A*ny *K*ey - this is a shorthand for displaying actor nr. 146, which is an image of the text "Press any key to continue", at position 0,0. It is meant to be used with the full-screen background image `MESSAGE.MNI`, which has a little menu navigation legend down at the bottom of the image. The "Press Any Key" actor image is designed to seamlessly replace this navigation legend.
+#### `PAK`
 
-`KEYS` - shows the currently configured key names for movement, jumping and shooting, as 6 lines of text. Very specific to the options menu, where it's used. The position of the text cannot be specified.
+*P*ress *A*ny *K*ey - this is a shorthand for displaying actor nr. 146, which is an image of the text "Press any key to continue", at position 0,0. It is meant to be used with the full-screen background image `MESSAGE.MNI`, which has a little menu navigation legend down at the bottom of the image. The "Press Any Key" actor image is designed to seamlessly replace this navigation legend.
 
-`GETNAMES <selected_index>` - shows the names of all saved games as 8 lines of big text. The line corresponding to the given selected index will be drawn in a brighter color. The positions of the lines are hardcoded.
+#### `KEYS`
 
-`BABBLEON <duration>` - starts a sprite-based animation of a talking mouth (actor ID 297), matching the "news reporter" background image `STORY1.MNI`. The animation will continue to play while a `DELAY` or `WAIT` command is running. The animation stops after the given duration has elapsed, or when a `BABBLEOFF` command is issued. The duration is specified in ticks (see above).
+Shows the currently configured key names for movement, jumping and shooting, as 6 lines of text. Very specific to the options menu, where it's used. The position of the text cannot be specified.
 
-`BABBLEOFF` - stops currently running news reporter talking mouth animation (started via `BABBLEON`), and draws the "closed mouth" sprite frame onto the screen, to restore the image back to a "not talking" state.
+#### `GETNAMES <selected_index>`
+
+Shows the names of all saved games as 8 lines of big text. The line corresponding to the given selected index will be drawn in a brighter color. The positions of the lines are hardcoded.
+
+#### `BABBLEON <duration>`
+
+Starts a sprite-based animation of a talking mouth (actor ID 297), matching the "news reporter" background image `STORY1.MNI`. The animation will continue to play while a `DELAY` or `WAIT` command is running. The animation stops after the given duration has elapsed, or when a `BABBLEOFF` command is issued. The duration is specified in ticks (see above).
+
+#### `BABBLEOFF`
+
+Stops currently running news reporter talking mouth animation (started via `BABBLEON`), and draws the "closed mouth" sprite frame onto the screen, to restore the image back to a "not talking" state.
 
 ### Message boxes
 
