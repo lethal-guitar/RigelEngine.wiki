@@ -2,7 +2,7 @@
 
 ## Info for developers
 
-* [Guide: Reverse engineering enemy behavior](Guide-Reverse-engineering-enemy-behavior)
+* [Guide: Reverse engineering enemy behavior](Guide\:-Reverse-engineering-enemy-behavior)
 * Guide: Implementing new enemies/actors
 * [DukeScript](DukeScript)
 
