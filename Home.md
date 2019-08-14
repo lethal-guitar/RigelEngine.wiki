@@ -1,5 +1,11 @@
 # Welcome to the RigelEngine wiki!
 
+## Info for developers
+
+* [Guide: Reverse engineering enemy behavior](Guide:-Reverse-engineering-enemy-behavior)
+* Guide: Implementing new enemies/actors
+* [DukeScript](DukeScript)
+
 ## Debugging features
 
 At any time, you can press `F6` to toggle showing a FPS counter.
