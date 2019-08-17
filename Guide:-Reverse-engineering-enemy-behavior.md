@@ -119,7 +119,7 @@ Some actions in the game cause destruction of parts of the map. A visual effect 
 
 Todo: move to beginning
 
-I'm using Ida Pro 6 for reverse-engineering, as it's available for free. Nowadays, you can get Ida 7 as freeware, but the database format isn't compatible with version 6, so I'm sticking to the older version.
+I'm using Ida Pro 5 for reverse-engineering, as it's available for free. Nowadays, you can get Ida 7 as freeware, but the database format isn't compatible with version 5, so I'm sticking to the older version.
 
 I have already spent a lot of time reverse engineering the original executable (registered version), so almost all of the functions and variables are already named, some places have comments. You can download my Ida Pro database file here: TODO link
 
