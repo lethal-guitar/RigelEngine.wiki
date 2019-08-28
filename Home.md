@@ -2,6 +2,8 @@
 
 ## Info for developers
 
+* [Architecture overview](Architecture-overview)
+* [Rendering backend](Rendering-backend)
 * [Guide: Reverse engineering enemy behavior](https://github.com/lethal-guitar/RigelEngine/wiki/Guide:-Reverse-engineering-enemy-behavior)
 * [Implementing new enemies/actors](Implementing-new-enemies-or-actors)
 * [DukeScript](DukeScript)
