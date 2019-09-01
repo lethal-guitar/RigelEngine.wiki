@@ -1,6 +1,6 @@
 # Structure and layers
 
-RigelEngine consists of a collection of packages (directories below the `src` directory), and a top-level package which implements the actual executable based on the other packages (all the files which are directly inside the `src` directory). See [src/README.md](https://github.com/lethal-guitar/RigelEngine/blob/master/src/README.md) for an overview of what each package is about.
+RigelEngine consists of a collection of packages (directories below the `src` directory), and a top-level package (all the files which are directly inside the `src` directory) which implements the actual executable based on the other packages. See [src/README.md](https://github.com/lethal-guitar/RigelEngine/blob/master/src/README.md) for an overview of what each package is about.
 
 Ihe architecture can be further divided into a few layers:
 
