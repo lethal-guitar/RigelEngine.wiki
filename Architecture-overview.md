@@ -37,10 +37,40 @@ The main loop layer also provides a mechanism for fading out and fading in the e
 
 ## Engine
 
-The "engine" is used to implement the actual gameplay. It's based on the [Entity-Component-System](https://www.gamedev.net/articles/programming/general-and-gameplay-programming/understanding-component-entity-systems-r3013/) architecture, and uses the [`entityx`](https://github.com/alecthomas/entityx) library as basis.
+The engine layer is used to implement the actual gameplay. It's based on the [Entity-Component-System](https://www.gamedev.net/articles/programming/general-and-gameplay-programming/understanding-component-entity-systems-r3013/) architecture, and uses the [`entityx`](https://github.com/alecthomas/entityx) library as basis.
 
-There isn't really a single piece of code making up the engine, only a a collection of components, systems, and utilities providing low-level building blocks for the rest of the game logic. For more information on these building blocks, have a look at [Engine layer](Engine-layer).
+There isn't really a single piece of code making up the engine, only a collection of components, systems, and utilities providing low-level building blocks for the rest of the game logic. For more information on these building blocks, have a look at [Engine layer](Engine-layer).
 
 ## Gameplay code
 
-# Resource management
+On top of the engine code we can find the gameplay code, or game logic. This can roughly be split into the following parts: 
+
+1. Pieces of game logic, like e.g. the behavior code for all the enemies, interactive objects etc.
+2. Entity creation and configuration: Creating the right kinds of entities/game objects to match what's specified in the level data file
+3. The overall orchestration of all these pieces into gameplay.
+
+### Gameplay orchestration
+
+The latter is represented by the class [`GameWorld`](https://github.com/lethal-guitar/RigelEngine/blob/d7587e082e39a05dd5883ce9d4aee8ad2fab9548/src/game_logic/game_world.hpp#L78), which provides a simple interface facade for the game: Player input goes in, a rendered image of the game comes out. Notably, this class isn't concerned with timing of any kind - it just provides game logic and rendering of the world. It also doesn't care about the source of the player input - it could come from a real player pressing keys on the keyboard, but it could also be a pre-recorded sequence of button presses, or even an AI playing the game.
+
+All of these aspects are handled by another class, `GameRunner`. It forwards the player's button presses to the `GameWorld`, and takes care of timing to make the game run at the right speed.
+
+To learn more about gameplay code and the inner workings of the `GameWorld` class, refer to [Gameplay architecture](Gameplay-architecture).
+
+### Game sessions and map sessions
+
+Both `GameWorld` and `GameRunner` are only concerned with playing a single level of the game. Since Duke Nukem II has infinite lives and no game over state, playing a single level continues until either the player reaches the exit, or decided to quit the game. I refer to this as "map session".
+
+Of course, there is more than one level in the game. After each level, a bonus screen is shown, followed by the next level. The last level of each episode features a boss enemy. After defeating the boss, a short sequence of images is shown to advance the game's story, followed by the high score list. After that, the player is sent back to the main menu, where they can start playing the next episode if desired. This whole progression is what I call a "game session".
+
+To recap: A "map session" is a single level, it ends when the level is finished, or when the player quits. A "game session" is a series of map sessions, progressing through all the levels in a single episode. The latter is implemented by the `GameSessionMode` class, which instantiates a new `GameRunner` for each level, and also takes care of managing the bonus screen, story sequence etc.
+
+Starting a new map session requires a "session ID": Episode number, level number, and difficulty. Alternatively, a saved game can be loaded. Similarly, starting a game session can be done with episode number and difficulty, or from a saved game. Difficulty can't be changed once a game session has been started.
+
+# Resource management and asset loading
+
+RigelEngine's resource management model is fairly simple. The original game stores almost all of its assets/resources in a single package file, called `NUKEM2.CMP`. Because this file is extremely small for today's standards (5 MB for the full version), RigelEngine loads it into memory completely once at startup, and then gives out data like textures, level data from this in-memory copy of the file.
+
+Assets are converted on the fly from their original formats into data structures that the rest of the code can work with. For example, images are converted from indexed 16-color bitmaps into 32-bit RGBA bitmaps, sound effects are converted into 16-bit signed PCM buffers, etc.
+
+All of these conversions are handled by dedicated parsing code in the `loader` package. The `ResourceLoader` class provides an easy to use facade for all of this functionality.
