@@ -59,7 +59,7 @@ To learn more about gameplay code and the inner workings of the `GameWorld` clas
 
 ### Game sessions and map sessions
 
-Both `GameWorld` and `GameRunner` are only concerned with playing a single level of the game. Since Duke Nukem II has infinite lives and no game over state, playing a single level continues until either the player reaches the exit, or decided to quit the game. I refer to this as "map session".
+Both `GameWorld` and `GameRunner` are only concerned with playing a single level of the game. Since Duke Nukem II has infinite lifes and no 'game over' state, playing a single level continues until either the player reaches the exit, or decides to quit the game. I refer to this as "map session".
 
 Of course, there is more than one level in the game. After each level, a bonus screen is shown, followed by the next level. The last level of each episode features a boss enemy. After defeating the boss, a short sequence of images is shown to advance the game's story, followed by the high score list. After that, the player is sent back to the main menu, where they can start playing the next episode if desired. This whole progression is what I call a "game session".
 
