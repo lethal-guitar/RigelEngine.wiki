@@ -69,7 +69,7 @@ Starting a new map session requires a "session ID": Episode number, level number
 
 # Resource management and asset loading
 
-RigelEngine's resource management model is fairly simple. The original game stores almost all of its assets/resources in a single package file, called `NUKEM2.CMP`. Because this file is extremely small for today's standards (5 MB for the full version), RigelEngine loads it into memory completely once at startup, and then gives out data like textures, level data from this in-memory copy of the file.
+RigelEngine's resource management model is fairly simple. The original game stores almost all of its assets/resources in a single package file, called `NUKEM2.CMP`. Because this file is extremely small for today's standards (5 MB for the full version), RigelEngine loads the entire file into memory at startup, and then gives out data like textures, level data etc. from this in-memory copy of the file.
 
 Assets are converted on the fly from their original formats into data structures that the rest of the code can work with. For example, images are converted from indexed 16-color bitmaps into 32-bit RGBA bitmaps, sound effects are converted into 16-bit signed PCM buffers, etc.
 
