@@ -17,9 +17,17 @@ The project is based on [SDL](https://www.libsdl.org/) for platform abstraction 
 
 A 2D rendering API is implemented on top of OpenGL. See [Rendering Backend](Rendering-backend) for more information. The API is provided to higher layers in form of the [`rigel::renderer::Renderer`](https://github.com/lethal-guitar/RigelEngine/blob/d7587e082e39a05dd5883ce9d4aee8ad2fab9548/src/renderer/renderer.hpp#L146) class. There is exactly one instance of this class at run-time. The dependency is passed on to clients with a pointer to that instance.
 
+### The game service provider
+
+Other functionality provided by the platform layer is exposed via a single dependency, the [`IGameServiceProvider`](https://github.com/lethal-guitar/RigelEngine/blob/d7587e082e39a05dd5883ce9d4aee8ad2fab9548/src/common/game_service_provider.hpp#L30) interface. Like the renderer, this is passed down to clients via a pointer.
+
 ### Audio
 
-The audio API exposed by this layer is much simpler compared to rendering, consisting of just [a few functions](https://github.com/lethal-guitar/RigelEngine/blob/d7587e082e39a05dd5883ce9d4aee8ad2fab9548/src/common/game_service_provider.hpp#L38) to play a sound effect or start playing a song. Clients get access to audio via a pointer to a `rigel::IGameServiceProvider` object.
+The audio API exposed by this layer is much simpler compared to rendering, consisting of just [a few functions](https://github.com/lethal-guitar/RigelEngine/blob/d7587e082e39a05dd5883ce9d4aee8ad2fab9548/src/common/game_service_provider.hpp#L38) to play a sound effect or start playing a song. Clients get access to audio via the `IGameServiceProvider`.
+
+Available sound effects are limited to the set of sound IDs defined by the [corresponding enum](https://github.com/lethal-guitar/RigelEngine/blob/d7587e082e39a05dd5883ce9d4aee8ad2fab9548/src/data/sound_ids.hpp#L22). These sound IDs are also used to identify which sound to play. All available sound effects are converted to PCM and resampled once at startup, and stay in memory after that, ready to play.
+
+Music, on the other hand, is identified by filename. Since the original game's music comes in an [AdLib-specific format](http://www.shikadi.net/moddingwiki/IMF_Format), an AdLib emulator is necessary to produce audio from the music data. The emulation happens on the fly, during music playback: Everytime samples are requested by SDL Mixer, pending AdLib commands are fed to the emulator and audio is rendered. This process is implemented by the [`ImfPlayer`](https://github.com/lethal-guitar/RigelEngine/blob/d7587e082e39a05dd5883ce9d4aee8ad2fab9548/src/engine/imf_player.hpp#L28) class.
 
 ## Main loop
 
