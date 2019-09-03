@@ -1,3 +1,5 @@
+This page gives a fairly high-level overview of the project's architecture, with links to sub-pages for specific parts of the code base. If you'd like to see a more detailed look at what's involved in rendering a single frame of the game, take a look at [Anatomy of a frame](Anatomy-of-a-frame).
+
 # Structure and layers
 
 RigelEngine consists of a collection of packages (directories below the `src` directory), and a top-level package (all the files which are directly inside the `src` directory). See [src/README.md](https://github.com/lethal-guitar/RigelEngine/blob/master/src/README.md) for an overview of what each package is about.
