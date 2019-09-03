@@ -59,13 +59,20 @@ On top of the engine code we can find the gameplay code, or game logic. This can
 2. Entity creation and configuration: Creating the right kinds of entities/game objects to match what's specified in the level data file
 3. The overall orchestration of all these pieces into gameplay.
 
-### Gameplay orchestration
-
 The latter is represented by the class [`GameWorld`](https://github.com/lethal-guitar/RigelEngine/blob/d7587e082e39a05dd5883ce9d4aee8ad2fab9548/src/game_logic/game_world.hpp#L78), which provides a simple interface facade for the game: Player input goes in, a rendered image of the game comes out. Notably, this class isn't concerned with timing of any kind - it just provides game logic and rendering of the world. It also doesn't care about the source of the player input - it could come from a real player pressing keys on the keyboard, but it could also be a pre-recorded sequence of button presses, or even an AI playing the game.
 
 All of these aspects are handled by another class, `GameRunner`. It forwards the player's button presses to the `GameWorld`, and takes care of timing to make the game run at the right speed.
 
 To learn more about gameplay code and the inner workings of the `GameWorld` class, refer to [Gameplay architecture](Gameplay-architecture).
+
+### Logical frame rate and rendering frame rate
+
+The original Duke Nukem II runs at a speed of roughly 14 to 17 FPS, depending on how fast the machine is. In order to keep the experience authentic, RigelEngine needs to run game logic at a similar speed. The game's graphics are not very demanding for modern hardware though, and it's easy to render the game at a much higher frame rate. Therefore, I decided on the following for RigelEngine:
+
+* Rendering happens at the display refresh rate by default, which is most commonly 60 Hz
+* All game logic runs at 15 FPS, which is close to the speed of running the game on period-appropriate hardware (i.e. a 486 or 386 PC), and also neatly divides 60 FPS, resulting in one game logic update every 4 frames
+
+At the moment, this means that 3 out of 4 frames will be showing a picture that's identical to the previous frame. But in the future, optional motion interpolation will make it possible to make use of the higher rendering frame rate while keeping the original game logic speed.
 
 ### Game sessions and map sessions
 
