@@ -15,9 +15,9 @@ There are three coordinate systems in RigelEngine: World, local, and screen.
 
 World coordinates are relative to the entire map, with `0,0` being at the top-left of the map. The maximum x and y depend on the size of the map. Depending on the camera position, a world coordinate can be on-screen or off-screen.
 
-Local coordinates are relative to an object.
+Local coordinates are relative to an object. To turn a local coordinate into a world coordinate, the object's world position is added to the local coordinate.
 
-Screen coordinates are relative to the screen, meaning `0,0` is always at the top-left of the screen, and `31,19` is bottom-right (in non-widescreen mode). 
+Screen coordinates are relative to the screen, meaning `0,0` is always at the top-left of the screen, and `31,19` is bottom-right (in non-widescreen mode). To convert from world to screen coordinates, the camera position is subtracted from a world position.
 
 The following picture illustrates these different coordinate systems:
 
@@ -35,6 +35,14 @@ The most commonly used components are `WorldPosition` and `BoundingBox`. The for
 
 Note that the rectangle's _bottom-left_ corner corresponds to the entity's world position by default. The rectangle can also define an offset, to adjust that. The following image illustrates position and bounding box:
 
+Todo
+
+## Orientation
+
+## Active state and activation policy
+
+## Life-time control
+
 # Rendering
 
 There are three different types of visual elements making up a RigelEngine scene: Map, sprites, and particles.
@@ -50,6 +58,8 @@ The map is drawn by the `MapRenderer` class. It consists of three layers, with s
 Sprites can appear between background and foreground, or on top of the foreground.
 
 The map is not represented by entities, but by a 2-dimensional array of tile indices. The `MapRenderer` operates directly on that grid. The appearance of the map depends on the _tile set_, which is given to the `MapRenderer` in form of a texture. Tile indices are used to choose a sub-section of that texture when displaying a tile.
+
+Tile debris, i.e. parts of the map exploding, is drawn by the `MapRenderer` as well.
 
 ## Sprite rendering
 
