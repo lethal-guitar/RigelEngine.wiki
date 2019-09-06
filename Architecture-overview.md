@@ -87,6 +87,8 @@ RigelEngine's resource management model is fairly simple. The original game stor
 
 Assets are converted on the fly from their original formats into data structures that the rest of the code can work with. For example, images are converted from indexed 16-color bitmaps into 32-bit RGBA bitmaps, sound effects are converted into 16-bit signed PCM buffers, etc.
 
-All of these conversions are handled by dedicated parsing code in the `loader` package. The `ResourceLoader` class provides an easy to use facade for all of this functionality. The following image illustrates the overall structure:
+All of these conversions are handled by dedicated parsing code in the `loader` package. The `ResourceLoader` class provides an easy to use facade for all of this functionality. The following image illustrates how the various components involved interact, and where the `ResourceLoader` gets data from:
 
 ![Resource loading architecture overview](images/resource-loader-architecture.svg)
+
+## The game path
