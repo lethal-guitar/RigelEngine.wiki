@@ -92,4 +92,4 @@ Assets are converted on the fly from their original formats into data structures
 
 All of these conversions are handled by dedicated parsing code in the `loader` package. The `ResourceLoader` class provides an easy to use facade for all of this functionality.
 
-[images/resource-loader-architecture.svg]
+![Resource loading architecture overview](images/resource-loader-architecture.svg)
