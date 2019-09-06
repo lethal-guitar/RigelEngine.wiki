@@ -6,10 +6,7 @@ RigelEngine consists of a collection of packages (directories below the `src` di
 
 The architecture can be further divided into a few layers:
 
-* platform layer and rendering backend
-* top-level infrastructure, which runs the main loop and manages different game modes
-* the in-game engine, based on the Entity-Component-System architecture
-* gameplay code.
+![RigelEngine architecture: layers](images/layers.svg)
 
 ## Platform layer and rendering
 
