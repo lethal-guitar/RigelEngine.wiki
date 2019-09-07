@@ -31,7 +31,7 @@ Aside from particles and the world/map, everything in RigelEngine is represented
 
 ## Position and bounding box
 
-The most commonly used components are `WorldPosition` and `BoundingBox`. The former locates an entity inside the world (as the name suggests), by giving it a position (x and y) in the world coordinate system. The latter gives the entity a size, by defining a rectangle (in object space). The bounding box also defined how an entity collides with the world and other entities (see below).
+The most commonly used components are `WorldPosition` and `BoundingBox`. The former locates an entity inside the world (as the name suggests), by giving it a position (x and y) in the world coordinate system. The latter gives the entity a size, by defining a rectangle (in object space). The bounding box also defines how an entity collides with the world and other entities (see below).
 
 Note that the rectangle's _bottom-left_ corner corresponds to the entity's world position by default. The rectangle can also define an offset, to adjust that. The following image illustrates position and bounding box:
 
