@@ -12,6 +12,6 @@ Aside from a few exceptions which draw individual pixels, all of Duke Nukem's gr
 
 ## Lines and rectangles
 
-# Scaling, translation and clip text
+# Scaling, translation and clip rect
 
 # Using render targets
