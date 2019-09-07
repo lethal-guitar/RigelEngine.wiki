@@ -87,6 +87,8 @@ To make an entity appear visually, it needs to have a `Sprite` component attache
 
 ### Virtual and real frames
 
+## Automated animation
+
 # Collision detection and movement
 
 ## Collision with the world
