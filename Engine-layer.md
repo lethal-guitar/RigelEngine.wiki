@@ -39,9 +39,25 @@ Todo
 
 ## Orientation
 
+'Orientation' refers to whether an entity is facing left or right. Sprite drawing can be configured to take orientation into account, in order to draw a different sprite frame based on the entity's orientation (see [Sprite rendering](#Sprite-rendering)). Orientation can be converted into a movement value, to influence direction of movement (see [Movement](#Movement)). Aside from that, behavior controller code might use the orientation component for various purposes, like determining which direction to fire shots in, or whether an enemy can see the player. These are outside of the responsibility of the engine layer, though.
+
 ## Active state and activation policy
 
+In the original Duke Nukem II, most enemies (and other objects) are only active when on screen. This was most likely a performance optimization at the time, because fewer objects to process meant less CPU time was required. But it has gameplay purposes as well, for example hidden items that only fall down if the player looks up etc. However, some objects are always active, and some are always active once they have been on screen once.
+
+In RigelEngine, all of this is provided by the `Active` and `ActivationSettings` components. The former will be assigned or removed each frame, depending on whether the entity should currently be active. This is implemented by the Entity Activation System (`markActiveEntities` function). Other systems can use the presence or absence of the `Active` component to decide if they want to process an entity or not.
+
+By default, entities will be active only when on screen. Assigning a `ActivationSettings` component can override this. It has a `Policy` member, which specifies when the entity should be active: Always, when on screen, or always after it has been on screen once.
+
 ## Life-time control
+
+Most entities will be destroyed at some point. In some cases, this depends on a specific condition: Projectiles, for example, disappear once they are not visible on screen anymore. Water drops disappear when touching the ground. Explosion effects disappear once their animation has finished playing.
+
+To automate these relatively common cases, the engine provides a `AutoDestroy` component. An entity which features this component will automatically be destroyed by the engine if one of the conditions specified in the component becomes true. Currently, the available conditions are:
+
+* `OnWorldCollision`: Entity will be destroyed if it collides with the world. Requires the entity to be physics-enabled (i.e., have a `MovingBody` component) in order to have an effect.
+* `OnLeavingActiveRegion`: Entity will be destroyed as soon as it doesn't have an `Active` component anymore. Note that if you create an entity in the middle of a frame, and you'd like it to have this condition, you need to assign an `Active` component manually, as otherwise, the entity would be destroyed immediately at the end of the current frame.
+* `OnTimeOutElapses`: Entity will be destroyed once it has existed for the specified number of frames.
 
 # Rendering
 
@@ -70,5 +86,9 @@ To make an entity appear visually, it needs to have a `Sprite` component attache
 ### Virtual and real frames
 
 # Collision detection and movement
+
+## Collision with the world
+
+## Movement
 
 # Physics
