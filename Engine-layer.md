@@ -41,6 +41,8 @@ Todo
 
 'Orientation' refers to whether an entity is facing left or right. Sprite drawing can be configured to take orientation into account, in order to draw a different sprite frame based on the entity's orientation (see [Sprite rendering](#Sprite-rendering)). Orientation can be converted into a movement value, to influence direction of movement (see [Movement](#Movement)). Aside from that, behavior controller code might use the orientation component for various purposes, like determining which direction to fire shots in, or whether an enemy can see the player. These are outside of the responsibility of the engine layer, though.
 
+![Orientation example image](images/orientation.png)
+
 ## Active state and activation policy
 
 In the original Duke Nukem II, most enemies (and other objects) are only active when on screen. This was most likely a performance optimization at the time, because fewer objects to process meant less CPU time was required. But it has gameplay purposes as well, for example hidden items that only fall down if the player looks up etc. However, some objects are always active, and some are always active once they have been on screen once.
