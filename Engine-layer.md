@@ -91,7 +91,29 @@ To make an entity appear visually, it needs to have a `Sprite` component attache
 
 # Collision detection and movement
 
+There are two types of collision in RigelEngine: Entity/Entity and Entity/World. At the moment, the engine layer only provides a mechanism for the latter. The former can easily be done by testing the bounding boxes of both entities for intersection.
+
 ## Collision with the world
+
+In Duke Nukem II, the map data itself doesn't define which parts of the world are solid and which ones allow objects to pass through. Instead, this is defined as part of the tile set. For each tile index in the tile set, a set of attributes defines which sides of the tile are solid (among other properties). A tile can be fully solid, only solid on top (allow passing through from below, but not from above) etc. The following picture shows the various possible combinations:
+
+TODO image
+
+Since the map is a grid of tile indices, we can retrieve the solidity information for each tile by looking up the tile index' attributes.
+
+Given a bounding box and a direction, we can then determine whether the bounding box is currently touching a solid part of the world:
+
+TODO image
+
+*Note*: There is no mechanism to determine if an entity is currently stuck inside a solid part of the map. Collision detection assumes that the object to be tested for collision is in a _valid_ location, meaning it doesn't intersect any solid parts of the map. Consequently, collision detection always has to be performed before moving an entity (unless having the entity move through walls is desired).
+
+In RigelEngine, this functionality is implemented in the `CollisionChecker` class.
+
+### Solid Body entities
+
+In addition to the map itself, entities can also act as solid parts of the world, when they have the `SolidBody` component. This is mainly to support sliding doors and elevators, which are not part of the map, but solid.
+
+The `CollisionChecker` automatically takes any `SolidBody` entities into account.
 
 ## Movement
 
