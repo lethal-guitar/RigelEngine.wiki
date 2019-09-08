@@ -122,3 +122,19 @@ The `CollisionChecker` automatically takes any `SolidBody` entities into account
 ## Movement
 
 # Physics
+
+Entities can be physics-enabled by assigning a `MovingBody` component. This makes it possible to have the entity move automatically in a given direction at a given speed (including collision detection), and applies gravity to the entity.
+
+To make an entity move, the `mVelocity` member of the `MovingBody` component needs to be set accordingly. 
+
+Gravity can be enabled and disabled by setting the `mGravityAffected` member. 
+
+Collision checking can be disabled by setting `mIgnoreCollisions` to `true`. Regardless of this setting, physics-enabled entities will generate a `CollidedWithWorld` event on collision with the world.
+
+Physics-enabled entities will also get pushed by conveyor belts.
+
+## Movement sequence
+
+For cases where a fixed velocity vector is insufficient to describe the desired motion, a `MovementSequence` component can be assigned. This contains a list of velocities, which will be used in sequence, one value per frame. Once the list has been exhausted, the entity will either stop moving, or keep moving with the last set velocity value (depending on configuration).
+
+TODO: Provide example
