@@ -92,3 +92,7 @@ All of these conversions are handled by dedicated parsing code in the `loader` p
 ![Resource loading architecture overview](images/resource-loader-architecture.svg)
 
 ## The game path
+
+To load resources from the original game data, RigelEngine needs to know where to find `NUKEM2.CMP` and a few other files. That's where the "game path" comes in. It points to an installation of the original Duke Nukem II Game. In order to create a `ResourceLoader`, the game needs to be given a valid game path at startup.
+
+Right now, RigelEngine cannot do much without a valid game path, aside from printing an error message. In the future, there are plans to have some functionality available without a game path, for example showing a UI that let's the user choose the installation directory, or even an automatic download of the (shareware) game data.
