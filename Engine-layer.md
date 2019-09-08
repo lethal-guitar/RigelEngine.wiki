@@ -35,7 +35,11 @@ The most commonly used components are `WorldPosition` and `BoundingBox`. The for
 
 Note that the rectangle's _bottom-left_ corner corresponds to the entity's world position by default. The rectangle can also define an offset, to adjust that. The following image illustrates position and bounding box:
 
-Todo
+![Example image showing sprite position and bounding box](images/position-and-bounding-box.png)
+
+The left-most image shows a sprite with a position and no bounding box. The sprite has a size of 4x5 tiles. Since the position refers to the bottom-left tile, positioning this sprite at world coordinates `10, 14` would result in covering the rectangle starting at `10, 10` and ending at `13,14`.
+The middle image shows an additional bounding box, which is made smaller than the sprite (Duke's protruding weapon doesn't participate in collision detection, therefore it makes sense to reduce the bounding box in size). This bounding box is defined as a rectangle at local coordinate `0, 0` with a size of `3, 5`, resulting in no offset from the position - the position matches with the lower left corner of the bounding box.
+Finally, the right-most image shows a sprite where the bounding box is offset from the position. In this case, the box is placed at local coordinate `0, -6` to give it an offset, and has a size of `4, 4`.
 
 ## Orientation
 
