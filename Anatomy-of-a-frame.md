@@ -1,8 +1,10 @@
-# Execution flow
+During gameplay, the game is in "game session mode". Consequently, the place where everything starts is `GameSessionMode::updateAndRender`, which is called from the main loop.
 
-Rendering a frame of RigelEngine starts at `GameSessionMode::updateAndRender`.
+`GameSessionMode`'s responsibility is to manage level progression, i.e. to start the next level once the current one has finished. As long as we're not done with the current level, we simply call `GameRunner::updateAndRender`.
 
-TODO expand
+`GameRunner`'s task is to feed the player's inputs (key or button presses) into the game logic, and to control timing. The game logic runs at a rate of 15 FPS, but rendering runs at the display refresh rate (usually 60 FPS). This means we need to keep track of how much time has elapsed, and call `GameWorld::update` if appropriate. All of this happens in `GameRunner::World::updateAndRender`.
+
+Independently from updating, we always call `GameWorld::render`, which is where the actual rendering takes place.
 
 # Layers
 
