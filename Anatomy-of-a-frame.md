@@ -6,6 +6,8 @@ During gameplay, the game is in "game session mode". Consequently, the place whe
 
 Independently from updating, we always call `GameWorld::render`, which is where the actual rendering takes place.
 
+There is a number of elements making up what you see on screen: The game world itself consists of multiple layers, and then there is the HUD and message display on top. Let's start by having a look at the layers.
+
 # Layers
 
 The following image shows an animation of the various layers making up RigelEngine's rendering being enabled one by one:
