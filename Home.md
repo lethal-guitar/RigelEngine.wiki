@@ -22,6 +22,8 @@ Further support in this direction is work in progress. Planned so far:
 
 ### Debugging features
 
+To enable debugging features, launch the game with command line option `-d`.
+
 At any time, you can press `F6` to toggle showing a FPS counter.
 
 While in game, you can:
@@ -30,6 +32,7 @@ While in game, you can:
 * press `C` to toggle showing collision data. This draws yellow lines on top of the map in all the places where tiles are considered solid. It also colors in ladders and climbable pipes.
 * press `G` to toggle drawing a tile grid on top of the map
 * press `S` to enter single-step mode. This will stop time from advancing in the game, making everything stop. Pressing space bar advances time by exactly one frame. Pressing `S` again goes back to normal.
+* Press `F10` to toggle god mode (player takes no damage). 
 
 ## Differences to the original Duke Nukem II executable
 
