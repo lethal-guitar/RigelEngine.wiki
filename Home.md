@@ -36,18 +36,22 @@ While in game, you can:
 
 ## Differences to the original Duke Nukem II executable
 
-### Optional modern enhancements
-
-* Widescreen mode: Uses the full width of the screen to draw the world during gameplay, instead of black bars on the left/right. This alters gameplay, since some enemies can come into view sooner than intended, and hidden parts of the level can become visible.
-
+RigelEngine aims to match the original gameplay as close as possible, while also improving on the experience in some aspects, and offering optional modern enhancements that wouldn't have been possible on original hardware of the time.
 
 ### Improvements
 
 * Sound and music volume can be adjusted
+* Display settings can be changed easily (windowed/fullscreen mode, V-Sync on/off etc.)
+* Up-scaling always preserves the correct aspect ratio
 * No loading screen when starting a new game/loading a saved game
 * Menus are much more responsive
-* Multiple sound effects can play at the same time
-* Lifted limitations for number of simultaneous explosions/particles/effects on screen
+* Improved gamepad support: Xbox and PS4 controllers are supported out of the box without any calibration or configuration neeeded.
+* Multiple sound effects can play at the same time. The original game only allows up to two effects to play simultaneously, and only if the two effects use different hardware components (AdLib/OPL2 vs. Sound Blaster).
+* Lifted limitations for number of simultaneous explosions/particles/effects on screen.
+
+### Optional modern enhancements
+
+* Widescreen mode: Uses the full width of the screen to draw the world during gameplay, instead of black bars on the left/right. This alters gameplay, since some enemies can come into view sooner than intended, and hidden parts of the level can become visible.
 
 ### Fixed bugs
 
@@ -59,3 +63,13 @@ This is a list of bugs that occur in the original Duke Nukem II, but are fixed i
 * The missile is missing one frame of animation in its "launch" sequence when shot from the left side
 * The horizontal sliding door actor has incorrect collision initially: The rightmost tile is not solid, and shots can pass through. Once the door has opened and closed once, it behaves correctly.
 * The game can crash on some levels when playing on hard difficulty and having music enabled.
+* When jumping off an elevator while in the air, Duke can sometimes clip through the elevator when reaching the ground.
+* The turkey shows a floating 100 when picked up, even though it doesn't give any score.
+
+### Preserved bugs
+
+Not all the bugs in the original game have been fixed, in order to keep the experience as close to the original as possible.
+
+* Watch bots (the robot with the big eye that jumps around a lot) can sometimes clip through the ceiling when jumping, damaging Duke even though he should be safe.
+* The collectable letters (N, U, K, E, M) each give 10.100 points instead of just 100. Contrary to what the game says, there is no additional 10.000 point bonus when collecting the letters out of order.
+* Bonus 6 is awarded if the player destroyed all red boxes with fire bombs inside. If a level doesn't contain any such boxes, the bonus is always awarded. This is not the case for other bonuses.
