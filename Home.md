@@ -20,6 +20,15 @@ Further support in this direction is work in progress. Planned so far:
 * [Implementing new enemies/actors](Implementing-new-enemies-or-actors)
 * [DukeScript](DukeScript)
 
+### Command line options
+
+The most important command line options are:
+
+* `-l`: jump to a specific level. E.g. `-l L5` to play the 5th level of episode 1.
+* `--player-pos X,Y`: To be used in combination with `-l`. Places the player at the given position instead of the regular starting point.
+* `-s`: skip intro movies, go straight to main menu
+* `-h`/`--help`: show all command line options
+
 ### Debugging features
 
 To enable debugging features, launch the game with command line option `-d`.
