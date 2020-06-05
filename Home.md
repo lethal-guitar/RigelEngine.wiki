@@ -74,6 +74,8 @@ This is a list of bugs that occur in the original Duke Nukem II, but are fixed i
 * The game can crash on some levels when playing on hard difficulty and having music enabled.
 * When jumping off an elevator while in the air, Duke can sometimes clip through the elevator when reaching the ground.
 * The turkey shows a floating 100 when picked up, even though it doesn't give any score.
+* Ammo display wrong when using flame thrower
+* Various minor animation glitches
 
 ### Preserved bugs
 
