@@ -53,7 +53,9 @@ While in game, you can:
 
 This is a list of bugs that occur in the original Duke Nukem II, but are fixed in Rigel Engine.
 
+* When dying while cloaked (e.g. by touching a force field/reactor) and respawning at a checkpoint, Duke stops being cloaked, but the item remains in his inventory, preventing a new cloak from spawning.
 * When music playback is disabled, the Apogee Logo movie will keep playing forever until a key is pressed, instead of moving on to the intro movie
 * Placing a Blue Guard enemy in the air will cause the game to lock up due to infinite recursion
 * The missile is missing one frame of animation in its "launch" sequence when shot from the left side
 * The horizontal sliding door actor has incorrect collision initially: The rightmost tile is not solid, and shots can pass through. Once the door has opened and closed once, it behaves correctly.
+* The game can crash on some levels when playing on hard difficulty and having music enabled.
