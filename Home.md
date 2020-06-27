@@ -54,7 +54,8 @@ RigelEngine aims to match the original gameplay as close as possible, while also
 * Up-scaling always preserves the correct aspect ratio
 * No loading screen when starting a new game/loading a saved game
 * Menus are much more responsive
-* Improved gamepad support: Xbox and PS4 controllers are supported out of the box without any calibration or configuration neeeded.
+* Improved gamepad support: Xbox, PS4, and similar controllers are supported out of the box without any calibration or configuration neeeded.
+* A new pause menu allows access to save/load/help/quit menus when using a gamepad (open using start button)
 * Multiple sound effects can play at the same time. The original game only allows up to two effects to play simultaneously, and only if the two effects use different hardware components (AdLib/OPL2 vs. Sound Blaster).
 * Lifted limitations for number of simultaneous explosions/particles/effects on screen.
 
