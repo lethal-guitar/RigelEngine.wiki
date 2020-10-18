@@ -16,8 +16,6 @@ Further support in this direction is work in progress. Planned so far:
 
 * [Architecture overview](Architecture-overview)
 * [Rendering backend](Rendering-backend)
-* [Guide: Reverse engineering enemy behavior](https://github.com/lethal-guitar/RigelEngine/wiki/Guide:-Reverse-engineering-enemy-behavior)
-* [Implementing new enemies/actors](Implementing-new-enemies-or-actors)
 * [DukeScript](DukeScript)
 
 ### Command line options
@@ -41,7 +39,8 @@ While in game, you can:
 * press `C` to toggle showing collision data. This draws yellow lines on top of the map in all the places where tiles are considered solid. It also colors in ladders and climbable pipes.
 * press `G` to toggle drawing a tile grid on top of the map
 * press `S` to enter single-step mode. This will stop time from advancing in the game, making everything stop. Pressing space bar advances time by exactly one frame. Pressing `S` again goes back to normal.
-* Press `F10` to toggle god mode (player takes no damage). 
+* Press `F10` to toggle god mode (player takes no damage).
+* Press `F11` to immediately win the current level
 
 ## Differences to the original Duke Nukem II executable
 
@@ -63,6 +62,7 @@ RigelEngine aims to match the original gameplay as close as possible, while also
 ### Optional modern enhancements
 
 * Widescreen mode: Uses the full width of the screen to draw the world during gameplay, instead of black bars on the left/right. This alters gameplay, since some enemies can come into view sooner than intended, and hidden parts of the level can become visible.
+* Quick saving/loading: Makes it possible to jump back in time to an earlier point while playing a level. Press F5 to save, F7 to load. On a gamepad, press the "back" button or equivalent. Currently, there is only one save slot, and the saved game will be deleted when quitting the game or finishing the level - the quick save is _not_ stored on disk. This is planned for a future update, though.
 
 ### Fixed bugs
 
