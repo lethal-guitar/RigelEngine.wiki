@@ -2,6 +2,8 @@ In order to play back the pre-recorded demo, RigelEngine needs to match the orig
 
 # Removed limitations
 
+It may seem like these limitations are mainly visual (aside from the number of shots), but they also affect random number generation and thus impact gameplay. For example, the Blue Guard enemy uses random numbers to decide whether to fire a shot at the player. Imagine that the player is shooting an item box while a Blue Guard is looking at them. The exlloding box normally creates particle effects. If the max number of particles is already visible however, then no additional particles will be created, which means that the random number generator will be in a different state when the Blue Guard makes its decision, and the situation might play out differently.
+
 * Unlimited particle effects: The original game can only show up to 320 particles at the same time. In enhanced mode, there is no limitation, resulting in richer effects.
 * Unlimited effect sprites: Similar to particles, the original game can only show up to 18 effects like explosions, fire, flying debris etc. In enhanced mode, there is no limitation.
 * Unlimited shots: In the original, only 6 shots fired by the player can exist at the same time. There is no limitation in enhanced mode.
