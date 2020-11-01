@@ -11,3 +11,5 @@ In order to play back the pre-recorded demo, RigelEngine needs to match the orig
 * When shooting rockets or normal shots to the left or downwards (while hanging on a climbing pipe/vine/etc.), the position at which the shot appears is slightly off. With the rocket in particular, this means it takes a little bit longer for shots to reach their target.
 * When turning Duke around while crouching/looking up, Duke shifts position slightly.
 * Most enemies consider the player's position to shift left/right when the player is turning around in place.
+* When the player fires a shot right before jumping or landing on the ground, it's not possible to fire a shot on the frame following the jumping/landing animation, even though it normally is.
+* When the fire button is already held down while collecting rapid fire, Duke sometimes starts shooting one frame too late.
