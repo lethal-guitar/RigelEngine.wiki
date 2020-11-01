@@ -4,12 +4,20 @@ In order to play back the pre-recorded demo, RigelEngine needs to match the orig
 
 * Unlimited particle effects: The original game can only show up to 320 particles at the same time. In enhanced mode, there is no limitation, resulting in richer effects.
 * Unlimited effect sprites: Similar to particles, the original game can only show up to 18 effects like explosions, fire, flying debris etc. In enhanced mode, there is no limitation.
-* Unlimited shots: In the original, only 6 shots fired by the player can exist at the same time. There is no limitation in enhanced mode
+* Unlimited shots: In the original, only 6 shots fired by the player can exist at the same time. There is no limitation in enhanced mode.
 
 # Fixed bugs
 
-* When shooting rockets or normal shots to the left or downwards (while hanging on a climbing pipe/vine/etc.), the position at which the shot appears is slightly off. With the rocket in particular, this means it takes a little bit longer for shots to reach their target.
+These bugs are replicated in compatibility mode, but fixed in enhanced mode.
+
+* When shooting rockets or normal shots to the left or downwards (i.e. while hanging on a climbing pipe/vine/etc.), the position at which the shot appears is slightly off. With the rocket in particular, this means it takes a little bit longer for shots to reach their target.
 * When turning Duke around while crouching/looking up, Duke shifts position slightly.
-* Most enemies consider the player's position to shift left/right when the player is turning around in place.
 * When the player fires a shot right before jumping or landing on the ground, it's not possible to fire a shot on the frame following the jumping/landing animation, even though it normally is.
-* When the fire button is already held down while collecting rapid fire, Duke sometimes starts shooting one frame too late.
+
+# More consistent gameplay
+
+The following changes aren't really bugs, but cases where the original game is inconsistent in the way certain things happen/work. In enhanced mode, the behavior is made consistent.
+
+* When the fire button is already held down while collecting rapid fire, Duke sometimes starts shooting on the very next frame, sometimes only the frame after the next. In enhanced mode, it always starts on the next frame.
+* Most enemies consider the player's position to shift left/right by one when the player is just turning around in place. Some enemies don't. In enhanced mode, none of the enemies do this. This also applies to Duke's radar display.
+* For all enemies that make other objects appear, it's inconsistent whether the newly created object will already be active and visible on the same frame that it was created, or one frame later. In enhanced mode, this is consistent.
