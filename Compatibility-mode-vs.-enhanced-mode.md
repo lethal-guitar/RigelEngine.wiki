@@ -15,6 +15,7 @@ These bugs are replicated in compatibility mode, but fixed in enhanced mode.
 * When shooting rockets or normal shots to the left or downwards (i.e. while hanging on a climbing pipe/vine/etc.), the position at which the shot appears is slightly off. With the rocket in particular, this means it takes a little bit longer for shots to reach their target.
 * When turning Duke around while crouching/looking up, Duke shifts position slightly.
 * When the player fires a shot right before jumping or landing on the ground, it's not possible to fire a shot on the frame following the jumping/landing animation, even though it normally is.
+* After shooting off an aggressive prisoner's hand, it still has collision detection with the player's shots during the death animation, which can cause shots to be stopped.
 
 # More consistent gameplay
 
