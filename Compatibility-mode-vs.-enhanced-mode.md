@@ -22,5 +22,5 @@ These bugs are replicated in compatibility mode, but fixed in enhanced mode.
 The following changes aren't really bugs, but cases where the original game is inconsistent in the way certain things happen/work. In enhanced mode, the behavior is made consistent.
 
 * When the fire button is already held down while collecting rapid fire, Duke sometimes starts shooting on the very next frame, sometimes only the frame after the next. In enhanced mode, it always starts on the next frame.
-* Most enemies consider the player's position to shift left/right by one when the player is just turning around in place. Some enemies don't. In enhanced mode, none of the enemies do this. This also applies to Duke's radar display.
+* The majority of enemies consider the player's position to be off by one when the player is facing left. In enhanced mode, none of the enemies do this. This also applies to Duke's radar display.
 * For all enemies that make other objects appear, it's inconsistent whether the newly created object will already be active and visible on the same frame that it was created, or one frame later. In enhanced mode, this is consistent.
