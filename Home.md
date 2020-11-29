@@ -54,7 +54,7 @@ RigelEngine aims to match the original gameplay as close as possible, while also
 * No loading screen when starting a new game/loading a saved game
 * Menus are much more responsive
 * In the "save game" menu, pressing ESC (or gamepad button B) while entering text for a saved game goes back to the list of saved game slots, instead of leaving the "save game" menu.
-* Improved gamepad support: Xbox, PS4, and similar controllers are supported out of the box without any calibration or configuration neeeded.
+* Improved gamepad support: Xbox, PS4, and similar controllers are supported out of the box without any calibration or configuration needed.
 * A new pause menu allows access to save/load/help/quit menus when using a gamepad (open using start button)
 * Multiple sound effects can play at the same time. The original game only allows up to two effects to play simultaneously, and only if the two effects use different hardware components (AdLib/OPL2 vs. Sound Blaster).
 * Lifted limitations for number of simultaneous explosions/particles/effects on screen.
@@ -85,4 +85,5 @@ Not all the bugs in the original game have been fixed, in order to keep the expe
 
 * Watch bots (the robot with the big eye that jumps around a lot) can sometimes clip through the ceiling when jumping, damaging Duke even though he should be safe.
 * The collectable letters (N, U, K, E, M) each give 10.100 points instead of just 100. Contrary to what the game says, there is no additional 10.000 point bonus when collecting the letters out of order.
-* Bonus 6 is awarded if the player destroyed all red boxes with fire bombs inside. If a level doesn't contain any such boxes, the bonus is always awarded. This is not the case for other bonuses.
+* Bonus 6 is awarded if the player destroyed all red boxes with fire bombs inside. If a level doesn't contain any such boxes, the bonus is always awarded. This is not the case for other bonuses (aside from 7).
+* Similarly, bonus 7 is awarded if a level does not contain any bonus globes.
