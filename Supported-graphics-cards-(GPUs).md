@@ -1,6 +1,6 @@
 # Overview
 
-RigelEngine needs a GPU & driver that support either OpenGL 3.0, or OpenGL ES 2.0. As a very broad rule of thumb, if your hardware is less than 9 years old, it most definitely supports OpenGL 3.0. And even if it's older, it might still work if it's from around 2007/2008.
+RigelEngine needs a GPU & driver that support either OpenGL 3.0, or OpenGL ES 2.0. As a very broad rule of thumb, if your hardware is less than 9 years old, it most definitely supports OpenGL 3.0. And even if it's older, it might still work if it's not older than 2007/2008.
 
 For [Nvidia GPUs](https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units), OpenGL 3 support was introduced with the GeForce 8000 series around 2007. Similar for [ATI/AMD](https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units) with the Radeon HD 2000 series, also in 2007.
 
