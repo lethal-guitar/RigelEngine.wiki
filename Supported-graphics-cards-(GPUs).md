@@ -12,7 +12,7 @@ It might be possible that some older Nvidia/AMD GPUs that only support OpenGL 2.
 
 ### Mobile (GL ES) GPUs
 
-OpenGL ES 2.0 was introduced in 
+OpenGL ES 2.0 was introduced in 2007. It is widely supported on all kinds of hardware, as well as web platforms thanks to WebGL.
 
 ## Known working hardware
 
