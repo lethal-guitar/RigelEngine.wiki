@@ -38,7 +38,7 @@ These are GPUs on which I've personally tested the game. This list is _not_ mean
 
 ## Would OpenGL 2 support be possible?
 
-RigelEngine could be made to work with OpenGL 2.0, as that version of the API provides almost everything needed aside from framebuffer object support, which is commonly available as an OpenGL extension. This would extend the range of supported hardware even further, roughly into the 2005/2006 era.
+RigelEngine could be made to work with OpenGL 2.0, as that version of the API provides almost everything needed aside from framebuffer object support, which is commonly available as an OpenGL extension. This would extend the range of supported hardware even further, roughly into the 2004/2005 era.
 
 But it would also complicate the code, and require some rework. Given that Rigel runs well on OpenGL 2 GPUs when using GL ES, at least on Linux, I didn't see a strong need for this change so far, and would prefer avoiding it in order to keep the code clean. That said, I'm open to contributions on that front, and wouldn't be against including it if there's a strong desire to have it.
 
