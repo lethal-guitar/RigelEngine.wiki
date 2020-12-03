@@ -18,7 +18,7 @@ See [this list](https://en.wikipedia.org/wiki/OpenGL_ES#OpenGL_ES_2.0_2) for an 
 
 ## Known working hardware
 
-These are GPUs on which I've personally tested the game.
+These are GPUs on which I've personally tested the game. This list is _not_ meant to imply that the game would only run on these GPUs - it's just those that I've personally seen the game running on successfully. The game should run without problems on all kinds of hardware.
 
 ### Desktop/Laptop
 
