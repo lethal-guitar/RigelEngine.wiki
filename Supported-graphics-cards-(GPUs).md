@@ -32,7 +32,7 @@ These are GPUs on which I've personally tested the game. This list is _not_ mean
 
 * Broadcom VideoCore IV (2010)
   * Raspberry Pi model B+
-  * Raspberry Pi 3
+  * Raspberry Pi 3 model B
 * Mali-G31 Dvalin (2018)
   * Odroid Go Advance Black Edition
 
