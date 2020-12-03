@@ -14,21 +14,23 @@ It might be possible that some older Nvidia/AMD GPUs that only support OpenGL 2.
 
 OpenGL ES 2.0 was introduced in 2007. It is widely supported on all kinds of hardware, as well as web platforms thanks to WebGL.
 
+See [this list](https://en.wikipedia.org/wiki/OpenGL_ES#OpenGL_ES_2.0_2) for an extensive overview.
+
 ## Known working hardware
 
 These are GPUs on which I've personally tested the game.
 
 ### Desktop/Laptop
 
-* Nvidia RTX 2080 Ti (2018)
+* Intel HD Graphics 3000 (2011)
+* Intel Iris Graphics (2013)
 * Nvidia GTX 980 Ti (2015)
 * Nvidia GT 710 (2016)
-* Intel Iris Graphics (2013)
-* Intel HD Graphics 3000 (2011)
+* Nvidia RTX 2080 Ti (2018)
 
 ### Mobile
 
-* Broadcom Videocore IV (2010)
+* Broadcom VideoCore IV (2010)
   * Raspberry Pi model B+
   * Raspberry Pi 3
 * Mali-G31 Dvalin (2018)
@@ -48,4 +50,4 @@ But relying on hardware acceleration for graphics enables many enhancements and 
 
 In theory, it would be possible to implement all the rendering on the CPU instead of the GPU, which would make it possible to run the game pretty much anywhere that has a screen and fast enough CPU. But this would be way too slow for high resolutions, especially on devices like the Raspberry Pi and similar. Leveraging the GPU actually _lowers_ Rigel's system requirements in that regard, as very little CPU power is required.
 
-It was never a goal for RigelEngine to run on period-appropriate hardware - after all, the original game already does that job perfectly well. Instead, the project aims to be a way for easily running the game on modern systems, while taking advantage of various modern enhancements if desired.
+It was never a goal for RigelEngine to run on period-appropriate hardware - after all, the original game already does that job perfectly well. Instead, the project aims to be a way for easily running the game on modern systems, while taking advantage of various modern enhancements if desired. And overall, Rigel's requirements are still very low compared to most modern games.
