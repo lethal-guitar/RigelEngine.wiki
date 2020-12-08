@@ -22,11 +22,14 @@ These are GPUs on which I've personally tested the game. This list is _not_ mean
 
 ### Desktop/Laptop
 
-* Intel HD Graphics 3000 (2011)
-* Intel Iris Graphics (2013)
-* Nvidia GTX 980 Ti (2015)
-* Nvidia GT 710 (2016)
-* Nvidia RTX 2080 Ti (2018)
+* Intel
+  * HD Graphics 3000 (2011)
+  * Iris Graphics (2013)
+* Nvidia
+  * 8800 GTS, 512 MB variant (2007)
+  * GTX 980 Ti (2015)
+  * GT 710 (2016)
+  * RTX 2080 Ti (2018)
 
 ### Mobile
 
