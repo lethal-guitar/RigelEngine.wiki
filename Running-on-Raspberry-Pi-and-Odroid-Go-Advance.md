@@ -21,7 +21,7 @@ make RigelEngine
 
 # Raspberry Pi
 
-I have tested the project on a Pi 3 model B and a Pi 1 model B, both running Raspbian Stretch.
+I have tested the project on a Pi 3 model B and a Pi 1 model B, both running Raspbian Buster (aka Raspberry Pi OS).
 
 For best performance, you want to run with the proprietary Broadcom OpenGL driver. It will automatically be used if you launch the game from a _real_ terminal, i.e. not a terminal window in the Desktop environment. You can either boot to terminal (select in the Raspberry Pi configuration menu or using `raspi-conf`), or you can switch to one by pressing `Ctrl`+`Alt`+`F1`.
 
