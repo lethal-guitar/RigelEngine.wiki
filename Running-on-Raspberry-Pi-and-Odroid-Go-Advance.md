@@ -1,6 +1,6 @@
 # General notes
 
-For fast compilation, using a cross compiler would be best. I'm planning to create Docker images to make this easy, but I haven't taken the time do to that yet, so right now, building on device is the easiest option (unless you already have a cross-compiler based on GCC 8 or newer ready to go - in which case you should use it, by all means!). The rest of this document assumes you are compiling on the device itself.
+For fast compilation, using a cross compiler would be best. I'm planning to create Docker images to make this easy, but I haven't taken the time do to that yet, so right now, building on device is the easiest option (unless you already have a cross-compiler based on GCC 8 or newer ready to go - in which case you should use it, by all means!). The rest of this page assumes you are compiling on the device itself.
 
 Building on device is perfectly doable (assuming you have at least a Pi 3), but a full rebuild from scratch does take around 40 to 60 minutes. After the first build, incremental changes take much less time to compile depending on which files are touched.
 
@@ -8,7 +8,7 @@ Make sure you're building the OpenGL ES version of RigelEngine by passing `-DUSE
 
 When building, I'd recommend explicitly specifying the `RigelEngine` build target (`make RigelEngine`), as that saves some compilation time by skipping targets like unit tests and tools that aren't needed for running the game.
 
-⚠️ Make sure to run `make` single-threaded (without the `-j` option). Even though the Pi 3 and Odroid have multiple CPU cores, they don't have enough RAM for more than one GCC to run at the same time (at least for this particular project, which uses a lot of modern C++ features. You can probably get away with it for a C project). This causes a multi-job build to take *longer* than a single-job one, because the device will start swapping memory to SD card and that slows it down tremendously.
+⚠️ Make sure to run `make` single-threaded (without the `-j` option). Even though the Pi 3 and Odroid have multiple CPU cores, they don't have enough RAM for more than one GCC to run at the same time (at least for this particular project, which uses a lot of modern C++ features. You can probably get away with it for a C project). This causes a multi-job build to take *longer* than a single-job one, because the system will start swapping memory to SD card and that slows it down tremendously.
 
 Full build instructions:
 
@@ -22,6 +22,8 @@ make RigelEngine
 # Raspberry Pi
 
 I have tested the project on a Pi 3 model B and a Pi 1 model B, both running Raspbian Buster (aka Raspberry Pi OS).
+
+⚠️ There is currently an issue that prevents the game from recognizing any mouse clicks, even though the mouse cursor is visible and moves correctly. This means you need to use the arrow keys and space bar to interact with RigelEngine's options menu.
 
 For best performance, you want to run with the proprietary Broadcom OpenGL driver. It will automatically be used if you launch the game from a _real_ terminal, i.e. not a terminal window in the Desktop environment. You can either boot to terminal (select in the Raspberry Pi configuration menu or using `raspi-conf`), or you can switch to one by pressing `Ctrl`+`Alt`+`F1`.
 
