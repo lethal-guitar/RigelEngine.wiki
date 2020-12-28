@@ -53,7 +53,7 @@ core_freq=400
 over_voltage=2
 ```
 
-If that's an option for you, you can still run the game at 60 FPS on a Pi 1 or 2. If not, I'd recommend locking the frame rate at 30 FPS instead, by disabling V-Sync and enabling the "FPS Limit" setting in RigelEngine's options menu. This will ensure you have no frame-pacing issues or stuttering. Since the game logic only runs at 15 FPS anyway, you don't loose much by running at 30 FPS.
+If that's an option for you, you can still run the game at 60 FPS on a Pi 1 or 2. If not, I'd recommend locking the frame rate at 30 FPS instead, by disabling V-Sync and enabling the "FPS Limit" setting in RigelEngine's options menu. This will ensure you have no frame-pacing issues or stuttering. Since the game logic only runs at 15 FPS anyway, you don't lose much by running at 30 FPS.
 
 I'm planning to look into more optimization at some point, to maybe get a stock Pi 1 or 2 to run at full speed as well. But I can't promise anything yet 😉
 
