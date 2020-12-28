@@ -1,8 +1,8 @@
 # General notes
 
-For fast compilation, using a cross compiler would be best. I'm planning to create Docker images to make this easy, but I haven't taken the time do to that yet, so right now, building on device is the easiest option (unless you already have a cross-compiler based on GCC 8 or newer ready to go - in which case you should use it, by all means!).
+For fast compilation, using a cross compiler would be best. I'm planning to create Docker images to make this easy, but I haven't taken the time do to that yet, so right now, building on device is the easiest option (unless you already have a cross-compiler based on GCC 8 or newer ready to go - in which case you should use it, by all means!). The rest of this document assumes you are compiling on the device itself.
 
-Building on device is perfectly doable (assuming you have at least a Pi 3), but a full rebuild from scratch can take around 40 to 60 minutes. The rest of this document assumes you are compiling on the device itself.
+Building on device is perfectly doable (assuming you have at least a Pi 3), but a full rebuild from scratch does take around 40 to 60 minutes. After the first build, incremental changes take much less time to compile depending on which files are touched.
 
 Make sure you're building the OpenGL ES version of RigelEngine by passing `-DUSE_GL_ES=ON` to CMake. Otherwise, it will compile fine, but you will get an error when trying to launch the game. Also, you most likely want to build a release build (`-DCMAKE_BUILD_TYPE=Release`), and disable treating warnings as errors (`-DWARNINGS_AS_ERRORS=OFF`).
 
