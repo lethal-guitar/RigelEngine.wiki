@@ -1,6 +1,6 @@
 # General notes
 
-For fast compilation, using a cross compiler would be best. I'm planning to at some point create Docker containers to make this easy, but I haven't taken the time do to that yet.
+For fast compilation, using a cross compiler would be best. I'm planning to create Docker images to make this easy, but I haven't taken the time do to that yet, so right now, building on device is the easiest option (unless you already have a cross-compiler set up based on Gcc 8 or newer, of course).
 
 Building on device is perfectly doable (assuming you have at least a Pi 3), but a full rebuild from scratch can take around 40 to 60 minutes. The rest of this document assumes you are compiling on the device itself.
 
@@ -41,7 +41,15 @@ When using the Broadcom driver, the game runs at a steady 60 FPS for me at 1080p
 
 ## Performance on Pi 1
 
-My Pi 1 model B only manages 40 FPS when in-game. I suspect that this will be similar on a Pi 2, as it has the same GPU clock speed (250 MHz), wheras the Pi 3 and Zero have a higher GPU clock (400 MHz). I was able to run the game at full speed by overclocking.
+My Pi 1 model B only manages 40 FPS when in-game. I suspect that this will be similar on a Pi 2, as it has the same GPU clock speed (250 MHz), wheras the Pi 3 and Zero have a higher GPU clock (400 MHz). I was able to run the game at full speed by [overclocking](https://www.raspberrypi.org/) my Pi using the following `config.txt` settings:
+
+```
+arm_freq=1000
+core_freq=400
+over_voltage=2
+```
+
+So if overclocking is an option for you, you can still run the game at 60 FPS on a Pi 1 or 2.
 
 # Odroid Go Advance
 
