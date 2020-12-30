@@ -23,8 +23,6 @@ make RigelEngine
 
 I have tested the project on a Pi 3 model B and a Pi 1 model B, both running Raspbian Buster (aka Raspberry Pi OS).
 
-⚠️ There is currently an issue that prevents the game from recognizing any mouse clicks, even though the mouse cursor is visible and moves correctly. This means you need to use the arrow keys and space bar to interact with RigelEngine's options menu.
-
 For best performance, you want to run with the proprietary Broadcom OpenGL driver. It will automatically be used if you launch the game from a _real_ terminal, i.e. not a terminal window in the Desktop environment. You can either boot to terminal (select in the Raspberry Pi configuration menu or using `raspi-conf`), or you can switch to one by pressing `Ctrl`+`Alt`+`F1`.
 
 ⚠️ If you launch RigelEngine from the Desktop environment, it will use OpenGL software emulation by default, which is extremely slow.
