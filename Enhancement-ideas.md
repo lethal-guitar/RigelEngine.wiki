@@ -9,3 +9,4 @@
 * Internationalization
 * Controller rumble
 * "Proper" checkpoint: Change the respawn beacon to do the equivalent of a quicksave, instead of what it does in the original
+* Support for hardware OPL/AdLib boards, like OPL2LPT, OPL2 Audio Board for Raspberry, etc.
