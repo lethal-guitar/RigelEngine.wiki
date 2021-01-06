@@ -21,7 +21,7 @@ make RigelEngine
 
 # Raspberry Pi
 
-I have tested the project on a Pi 3 model B and a Pi 1 model B, both running Raspbian Buster (aka Raspberry Pi OS).
+I have tested the project on a Pi 3 model B, Pi 1 model B, and Pi Zero, all of them running Raspbian Buster (aka Raspberry Pi OS).
 
 For best performance, you want to run with the proprietary Broadcom OpenGL driver. It will automatically be used if you launch the game from a _real_ terminal, i.e. not a terminal window in the Desktop environment. You can either boot to terminal (select in the Raspberry Pi configuration menu or using `raspi-conf`), or you can switch to one by pressing `Ctrl`+`Alt`+`F1`.
 
@@ -37,7 +37,7 @@ This way, you can launch the game from the Desktop environment and still get goo
 
 ⚠️ Note that if you change the OpenGL driver in `raspi-config` to any option aside from "Legacy", the Broadcom driver will not work. You can play the game with the X11 backend when using the KMS/FKMS drivers, but performance will be suboptimal - around 40 FPS for me instead of 60.
 
-When using the Broadcom driver with the `RPI` backend instead, the game runs at a steady 60 FPS for me at 1080p on the Pi 3.
+When using the Broadcom driver with the `RPI` backend instead, the game runs at a steady 60 FPS for me at 1080p on the Pi 3 and Pi Zero.
 
 Unfortunately, the version of SDL shipping with Raspberry Pi OS does not include the KMS/DRM backend. It's possible that you could achieve full performance on the KMS drivers when using that backend, but I haven't tested that yet. It would require building SDL from source.
 
