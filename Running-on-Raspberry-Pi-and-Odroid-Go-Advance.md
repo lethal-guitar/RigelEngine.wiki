@@ -43,9 +43,16 @@ Unfortunately, the version of SDL shipping with Raspberry Pi OS does not include
 
 ## Performance on Pi 1 (and 2)
 
-Game startup takes around 10 seconds on a Pi 1 - so you'll need a bit of patience. Once RigelEngine has started, loading a save or starting a new game is still instantaneous, even on the Pi 1.
+Game startup takes more than 10 seconds on a Pi 1 - so you'll need a bit of patience. Once RigelEngine has started, loading a save or starting a new game is still instantaneous, even on the Pi 1.
 
-My Pi 1 (model B) only manages 40 FPS when in-game. I suspect that this will be similar on a Pi 2, as it has the same GPU clock speed (250 MHz), wheras the Pi 3 and Zero have a higher GPU clock (400 MHz). I was able to run the game at full speed by [overclocking](https://www.raspberrypi.org/) my Pi using the following `config.txt` settings:
+At 1080p resolution, my Pi 1 model B only manages 50 FPS when in-game. It seems the stock clock speeds of the Pi 1 are not quite high enough to run the game at 60 FPS at that resolution. To get a smoother experience on the Pi 1, you have several options:
+
+* Reduce the resolution. At 720p (1280x720), I had no trouble reaching a stable 60 FPS.
+* Cap the frame rate at 30 FPS by disabling V-Sync and using the FPS limiter (both settings can be found in RigelEngine's options menu). Since the game logic only runs at 15 FPS anyway, you don't lose much by limiting rendering to 30 FPS, and you will have smoother frame pacing.
+* Overclock your Pi to the same clock speeds used by the Pi Zero (1
+CPU @ 1 GHz, GPU @ 400 MHz). Given that the hardware is the same on both systems, and the Pi Zero runs at these clock speeds out of the box, this should be pretty safe.
+
+Here's the `config.txt` settings I used to test overclocking my Pi 1:
 
 ```
 arm_freq=1000
@@ -53,9 +60,9 @@ core_freq=400
 over_voltage=2
 ```
 
-If that's an option for you, you can still run the game at 60 FPS on a Pi 1 or 2. If not, I'd recommend locking the frame rate at 30 FPS instead, by disabling V-Sync and enabling the "FPS Limit" setting in RigelEngine's options menu. This will ensure you have no frame-pacing issues or stuttering. Since the game logic only runs at 15 FPS anyway, you don't lose much by running at 30 FPS.
+I don't have a Pi 2 to test, but I suspect that performance will be very similar to the Pi 1, since the GPU is clocked at the same speed.
 
-I'm planning to look into more optimization at some point, to maybe get a stock Pi 1 or 2 to run at full speed as well. But I can't promise anything yet 😉
+I'm planning to look into more optimization at some point, and maybe I can get a stock Pi 1 (or 2) to run at full speed at 1080p as well. But I don't want to promise anything yet - since the game runs perfectly fine on an overclocked Pi 1, or on a Pi Zero (which is much cheaper than a Pi 1), I'm not sure if it's worth the effort.
 
 # Odroid Go Advance
 
