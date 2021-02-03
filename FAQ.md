@@ -8,8 +8,10 @@ RigelEngine does include an emulator for the OPL2 (music chip found on AdLib/Sou
 
 No, that's not possible. Duke Nukem 1 uses a completely different engine, so it would have to be recreated separately.
 
-There is another (unrelated) project for Duke 1: ReDuke
+There is another (unrelated) recreation project for Duke 1: [ReDuke](http://k1n9duk3.shikadi.net/reduke.html)
 
 ## Could RigelEngine run Cosmo's Cosmic Adventure?
 
-Also no. Cosmo and Duke 2 run on very similar engines, with the latter being an evolution of the former, but there are still many differences. Plus, all the menu code and game logic (player controls, how enemies behave etc.) would have to be reverse-engineered and reimplemented.
+Also no. Cosmo and Duke 2 run on very similar engines, with the latter being an evolution of the former, but there are still many differences. Plus, all the menu code and game logic (player controls, how enemies behave etc.) would have to be reverse-engineered and reimplemented separately.
+
+There is another (unrelated) recreation project for Cosmo: [Cosmo-Engine](https://github.com/yuv422/cosmo-engine)
