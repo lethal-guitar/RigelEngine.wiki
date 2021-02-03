@@ -19,7 +19,6 @@ Focus: Modding support, binary distribution
 * Implement tileset replacement
 * Implement backdrop replacement
 * Implement sound and music replacement
-
 * Include Readme file in downloads with common troubleshooting info
 * Create AppImage for Linux
 * Contribute package to Void Linux?
