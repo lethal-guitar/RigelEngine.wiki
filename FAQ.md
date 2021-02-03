@@ -1,6 +1,6 @@
 ## Is RigelEngine an emulator?
 
-No, RigelEngine is native code. The original game's assembly code was used as basis to rewrite the game from scratch. The end result is portable C++ code that runs natively on modern operating systems.
+No, RigelEngine is native code. The original game's assembly code was used as basis to write a new version of the game from scratch. The end result is portable C++ code that runs natively on modern operating systems.
 
 RigelEngine does include an emulator for the OPL2 (music chip found on AdLib/Soundblaster cards from the DOS era) in order to play back music and some sound effects, but that's the only part relying on emulation.
 
