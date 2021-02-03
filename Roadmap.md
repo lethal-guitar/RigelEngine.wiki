@@ -9,6 +9,7 @@ Focus: Bug fixing and small improvements
 Maybe:
 
 * Fix projectile collision discrepancy https://github.com/lethal-guitar/RigelEngine/issues/611
+* Fix https://github.com/lethal-guitar/RigelEngine/issues/641
 
 ## 0.8.0
 
