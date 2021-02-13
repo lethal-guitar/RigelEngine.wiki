@@ -1,9 +1,9 @@
 ## Where are saved games, settings etc. stored?
 
-RigelEngine stores all saved games, high score lists, and options/settings in a user-specific location depending on the operating system:
+RigelEngine stores all saved games, high score lists, and options/settings in a location inside the user directory, depending on the operating system:
 
-* Windows: `%APPDATA%\lethal-guitar\RigelEngine`
-* Mac OS: todo
+* Windows: `%APPDATA%\lethal-guitar\Rigel Engine` (`%APPDATA%` corresponds to `C:\Users\<username>\AppData\Roaming` by default)
+* Mac OS: `/Users/<username>/Library/Application Support/lethal-guitar/Rigel Engine`
 * Linux: todo
 
 Inside that folder are two files, `UserProfile.rigel` and `Options.json`. The first one stores saved games and high score lists, as well as the game path (location of Duke 2 data files), whereas the 2nd one stores options/settings.
