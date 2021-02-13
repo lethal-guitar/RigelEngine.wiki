@@ -12,9 +12,9 @@ You can backup and restore these files as desired, and change the options file w
 
 ## Why is the profile not an editable text file as well?
 
-This is to make it a bit harder to "cheat", i.e. manipulating your saved games/high scores. It's by no means meant to be a 100% secure mechanism that would make this completely impossible, far from it. It's just so that a little bit of work is necessary before you can manipulate your game progress. I believe that cheating can take away the feeling of accomplishment you get from beating a game in an "honest" way, and RigelEngine already offers a quick saving feature to take the frustration out of difficult parts in the game.
+This is to make it a bit harder to "cheat", i.e. manipulating your saved games/high scores. It's by no means meant to be a 100% secure mechanism that would make this completely impossible, far from it. It's just so that a little bit of work is necessary before you can manipulate your game progress. I believe that this type of cheating can take away the feeling of accomplishment you get from beating a game in an "honest" way, and RigelEngine already offers a quick saving feature to take the frustration out of difficult parts in the game - plus the cheat codes which already exist in the original game (if you have the registered version).
 
-That said, if you are still determined to edit your saved games and high scores: This is an open source project, so the file format being used can be found easily enough, and there are existing tools to edit files in that format ;)
+That said, if you are still determined to edit your saved games and/or high scores: This is an open source project, so the file format being used can be found easily enough, and there are existing tools out there to edit files in that format ;)
 
 ## My game pad/controller doesn't work, what can I do?
 
