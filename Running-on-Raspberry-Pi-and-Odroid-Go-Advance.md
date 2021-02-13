@@ -2,7 +2,7 @@
 
 ## Building
 
-For fast compilation, using a cross compiler would be best. I'm planning to create Docker images to make this easy, but I haven't taken the time do to that yet, so right now, building on device is the easiest option (unless you already have a cross-compiler based on GCC 8 or newer ready to go - in which case you should use it, by all means!). The rest of this page assumes you are compiling on the device itself.
+For fast compilation, using a cross compiler would be best. I'm planning to create Docker images to make this easy, but I haven't taken the time do to that yet, so right now, building on device is the easiest option (unless you already have a cross-compiler based on GCC 8 or newer ready to go - in which case you should use it, by all means!). 
 
 Building on device is perfectly doable (assuming you have at least a Pi 3), but a full rebuild from scratch does take around 40 to 60 minutes. After the first build, incremental changes take much less time to compile depending on which files are touched.
 
