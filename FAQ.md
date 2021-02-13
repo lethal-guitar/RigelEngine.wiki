@@ -4,11 +4,13 @@ RigelEngine stores all saved games, high score lists, and options/settings in a 
 
 * Windows: `%APPDATA%\lethal-guitar\Rigel Engine` (`%APPDATA%` corresponds to `C:\Users\<username>\AppData\Roaming` by default)
 * Mac OS: `/Users/<username>/Library/Application Support/lethal-guitar/Rigel Engine`
-* Linux: todo
+* Linux: `/home/<username>/.local/share/lethal-guitar/Rigel Engine`
 
-Inside that folder are two files, `UserProfile.rigel` and `Options.json`. The first one stores saved games and high score lists, as well as the game path (location of Duke 2 data files), whereas the 2nd one stores options/settings.
+Inside that folder are two files, `UserProfile_v2.rigel` and `Options.json`. The first one stores saved games and high score lists, as well as the game path (location of Duke 2 data files), whereas the 2nd one stores options/settings.
 
 You can backup and restore these files as desired, and change the options file with a text editor. The profile file is stored in a binary format and can't be edited directly.
+
+(Side note: Older versions of the game did not have the `Options.json` file, and the user profile file didn't have the `_v2` suffix).
 
 ## Why is the profile not an editable text file as well?
 
