@@ -1,4 +1,6 @@
-# General notes
+# Raspberry Pi
+
+## Building
 
 For fast compilation, using a cross compiler would be best. I'm planning to create Docker images to make this easy, but I haven't taken the time do to that yet, so right now, building on device is the easiest option (unless you already have a cross-compiler based on GCC 8 or newer ready to go - in which case you should use it, by all means!). The rest of this page assumes you are compiling on the device itself.
 
@@ -8,7 +10,7 @@ Make sure you're building the OpenGL ES version of RigelEngine by passing `-DUSE
 
 When building, I'd recommend explicitly specifying the `RigelEngine` build target (`make RigelEngine`), as that saves some compilation time by skipping targets like unit tests and tools that aren't needed for running the game.
 
-⚠️ Make sure to run `make` single-threaded (without the `-j` option). Even though the Pi 3 and Odroid have multiple CPU cores, they don't have enough RAM for more than one GCC to run at the same time (at least for this particular project, which uses a lot of modern C++ features. You can probably get away with it for a C project). This causes a multi-job build to take *longer* than a single-job one, because the system will start swapping memory to SD card and that slows it down tremendously.
+⚠️ Make sure to run `make` single-threaded (without the `-j` option). Even though the Pi 3 has multiple CPU cores, it doesn't have enough RAM for more than one GCC to run at the same time (at least for this particular project, which uses a lot of modern C++ features. You can probably get away with it for a C project). This causes a multi-job build to take *longer* than a single-job one, because the system will start swapping memory to SD card and that slows it down tremendously.
 
 Full build instructions:
 
@@ -19,7 +21,7 @@ cmake .. -DUSE_GL_ES=ON -DCMAKE_BUILD_TYPE=Release -DWARNINGS_AS_ERRORS=OFF
 make RigelEngine
 ```
 
-# Raspberry Pi
+## How to get best performance
 
 I have tested the project on a Pi 3 model B, Pi 1 model B, and Pi Zero, all of them running Raspbian Buster (aka Raspberry Pi OS).
 
@@ -64,8 +66,21 @@ I don't have a Pi 2 to test, but I suspect that performance will be very similar
 
 I'm planning to look into more optimization at some point, and maybe I can get a stock Pi 1 (or 2) to run at full speed at 1080p as well. But I don't want to promise anything yet - since the game runs perfectly fine on an overclocked Pi 1, or on a Pi Zero (which is much cheaper than a Pi 1), I'm not sure if it's worth the effort.
 
-# Odroid Go Advance
+# Odroid Go Advance/Odroid Go Super
 
-To run on Odroid, I'm using [RetroRoller](https://github.com/valadaa48/retroroller), a variant of Arch Linux. It already comes with a [custom version of SDL](https://github.com/AreaScout/SDL), which is required in order to properly display the game on the Odroid's screen (it will be incorrectly rotated otherwise). If you're using a different distro, you might need to build the patched version of SDL yourself - more info [here](https://forum.odroid.com/viewtopic.php?t=38045). Aside from that, building the project works as usual.
+## Using EmuELEC
 
-At the time of writing, you also need an updated game controller database file for SDL to recognize the Odroid's buttons. Download [the file](https://github.com/gabomdq/SDL_GameControllerDB/blob/master/gamecontrollerdb.txt) onto your Odroid, and then set the `SDL_GAMECONTROLLERCONFIG_FILE` environment variable to point to the downloaded file when running RigelEngine.
+[EmuELEC](https://github.com/EmuELEC/EmuELEC) is a retro-gaming focused Linux distro running on Odroid Go Advance/Super and Amlogic-based devices. Starting with EmuELEC 4.0, RigelEngine (v. 0.7.1) comes bundled with the system. It can be found in the "PC Ports" category. To provide the game data for RigelEngine, copy the files into the `roms/ports/rigelengine` directory.
+
+## Building from source
+
+If you'd prefer to use a different distro, you currently need to build from source. Building for the Odroid is quite similar to building for Raspberry Pi: Using a cross-compiler would be ideal, but building on device is perfectly doable. A full rebuild takes roughly an hour.
+
+⚠️ As with the Raspberry Pi, make sure to build single-threaded.
+
+One important difference is that you need to use
+a [custom version of SDL](https://github.com/AreaScout/SDL) in order for the game to properly display on the Odroid's screen (it will be incorrectly rotated otherwise). Some Odroid distros already ship with this patched version. In case yours doesn't, you can build it yourself, [this forum post](https://forum.odroid.com/viewtopic.php?t=38045) has detailed instructions. 
+
+Depending on your distro, you might also need an updated game controller database file for SDL to recognize the Odroid's buttons. Download [the file](https://github.com/gabomdq/SDL_GameControllerDB/blob/master/gamecontrollerdb.txt) onto your Odroid, and then set the `SDL_GAMECONTROLLERCONFIG_FILE` environment variable to point to the downloaded file when running RigelEngine. If the downloaded file doesn't work on your particular distro (there are some differences depending on which Linux Kernel version is used) or you'd like to customize the button mappings, there are various [tools](https://github.com/gabomdq/SDL_GameControllerDB) you can use to create your own mappings and add to the file.
+
+⚠️ If you want to use RigelEngine's quick saving feature, make sure one of the buttons is mapped to `back`. The mappings from the community sourced DB linked above currently don't have this for the Odroid Go Advance, so you might want to adjust the mapping and replace `guide` with `back`.
