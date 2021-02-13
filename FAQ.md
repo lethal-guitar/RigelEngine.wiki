@@ -1,6 +1,6 @@
 ## Where are saved games, settings etc. stored?
 
-RigelEngine stores all saved games, high score lists, and options/settings in a path below the user directory. The exact location depends on the operating system:
+RigelEngine stores all saved games, high score lists, and options/settings in a user-specific location depending on the operating system:
 
 * Windows: `%APPDATA%\lethal-guitar\RigelEngine`
 * Mac OS: todo
