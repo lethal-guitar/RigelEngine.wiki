@@ -1,3 +1,25 @@
+## Where are saved games, settings etc. stored?
+
+RigelEngine stores all saved games, high score lists, and options/settings in a path below the user directory. The exact location depends on the operating system:
+
+* Windows: `%APPDATA%\lethal-guitar\RigelEngine`
+* Mac OS: todo
+* Linux: todo
+
+Inside that folder are two files, `UserProfile.rigel` and `Options.json`. The first one stores saved games and high score lists, as well as the game path (location of Duke 2 data files), whereas the 2nd one stores options/settings.
+
+You can backup and restore these files as desired, and change the options file with a text editor. The profile file is stored in a binary format and can't be edited directly.
+
+## Why is the profile not an editable text file as well?
+
+This is to make it a bit harder to "cheat" by manipulating your saved games/high scores. It's by no means meant to be a 100% secure mechanism that would make this completely impossible, far from it. It's just so that a little bit of work is necessary before you can manipulate your game progress. I believe that cheating can take away the feeling of accomplishment you get from beating a game in an "honest" way, and RigelEngine already offers a quick saving feature to take the frustration out of difficult parts in the game.
+
+That said, if you are still determined to edit your saved games and high scores: This is an open source project, so the file format used can be found easily enough ;)
+
+## My game pad/controller doesn't work, what can I do?
+
+Tbd
+
 ## Is RigelEngine an emulator?
 
 No, RigelEngine is native code. The original game's assembly code was used as basis to write a new version of the game from scratch. The end result is portable C++ code that runs natively on modern operating systems.
@@ -6,12 +28,12 @@ RigelEngine does include an emulator for the OPL2 (music chip found on AdLib/Sou
 
 ## Could RigelEngine run Duke Nukem 1 as well?
 
-No, that's not possible. Duke Nukem 1 uses a completely different engine, so it would have to be recreated separately.
+No, Duke Nukem 1 uses a completely different engine, so it would have to be recreated separately. Supporting both of these games with a single engine would only complicate things.
 
-There is another (unrelated) recreation project for Duke 1: [ReDuke](http://k1n9duk3.shikadi.net/reduke.html)
+Aside from that, there is already a (unrelated) recreation project for Duke 1: [ReDuke](http://k1n9duk3.shikadi.net/reduke.html)
 
 ## Could RigelEngine run Cosmo's Cosmic Adventure?
 
-Also no. Cosmo and Duke 2 run on very similar engines, with the latter being an evolution of the former, but there are still many differences. Plus, all the menu code and game logic (player controls, how enemies behave etc.) would have to be reverse-engineered and reimplemented separately.
+Also no. Cosmo and Duke 2 run on very similar engines, with the latter being an evolution of the former, but there are still many differences. Plus, all the menu code and game logic (player controls, how enemies behave etc.) would still need to be reverse-engineered and reimplemented separately.
 
-There is another (unrelated) recreation project for Cosmo: [Cosmo-Engine](https://github.com/yuv422/cosmo-engine)
+As with Duke 1, there is already a (unrelated) recreation project for Cosmo: [Cosmo-Engine](https://github.com/yuv422/cosmo-engine)
