@@ -12,19 +12,33 @@ You can backup and restore these files as desired, and change the options file w
 
 ## Why is the profile not an editable text file as well?
 
-This is to make it a bit harder to "cheat" by manipulating your saved games/high scores. It's by no means meant to be a 100% secure mechanism that would make this completely impossible, far from it. It's just so that a little bit of work is necessary before you can manipulate your game progress. I believe that cheating can take away the feeling of accomplishment you get from beating a game in an "honest" way, and RigelEngine already offers a quick saving feature to take the frustration out of difficult parts in the game.
+This is to make it a bit harder to "cheat", i.e. manipulating your saved games/high scores. It's by no means meant to be a 100% secure mechanism that would make this completely impossible, far from it. It's just so that a little bit of work is necessary before you can manipulate your game progress. I believe that cheating can take away the feeling of accomplishment you get from beating a game in an "honest" way, and RigelEngine already offers a quick saving feature to take the frustration out of difficult parts in the game.
 
-That said, if you are still determined to edit your saved games and high scores: This is an open source project, so the file format used can be found easily enough ;)
+That said, if you are still determined to edit your saved games and high scores: This is an open source project, so the file format being used can be found easily enough, and there are existing tools to edit files in that format ;)
 
 ## My game pad/controller doesn't work, what can I do?
 
 Tbd
+
+## There's a "missing DLL" error on Windows, what can I do?
+
+Install the [Visual Studio 2019 Redistributable](https://aka.ms/vs/16/release/vc_redist.x64.exe).
+
+⚠️ *Don't* download individual DLL files from any other website. These are not guaranteed to be the exact version needed for your version of Windows, can lead to other problems later on and contain viruses/malware. The *only* way to properly fix missing DLL issues is by installing the redistributable from the link above.
+
+## The game crashes on startup, what can I do?
+
+Make sure your graphics card fulfills the requirements (OpenGL 3.0 or OpenGL ES 2.0 compatibility), and that your graphics drivers are up to date. See [supported graphics cards](https://github.com/lethal-guitar/RigelEngine/wiki/Supported-graphics-cards-(GPUs)) for more information.
 
 ## Is RigelEngine an emulator?
 
 No, RigelEngine is native code. The original game's assembly code was used as basis to write a new version of the game from scratch. The end result is portable C++ code that runs natively on modern operating systems.
 
 RigelEngine does include an emulator for the OPL2 (music chip found on AdLib/Soundblaster cards from the DOS era) in order to play back music and some sound effects, but that's the only part relying on emulation.
+
+## What's different from the original game?
+
+See [list of differences](https://github.com/lethal-guitar/RigelEngine/wiki#differences-to-the-original-duke-nukem-ii-executable).
 
 ## Could RigelEngine run Duke Nukem 1 as well?
 
