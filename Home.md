@@ -62,7 +62,7 @@ RigelEngine aims to match the original gameplay as close as possible, while also
 ### Optional modern enhancements
 
 * Widescreen mode: Uses the full width of the screen to draw the world during gameplay, instead of black bars on the left/right. This alters gameplay, since some enemies can come into view sooner than intended, and hidden parts of the level can become visible.
-* Quick saving/loading: Makes it possible to jump back in time to an earlier point while playing a level. Press F5 to save, F7 to load. On a gamepad, press the "back" button or equivalent. Currently, there is only one save slot, and the saved game will be deleted when quitting the game or finishing the level - the quick save is _not_ stored on disk. This is planned for a future update, though.
+* Quick saving/loading: Makes it possible to jump back in time to an earlier point while playing a level. Press F5 to save, F7 to load. On a gamepad, press the "select"/"back" button or equivalent. Currently, there is only one save slot, and the saved game will be deleted when quitting the game or finishing the level - the quick save is _not_ stored on disk. This is planned for a future update, though.
 
 ### Fixed bugs
 
