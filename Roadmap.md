@@ -2,8 +2,8 @@
 
 Focus: Bug fixing and small improvements
 
-* Fix options menu size on OGA (music/sound toggles are off screen)
-* Add "quick save" entry to in-game menu, for controllers that don't have a back button and for easier discoverability
+* ~Fix options menu size on OGA (music/sound toggles are off screen)~
+* ~Add "quick save" entry to in-game menu, for controllers that don't have a back button and for easier discoverability~
 * Fix top row not affected by screen shake in wide-screen mode
 
 Maybe:
@@ -15,9 +15,9 @@ Maybe:
 
 Focus: Modding support, binary distribution
 
-* Allow sprite replacements to be higher resolution
-* Implement tileset replacement
-* Implement backdrop replacement
+* ~Allow sprite replacements to be higher resolution~
+* ~Implement tileset replacement~
+* ~Implement backdrop replacement~
 * Implement sound and music replacement
 * Include Readme file in downloads with common troubleshooting info
 * Create AppImage for Linux
