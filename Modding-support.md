@@ -8,7 +8,7 @@ On top of this, Rigel Engine features enhanced modding support: Sprites, tile se
 | Backdrops | `backdrop<N>.png` | PNG | Just like with tile sets, `backdrop1.png` replaces `DROP1.MNI` etc. |
 | Sprites | `actor<N>_frame<F>.png` | PNG | `<N>` is the actor ID and `<F>` is the animation frame. For example, the blue guard enemy has ID 159. To replace all animation frames of that sprite, files named `actor159_frame0.png` up to `actor159_frame12.png` should be provided. |
 | Sound effects | `sound<N>.wav` | Wave | `<N>` is the sound effect number, starting at 1. |
-| Music | see notes | Ogg, Mp3, Flac, Wave | To replace music, the filename needs to match the name of the game's original music file, but with one of the supported formats' extensions instead of `IMF`. E.g. `kickbuta.mp3` to replace `KICKBUTA.IMF`. |
+| Music | see notes | Ogg, Mp3, Flac, Opus, Wave, various module formats | To replace music, the filename needs to match the name of the game's original music file, but with one of the supported formats' extensions instead of `IMF`. E.g. `kickbuta.mp3` to replace `KICKBUTA.IMF`. A variety of file formats is supported, essentially any format supported by the SDL_mixer library. This includes tracker module formats supported by ModPlug. |
 
 ## Notes on image size and aspect ratio
 
