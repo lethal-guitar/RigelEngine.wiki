@@ -1,4 +1,4 @@
-## 0.7.2
+## 0.7.2 (might skip this and go straight to 0.8.0)
 
 Focus: Bug fixing and small improvements
 
@@ -29,7 +29,7 @@ Maybe:
 
 * Implement cloak effect shader
 
-## 0.9.0
+## 0.9.0 and 1.0.0
 
 * Extended saving: Persistent quick saves, more slots
 * Demo compatibility
