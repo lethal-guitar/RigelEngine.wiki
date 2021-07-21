@@ -1,3 +1,7 @@
+## How to move or resize the window in windowed mode?
+
+There's currently a problem making it tricky to resize the window, but it is possible. See https://github.com/lethal-guitar/RigelEngine/issues/392#issuecomment-883766332 for more info.
+
 ## Where are saved games, settings etc. stored?
 
 RigelEngine stores all saved games, high score lists, and options/settings in a location inside the user directory, depending on the operating system:
@@ -52,4 +56,4 @@ Aside from that, there is already a (unrelated) recreation project for Duke 1: [
 
 Also no. Cosmo and Duke 2 run on very similar engines, with the latter being an evolution of the former, but there are still many differences. Plus, all the menu code and game logic (player controls, how enemies behave etc.) would still need to be reverse-engineered and reimplemented separately.
 
-As with Duke 1, there is already a (unrelated) recreation project for Cosmo: [Cosmo-Engine](https://github.com/yuv422/cosmo-engine)
+As with Duke 1, there is already a (unrelated) recreation project for Cosmo: [Cosmo-Engine](https://github.com/yuv422/cosmo-engine). And Apogee is working on an official HD remake!
