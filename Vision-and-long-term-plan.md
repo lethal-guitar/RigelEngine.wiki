@@ -1,8 +1,8 @@
 ## Modding
 
-* Support high res sprite replacements
-* Support tile set, background, and UI replacements (also high res)
-* Support sound & music replacement
+* ~Support high res sprite replacements~
+* ~Support tile set, background, and UI replacements (also high res)~
+* ~Support sound & music replacement~
 
 ## Usability
 
@@ -11,7 +11,7 @@
 
 ## Feature wishes
 
-* Include combined AdLib/SB sound effects
+* ~Include combined AdLib/SB sound effects~
 
 ## Enhancements
 
