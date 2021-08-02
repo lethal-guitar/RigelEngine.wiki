@@ -18,12 +18,12 @@ Focus: Modding support, binary distribution
 * ~Allow sprite replacements to be higher resolution~
 * ~Implement tileset replacement~
 * ~Implement backdrop replacement~
-* Implement sound and music replacement
+* ~Implement sound and music replacement~
 * Include Readme file in downloads with common troubleshooting info
 * Create AppImage for Linux
 * Contribute package to Void Linux?
 * Create PPA?
-* Create Mac App bundle
+* ~Create Mac App bundle~
 
 Maybe:
 
