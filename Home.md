@@ -77,5 +77,5 @@ Not all the bugs in the original game have been fixed, in order to keep the expe
 
 * Watch bots (the robot with the big eye that jumps around a lot) can sometimes clip through the ceiling when jumping, damaging Duke even though he should be safe.
 * The collectable letters (N, U, K, E, M) each give 10.100 points instead of just 100. Contrary to what the game says, there is no additional 10.000 point bonus when collecting the letters out of order.
-* Bonus 6 is awarded if the player destroyed all red boxes with fire bombs inside. If a level doesn't contain any such boxes, the bonus is always awarded. This is not the case for other bonuses (aside from 7).
+* Bonus 6 (all red boxes with fire bombs opened) is always given in case a level doesn't contain any fire bombs. This is not the case for other bonuses (aside from 7).
 * Similarly, bonus 7 is awarded if a level does not contain any bonus globes.
