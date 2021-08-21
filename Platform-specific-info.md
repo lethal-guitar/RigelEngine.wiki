@@ -1,3 +1,7 @@
+* [Windows](#windows)
+* [Linux](#linux)
+* [Mac OS](#mac-os)
+
 # Windows
 
 ## Requirements
