@@ -14,6 +14,12 @@ Saved games, options etc. are stored in the `AppData` dir ([more info](https://g
 
 ## Troubleshooting
 
+If Windows pops up a "Windows protected your system" dialog like this:
+
+You can still run the game by clicking on "more info" and then on "Run anyway".
+
+The reason Windows pops up this dialog is because RigelEngine is not code signed. Unfortunately, a code signing certificate costs a non-trivial amount of money (yearly). RigelEngine will always be a free open source project, so it doesn't make financial sense for me to buy a certificate.
+
 If you encounter missing DLL errors, install the [Visual Studio 2019 Redistributable](https://aka.ms/vs/16/release/vc_redist.x64.exe).
 
 If the game crashes at startup or fails with an error, this could mean that either your graphics drivers aren't up to date, or that your graphics card doesn't support OpenGL 3.0. See [Supported Graphics cards](https://github.com/lethal-guitar/RigelEngine/wiki/Supported-graphics-cards-(GPUs)) for more info.
@@ -21,6 +27,8 @@ If the game crashes at startup or fails with an error, this could mean that eith
 # Linux
 
 ## Requirements
+
+You need a 64-bit system.
 
 I've tested the package on the following distros:
 
@@ -30,7 +38,11 @@ I've tested the package on the following distros:
 * Linux Mint 20.2 (Cinnamon)
 * Debian 10 Buster
 
-In theory, the included binary could run on other distros as long as all dependencies are met. But I haven't tested that. I'm planning to provide a Flatpak in the future for other distros.
+Older versions of these distros won't work, because their libc is too old.
+
+Other Debian or Ubuntu based distros however might work, but I haven't tested it. 
+
+In theory, the included binary could run on other distros (not based on Debian) as long as all dependencies are met. But I haven't tested that. I'm planning to provide a Flatpak in the future for other distros.
 
 ## Installation
 
@@ -39,3 +51,4 @@ Either double-click the deb package and use the graphical installer, or run `sud
 Once installed, the package can be uninstalled again using `sudo apt remove rigelengine`.
 
 # Mac OS
+
