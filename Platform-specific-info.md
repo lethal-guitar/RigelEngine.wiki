@@ -14,13 +14,23 @@ Saved games, options etc. are stored in the `AppData` dir ([more info](https://g
 
 ## Troubleshooting
 
+### Smartscreen
+
 If Windows pops up a "Windows protected your system" dialog like this:
+
+![Windows smartscreen dialog](images/win-cant-open.png)
 
 You can still run the game by clicking on "more info" and then on "Run anyway".
 
+![Windows smartscreen more info](images/win-open-anyway.png)
+
 The reason Windows pops up this dialog is because RigelEngine is not code signed. Unfortunately, a code signing certificate costs a non-trivial amount of money (yearly). RigelEngine will always be a free open source project, so it doesn't make financial sense for me to buy a certificate.
 
+### Missing DLL errors
+
 If you encounter missing DLL errors, install the [Visual Studio 2019 Redistributable](https://aka.ms/vs/16/release/vc_redist.x64.exe).
+
+### Failing to start
 
 If the game crashes at startup or fails with an error, this could mean that either your graphics drivers aren't up to date, or that your graphics card doesn't support OpenGL 3.0. See [Supported Graphics cards](https://github.com/lethal-guitar/RigelEngine/wiki/Supported-graphics-cards-(GPUs)) for more info.
 
@@ -52,7 +62,7 @@ Once installed, the package can be uninstalled again using `sudo apt remove rige
 
 ## Troubleshooting
 
-If the game fails to start with an error, your graphics card might not support OpenGL 3.0 yet. In that case, you can try the GL ES version (`RigelEngine-linux-x64-gles.deb`).
+If the game fails to start with an error, your graphics card might not support OpenGL 3.0 yet. In that case, you can try the GL ES version (`rigelengine_linux_gles_x64.deb`).
 
 # Mac OS
 
@@ -68,3 +78,15 @@ Double-click the dmg, then drag the RigelEngine symbol into the Applications fol
 
 ## Troubleshooting
 
+If trying to open the game pops up a dialog like the following:
+
+![Mac OS 'cannot be opened' dialog](images/mac-cant-open.png)
+
+You can still open the game by right-clicking the application and selecting "Open".
+This will pop up a slightly different dialog, where you do get the option to run the application:
+
+![Mac OS 'cannot verify' dialog](images/mac-rclick-open.png)
+
+This only needs to be done the first time, the application can be started without problems afterwards.
+
+The reason Mac OS pops up this dialog is because RigelEngine is not code signed. Unfortunately, a code signing certificate costs a non-trivial amount of money (yearly). RigelEngine will always be a free open source project, so it doesn't make financial sense for me to buy a certificate.
