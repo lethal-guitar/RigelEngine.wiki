@@ -50,11 +50,10 @@ I've tested the package on the following distros:
 * Ubuntu 20.04
 * Linux Mint 19 (Mate)
 * Linux Mint 20.2 (Cinnamon)
-* Debian 10 Buster
 
 Older versions of these distros won't work, because their libc is too old.
 
-Other Debian or Ubuntu based distros however might work, but I haven't tested it. 
+Other Debian or Ubuntu based distros should work as long as they have at least libc version 2.27, but I haven't tested it.
 
 In theory, the included binary could run on other distros (not based on Debian) as long as all dependencies are met. But I haven't tested that. I'm planning to provide a Flatpak in the future for other distros.
 
