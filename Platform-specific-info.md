@@ -4,7 +4,7 @@
 
 At the moment, the game is only built for 64-bit systems.
 
-I'm regularly testing on Windows 7 and Windows 10. It most likely doesn't run on Windows XP, but I haven't tried.
+I'm regularly testing on Windows 7 and Windows 10. Windows 8 should work, too, but I haven't tested it. It most likely doesn't run on Windows XP (not tested either).
 
 ## Installation
 
