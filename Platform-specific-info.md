@@ -65,3 +65,6 @@ I've tested the build on 10.15 and 11.2.1 (Big Sur), and on both Intel and M1 (a
 ## Installation
 
 Double-click the dmg, then drag the RigelEngine symbol into the Applications folder or copy it to some other location of your choice.
+
+## Troubleshooting
+
