@@ -50,16 +50,18 @@ Either double-click the deb package and use the graphical installer, or run `sud
 
 Once installed, the package can be uninstalled again using `sudo apt remove rigelengine`.
 
+## Troubleshooting
+
+If the game fails to start with an error, your graphics card might not support OpenGL 3.0 yet. In that case, you can try the GL ES version (`RigelEngine-linux-x64-gles.deb`).
+
 # Mac OS
 
 ## Requirements
 
 At the moment, you need at least Mac OS 10.15 (Catalina). If you build from source, you can also run on 10.14. Making the pre-built version support 10.14 is planned for the future.
 
-I've tested the build on 10.15 and 11.1 (Big Sur), and on both Intel and M1 (aka Apple Silicon) macs. At the moment, the game runs via Rosetta on M1 machines, but performance is very good. A native M1 build is planned for the future.
+I've tested the build on 10.15 and 11.2.1 (Big Sur), and on both Intel and M1 (aka Apple Silicon) Macs. At the moment, the game runs via Rosetta on M1 machines, but performance is very good. A native M1 build is planned for the future.
 
 ## Installation
 
 Double-click the dmg, then drag the RigelEngine symbol into the Applications folder or copy it to some other location of your choice.
-
-## Troubleshooting
