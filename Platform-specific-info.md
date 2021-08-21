@@ -6,13 +6,15 @@
 
 ## Requirements
 
-At the moment, the game is only built for 64-bit systems.
+At the moment, the game is only built for 64-bit systems (it's possible to target 32-bit when building from source).
 
-I'm regularly testing on Windows 7 and Windows 10. Windows 8 should work, too, but I haven't tested it. It most likely doesn't run on Windows XP (not tested either).
+I'm regularly testing on Windows 7 and Windows 10. Windows Vista and 8 should work, too, but I haven't tested it. It most likely doesn't run on Windows XP (not tested either).
 
 ## Installation
 
-No installation is required, just extract the zip file and place the exe and dll files into a location of your choice. The files can also be moved somewhere else after running the game.
+No installation is required, just extract the zip file and place the exe and dll files into a location of your choice. You can put them next to your Duke Nukem II game files, but this is not required. One advantage is that it will slightly speed up the first time setup, since you won't need to select the location of the game files in-game.
+
+The exe & dlls can be freely moved around to another place on your system at anytime, the location of your Duke 2 game files will be remembered so you don't need to select it again (unless you move the game files themselves).
 
 Saved games, options etc. are stored in the `AppData` dir ([more info](https://github.com/lethal-guitar/RigelEngine/wiki/FAQ#where-are-saved-games-settings-etc-stored)).
 
