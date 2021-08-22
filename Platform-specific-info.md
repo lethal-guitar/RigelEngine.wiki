@@ -12,9 +12,9 @@ I'm regularly testing on Windows 7 and Windows 10. Windows Vista and 8 should wo
 
 ## Installation
 
-No installation is required, just extract the zip file and place the exe and dll files into a location of your choice. You can put them next to your Duke Nukem II game files, but this is not required. One advantage is that it will slightly speed up the first time setup, since you won't need to select the location of the game files in-game.
+No installation is required, just extract the zip file and place the exe and dll files into a location of your choice. You can put them next to your Duke Nukem II game files, but this is not required. If placed elsewhere, the game will let you select the location on the first run.
 
-The exe & dlls can be freely moved around to another place on your system at anytime, the location of your Duke 2 game files will be remembered so you don't need to select it again (unless you move the game files themselves).
+The exe & dlls can be freely moved around to another place on your system at any time, the location of your Duke 2 game files will be remembered so you don't need to select it again (unless you move the game files themselves).
 
 Saved games, options etc. are stored in the `AppData` dir ([more info](https://github.com/lethal-guitar/RigelEngine/wiki/FAQ#where-are-saved-games-settings-etc-stored)).
 
