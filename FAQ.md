@@ -1,7 +1,3 @@
-## How to move or resize the window in windowed mode?
-
-There's currently a problem making it tricky to resize the window, but it is possible. See https://github.com/lethal-guitar/RigelEngine/issues/392#issuecomment-883766332 for more info.
-
 ## Where are saved games, settings etc. stored?
 
 RigelEngine stores all saved games, high score lists, and options/settings in a location inside the user directory, depending on the operating system:
@@ -24,7 +20,11 @@ That said, if you are still determined to edit your saved games and/or high scor
 
 ## My game pad/controller doesn't work, what can I do?
 
-Tbd
+RigelEngine's gamepad support is based on SDL2, which supports a lot of common gamepads out of the box.
+
+If your controller is not recognized by the game, you can create a mapping for it and provide a game controller DB file for the game by setting the environment variable `SDL_GAMECONTROLLERCONFIG_FILE` to point to that database file. Also check if your controller is already in the [community DB file](https://github.com/gabomdq/SDL_GameControllerDB).
+
+An in-game controller mapping feature is planned for the future.
 
 ## There's a "missing DLL" error on Windows, what can I do?
 
