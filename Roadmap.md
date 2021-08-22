@@ -2,6 +2,7 @@
 
 Focus: 60 FPS mode, more modding support
 
+* Widescreen improvements: Center x if screen wider than level, add support for forced ultra-wide at 4k
 * Wide background support
 * Mod manager
 * Smooth framerate mode
