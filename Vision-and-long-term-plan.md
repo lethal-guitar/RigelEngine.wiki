@@ -7,7 +7,7 @@
 ## Usability
 
 * Allow rebinding the in-game menu keys (h, p, F2, F3)
-* Extended save game menu (smaller font to fit more on screen)
+* Extended save game menu (smaller font to fit more on screen), unlimited saves
 
 ## Feature wishes
 
