@@ -25,13 +25,18 @@ Focus: Modding support, binary distribution
 * Create PPA?
 * ~Create Mac App bundle~
 
-Maybe:
+## 0.9.0
 
+Focus: 60 FPS mode, more modding support
+
+* Wide background support
+* Mod manager
+* Smooth framerate mode
 * Implement cloak effect shader
 
-## 0.9.0 and 1.0.0
+## 1.0.0
 
 * Extended saving: Persistent quick saves, more slots
 * Demo compatibility
 * All remaining missing features and effects?
-* More enhancements like motion smoothing, improved camera etc.
+* More enhancements like improved camera etc.
