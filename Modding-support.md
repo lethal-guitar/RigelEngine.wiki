@@ -21,3 +21,12 @@ The original game's art assets appear as 16:10 aspect ratio when rendering with 
 For example, let's say we want to replace one of the backdrops. The original art is in 320x200. If we replace with a graphic where the size was scaled by the same amount along both axes, like 640x400, the replacement will be stretched vertically. But if we use a 4:3 replacement like e.g. 640x480, 1280x960, or similar, there is no stretching, and the aspect ratio of our replacement art will be preserved.
 
 If you want to up-scale the original art to use as a basis for a high-res replacement graphic, I recommend scaling by 5 horizontally and by 6 vertically. This gives you a higher res 4:3 equivalent to the original graphic without introducing any artifacts, since both axes are scaled by integer multiples.
+
+## How to extract assets
+
+To extract assets from the original game and convert them to modern formats, various tools can be used. I can recommend [K1n9_Duk3's Enormous Tool](https://k1n9duk3.shikadi.net/duke2edit.html): It's a level editor, but also allows browsing the game's various assets and exporting them. It's also a good source for figuring out the numbers of sound effects etc. Unfortunately, it only runs on Windows.
+
+Some other tools that I'm aware of:
+
+* [Camoto Studio](http://www.shikadi.net/camoto)
+* [Wombat Game Tools](https://www.szevvy.com)
