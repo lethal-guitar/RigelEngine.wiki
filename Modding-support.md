@@ -2,6 +2,8 @@ Like the original DOS executable, Rigel Engine supports replacing individual fil
 
 On top of this, Rigel Engine features enhanced modding support (available as of v0.8.0): Sprites, tile sets, backdrops, sound effects, and music can be replaced with files in modern formats. The game looks for replacement files in a folder called `asset_replacements` next to the `.CMP` file. For each file that's found in that folder, the game will load that file instead of the version in the original game data.
 
+I made a video demonstrating this, and explaining how to use it: https://youtu.be/bqF6EVP2qoA
+
 | Type | Naming scheme | Supported formats | Notes |
 | --- | --- | --- | --- |
 | Tile sets | `tileset<N>.png` | PNG | `<N>` must match the (hexadecimal) number of the tileset to be replaced. E.g. `tileset2.png` to replace `CZONE2.MNI`, `tilesetA.png` to replace `CZONEA.MNI`, etc. |
