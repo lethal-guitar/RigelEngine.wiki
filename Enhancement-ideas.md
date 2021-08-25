@@ -14,3 +14,4 @@
 * Allow rebinding the in-game menu keys (h, p, F2, F3)
 * Alternative minimal HUD
 * Alternative camera (stick to side of screen opposite walking direction)
+* A system for overriding actor behavior via scripts, for more involved modding (e.g. Python, Lua or similar)
