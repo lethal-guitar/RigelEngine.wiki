@@ -1,9 +1,20 @@
+# Videos
+
+* [LGR: RigelEngine - Duke Nukem II in widescreen!](https://youtu.be/vup_uNtvfgo)
+
 # Blog posts and articles
 
 * https://lui.vn/how-to-play-duke-nukem-2-in-widescreen-4k-resolution.html
+* https://retrounite.co.uk/duke-nukem-ii-widescreen/
 * https://bagogames.com/top-10-games-to-play-on-a-10-year-old-linux-laptop/
+* https://hackaday.com/2019/06/08/hail-to-the-king-baby-reverse-engineering-duke/
+
+## Other languages
+
+* https://www.high-voltage.cz/sortky/rigelengine-moderni-engine-pro-duke-nukem-2/ (Czech)
 
 # Forum posts
 
 * http://www.gog.com/forum/general/rigel_engine_duke_nukem_ii_in_widescreen
+* https://knockout.chat/thread/26813/1
 * https://forums.duke4.net/topic/10613-rigel-engine-duke-nukem-ii-engine-recreation-project/
