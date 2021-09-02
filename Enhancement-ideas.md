@@ -15,3 +15,4 @@
 * Alternative minimal HUD
 * Alternative camera (stick to side of screen opposite walking direction)
 * A system for overriding actor behavior via scripts, for more involved modding (e.g. Python, Lua or similar)
+* Ability to add additional parallax layers
