@@ -17,4 +17,5 @@
 
 * http://www.gog.com/forum/general/rigel_engine_duke_nukem_ii_in_widescreen
 * https://knockout.chat/thread/26813/1
+* https://forums.duke4.net/topic/11614-last-game-you-played/
 * https://forums.duke4.net/topic/10613-rigel-engine-duke-nukem-ii-engine-recreation-project/
