@@ -9,8 +9,22 @@ I made a video demonstrating this, and explaining how to use it: https://youtu.b
 | Tile sets | `tileset<N>.png` | PNG | `<N>` must match the (hexadecimal) number of the tileset to be replaced. E.g. `tileset2.png` to replace `CZONE2.MNI`, `tilesetA.png` to replace `CZONEA.MNI`, etc. |
 | Backdrops | `backdrop<N>.png` | PNG | Just like with tile sets, `backdrop1.png` replaces `DROP1.MNI` etc. |
 | Sprites | `actor<N>_frame<F>.png` | PNG | `<N>` is the actor ID and `<F>` is the animation frame. For example, the blue guard enemy has ID 159. To replace all animation frames of that sprite, files named `actor159_frame0.png` up to `actor159_frame12.png` should be provided. |
-| Sound effects | `sound<N>.wav` | Wave | `<N>` is the sound effect number, starting at 1. |
+| Sound effects | `sound<N>.wav` | Wave | `<N>` is the sound effect number, starting at 1. See note below on intro movie sound effects. |
 | Music | see notes | Ogg, Mp3, Flac, Opus, Wave, [various module formats](https://github.com/Konstanty/libmodplug/blob/d7ba5efd5816696fba668a23194940f796d62b95/README#L50) | To replace music, the filename needs to match the name of the game's original music file, but with one of the supported formats' extensions instead of `IMF`. E.g. `kickbuta.mp3` to replace `KICKBUTA.IMF`. A variety of file formats is supported, essentially any format supported by the SDL_mixer library. This includes tracker module formats supported by ModPlug. |
+
+## Intro movie sound effects
+
+To replace the sound effects used in the intro movie (Duke at shooting range), use the following:
+
+* `sound35.wav` - gun shot sound
+* `sound36.wav` - gun shot sound (2)
+* `sound37.wav` - falling shells
+* `sound38.wav` - target moves
+* `sound39.wav` - target stops
+* `sound40.wav` - "I'm"
+* `sound41.wav` - "back"
+
+This is different from the naming of these files in the original game data, and these numbers are not shown in editing tools. I just defined them this way for RigelEngine.
 
 ## Notes on image size and aspect ratio
 
