@@ -1,3 +1,5 @@
+⚠️ Most of what this page describes is planned, but not in the game yet.
+
 In order to play back the pre-recorded demo, RigelEngine needs to match the original executable's behavior perfectly. But that includes replicating some bugs, and limitations. For a smoother, more modern experience, RigelEngine also offers an enhanced mode, which removes limitations and fixes bugs, at the cost of not being quite 100 % faithful to the original anymore. This page explains what the differences are.
 
 # Removed limitations [Not implemented yet]
