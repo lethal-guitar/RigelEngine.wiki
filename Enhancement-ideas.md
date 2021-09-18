@@ -2,7 +2,7 @@
 * Auto-saving when reaching a new level
 * A "restart level" menu option
 * Automap/mini-map
-* Motion interpolation to take advantage of higher frame rates while keeping game logic update rate unchanged
+* 60 FPS mode. Alternatively: Motion interpolation to take advantage of higher frame rates while keeping game logic update rate unchanged
 * Patch up broken level design (L3 unreachable bonus globes, M1 unreachable laser turrets, N5 softlock jump)
 * Bonus state indicators (how many of each collected/remaining etc.)
 * Display how much time is remaining for cloak/rapid fire
