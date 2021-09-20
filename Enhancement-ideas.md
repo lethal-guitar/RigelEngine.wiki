@@ -1,4 +1,5 @@
 * Unlimited save slots
+* Ability to switch between weapons
 * Auto-saving when reaching a new level
 * A "restart level" menu option
 * Automap/mini-map
