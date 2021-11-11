@@ -50,6 +50,7 @@ RigelEngine aims to match the original gameplay as close as possible, while also
 * A new pause menu allows access to save/load/help/quit menus when using a gamepad (open using start button)
 * Multiple sound effects can play at the same time. The original game only allows up to two effects to play simultaneously, and only if the two effects use different hardware components (AdLib/OPL2 vs. Sound Blaster).
 * Lifted limitations for number of simultaneous explosions/particles/effects on screen.
+* It's possible to skip the bonus screen between levels by pressing Enter/ESC/controller button A or B.
 
 ### Optional modern enhancements
 
