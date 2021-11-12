@@ -6,3 +6,4 @@ Smooth scrolling and movement is still work in progress. The following issues ar
   * Walking skeleton
   * Wall-mounted flame thrower robot
   * Floating metal balls that shoot laser
+* Slime blobs look a bit strange when transitioning between flying and crawling
