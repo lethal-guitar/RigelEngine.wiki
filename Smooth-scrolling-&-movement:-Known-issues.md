@@ -1,1 +1,8 @@
-TODO
+Smooth scrolling and movement is still work in progress. The following issues are known and will be addressed in future updates:
+
+* Moving parts of the map (e.g. falling rocks, falling platform in 2nd level of episode 2, etc.) are not smoothed yet. This leads to very jarring jerky movement when Duke is standing on top of a falling piece of the map.
+* There are visual glitches with the smash hammer and ceiling mounted grabber claw enemies.
+* Some enemies that should be smoothed aren't smoothed yet
+  * Walking skeleton
+  * Wall-mounted flame thrower robot
+  * Floating metal balls that shoot laser
