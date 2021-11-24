@@ -1,11 +1,10 @@
 ## 0.9.0
 
-Focus: 60 FPS mode, more modding support
+Focus: More & improved modding support, polishing
 
 * Widescreen improvements: Center x if screen wider than level, add support for forced ultra-wide at 4k
-* Wide background support
 * Mod manager
-* Smooth framerate mode
+* Finish smooth framerate mode
 * Implement cloak effect shader
 * Fix top row not affected by screen shake in wide-screen mode
 * Fix projectile collision discrepancy https://github.com/lethal-guitar/RigelEngine/issues/611
@@ -20,7 +19,7 @@ Maybe:
 
 ## 1.0.0
 
-Focus: Usability?
+Focus: Usability, demo playback?
 
 * Extended saving: Persistent quick saves, more slots
 * Demo compatibility
