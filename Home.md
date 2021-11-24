@@ -56,6 +56,7 @@ RigelEngine aims to match the original gameplay as close as possible, while also
 
 * Widescreen mode: Uses the full width of the screen to draw the world during gameplay, instead of black bars on the left/right. This alters gameplay, since some enemies can come into view sooner than intended, and hidden parts of the level can become visible.
 * Quick saving/loading: Makes it possible to jump back in time to an earlier point while playing a level. Press F5 to save, F7 to load. On a gamepad, press the "select"/"back" button or equivalent. Currently, there is only one save slot, and the saved game will be deleted when quitting the game or finishing the level - the quick save is _not_ stored on disk. This is planned for a future update, though.
+* Smooth scrolling & movement mode (aka 60 FPS mode): Makes the game visually run at a higher framerate by adding intermediate frames for camera and object positions via interpolation. Game logic still runs at 15 FPS in this mode, so the gameplay is unaffected. But visually, the game looks much smoother.
 
 ### Fixed bugs
 
