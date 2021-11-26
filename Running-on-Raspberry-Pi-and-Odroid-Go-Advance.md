@@ -6,9 +6,7 @@ For fast compilation, using a cross compiler would be best. I'm planning to crea
 
 Building on device is perfectly doable (assuming you have at least a Pi 3), but a full rebuild from scratch does take around 40 to 60 minutes. After the first build, incremental changes take much less time to compile depending on which files are touched.
 
-Make sure you're building the OpenGL ES version of RigelEngine by passing `-DUSE_GL_ES=ON` to CMake. Otherwise, it will compile fine, but you will get an error when trying to launch the game. Also, you most likely want to build a release build (`-DCMAKE_BUILD_TYPE=Release`), and disable treating warnings as errors (`-DWARNINGS_AS_ERRORS=OFF`).
-
-When building, I'd recommend explicitly specifying the `RigelEngine` build target (`make RigelEngine`), as that saves some compilation time by skipping targets like unit tests and tools that aren't needed for running the game.
+Make sure you're building the OpenGL ES version of RigelEngine by passing `-DUSE_GL_ES=ON` to CMake. Otherwise, it will compile fine, but you will get an error when trying to launch the game. 
 
 ⚠️ Make sure to run `make` single-threaded (without the `-j` option). Even though the Pi 3 has multiple CPU cores, it doesn't have enough RAM for more than one GCC to run at the same time (at least for this particular project, which uses a lot of modern C++ features. You can probably get away with it for a C project). This causes a multi-job build to take *longer* than a single-job one, because the system will start swapping memory to SD card and that slows it down tremendously.
 
@@ -17,7 +15,7 @@ Full build instructions:
 ```bash
 mkdir build
 cd build
-cmake .. -DUSE_GL_ES=ON -DCMAKE_BUILD_TYPE=Release -DWARNINGS_AS_ERRORS=OFF
+cmake .. -DUSE_GL_ES=ON -DCMAKE_BUILD_TYPE=Release
 make RigelEngine
 ```
 
