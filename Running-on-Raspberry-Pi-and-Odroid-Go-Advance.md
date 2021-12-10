@@ -2,7 +2,7 @@
 
 ## Building via RetroPie
 
-If you're using RetroPie, you can use [this build script](https://github.com/Exarkuniv/Rigelengine-RPi) made by [@Exarkuniv](https://github.com/Exarkuniv) to build the project easily. Tested on Pi 4 so far, but should also work on Pi 3.
+If you're using RetroPie, you can use [this build script](https://github.com/Exarkuniv/Rigelengine-RPi) made by [@Exarkuniv](https://github.com/Exarkuniv) to build the project easily. Tested successfully on Pi 4 and 3.
 
 ## Building manually
 
