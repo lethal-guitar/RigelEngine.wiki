@@ -2,6 +2,10 @@
 
 * [LGR: RigelEngine - Duke Nukem II in widescreen!](https://youtu.be/vup_uNtvfgo)
 
+# Live streams
+
+* [Duke Nukem II - Widescreen Support! (RIGEL) - [Dosgaming Livestream]](https://youtu.be/WMA2J3gtpsQ)
+
 # Blog posts and articles
 
 * https://lui.vn/how-to-play-duke-nukem-2-in-widescreen-4k-resolution.html
