@@ -12,6 +12,11 @@ I made a video demonstrating this, and explaining how to use it: https://youtu.b
 | Sound effects | `sound<N>.wav` | Wave | `<N>` is the sound effect number, starting at 1. See note below on intro movie sound effects. |
 | Music | see notes | Ogg, Mp3, Flac, Opus, Wave, [various module formats](https://github.com/Konstanty/libmodplug/blob/d7ba5efd5816696fba668a23194940f796d62b95/README#L50) | To replace music, the filename needs to match the name of the game's original music file, but with one of the supported formats' extensions instead of `IMF`. E.g. `kickbuta.mp3` to replace `KICKBUTA.IMF`. A variety of file formats is supported, essentially any format supported by the SDL_mixer library. This includes tracker module formats supported by ModPlug. |
 
+## Limitations
+
+* It's currently not possible to replace full screen images like the menu background, episode end screens etc. using PNGs (replacing with files in the original game's format works)
+* Graphics for the HUD currently don't support higher resolution replacements
+
 ## Intro movie sound effects
 
 To replace the sound effects used in the intro movie (Duke at shooting range), use the following:
