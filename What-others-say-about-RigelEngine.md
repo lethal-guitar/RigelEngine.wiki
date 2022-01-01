@@ -1,6 +1,7 @@
 # Videos
 
 * [LGR: RigelEngine - Duke Nukem II in widescreen!](https://youtu.be/vup_uNtvfgo)
+* [Smooth Duke Nukem II - Rigel Engine is kinda nuts!](https://youtu.be/V4wkKhNkMoY)
 
 # Live streams
 
