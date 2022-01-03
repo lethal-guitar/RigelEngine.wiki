@@ -6,7 +6,7 @@ Focus: More & improved modding support, polishing
 * Mod manager
 * Finish smooth framerate mode
 * Implement cloak effect shader
-* Fix top row not affected by screen shake in wide-screen mode
+* ~Fix top row not affected by screen shake in wide-screen mode~
 * Fix projectile collision discrepancy https://github.com/lethal-guitar/RigelEngine/issues/611
 
 Maybe:
