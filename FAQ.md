@@ -36,6 +36,12 @@ Install the [Visual Studio 2019 Redistributable](https://aka.ms/vs/16/release/vc
 
 Make sure your graphics card fulfills the requirements (OpenGL 3.0 or OpenGL ES 2.0 compatibility), and that your graphics drivers are up to date. See [supported graphics cards](https://github.com/lethal-guitar/RigelEngine/wiki/Supported-graphics-cards-(GPUs)) for more information.
 
+## Can I use RigelEngine as game engine to make a completely new game?
+
+Absolutely - as long as you respect the project's GPLv2 license, and have ownership over all assets/game data that you want to use, you're free to use the code as you like. You may also commercially sell games created with the code, as long as you keep the code itself open source.
+
+That being said, unless you want to make a game that's extremely similar to Duke Nukem II, I wouldn't necessarily recommend it. You'd be constrained by the asset and level formats of the original game, and there aren't many content creation tools that work with these formats. If your main goal is to make a 2D platforming game, then you might want to consider using something like Godot, Unity, or GameMaker Studio instead.
+
 ## Is RigelEngine an emulator?
 
 No, RigelEngine is native code. The original game's assembly code was used as basis to write a new version of the game executable from scratch. The end result is portable C++ code that runs natively on modern operating systems.
