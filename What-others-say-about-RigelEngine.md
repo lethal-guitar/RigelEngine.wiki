@@ -4,6 +4,10 @@
 * [Smooth Duke Nukem II - Rigel Engine is kinda nuts!](https://youtu.be/V4wkKhNkMoY)
 * https://youtu.be/TQ3oVC6pOWU
 
+## Only shown and mentioned in description
+
+* https://youtu.be/HbU05h7X364
+
 # Live streams
 
 * [Duke Nukem II - Widescreen Support! (RIGEL) - [Dosgaming Livestream]](https://youtu.be/WMA2J3gtpsQ)
