@@ -11,6 +11,7 @@
 # Live streams
 
 * [Duke Nukem II - Widescreen Support! (RIGEL) - [Dosgaming Livestream]](https://youtu.be/WMA2J3gtpsQ)
+* [Game night: DOS time! Duke Nukem 2 (Rigel Engine)](https://www.twitch.tv/videos/1449475943)
 
 # Blog posts and articles
 
