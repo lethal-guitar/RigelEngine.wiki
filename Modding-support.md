@@ -15,7 +15,9 @@ I made a video demonstrating this, and explaining how to use it: https://youtu.b
 ## Limitations
 
 * It's currently not possible to replace full screen images like the menu background or episode end screens, except by replacing with files in the original game's format.
-* Graphics for the HUD and menu font currently don't support high resolution replacements, only matching resolutions.
+* It's not possible to replace the large menu font with a modern format.
+* Using any high-resolution graphics forces nearest neighbor scaling.
+* In-game text, like the tutorial messages when picking up items, can't be changed except by compiling a custom executable.
 
 ## Intro movie sound effects
 
