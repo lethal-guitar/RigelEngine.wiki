@@ -1,8 +1,46 @@
-Like the original DOS executable, Rigel Engine supports replacing individual files from the game's data pack file (`NUKEM2.CMP`) with external files. For example, when a file called `L1.MNI` is found next to the `.CMP` file, it will be used instead of the version found inside the `.CMP`. This makes it possible to use existing patches and mods, like the [sunglasses patch](https://forums.duke4.net/topic/8736-sunglass-patch-for-duke-nukem-2).
+Like the original DOS executable, Rigel Engine supports replacing individual files from the game's data pack file (`NUKEM2.CMP`) with external files. This makes it possible to use existing patches and mods.
+On top of this, Rigel Engine features enhanced modding support. This includes high fidelity replacements (as of v0.8.0) and a mod manager (as of v0.8.5).
 
-On top of this, Rigel Engine features enhanced modding support (available as of v0.8.0): Sprites, tile sets, backdrops, sound effects, and music can be replaced with files in modern formats. The game looks for replacement files in a folder called `asset_replacements` next to the `.CMP` file. For each file that's found in that folder, the game will load that file instead of the version in the original game data.
+**High fidelity replacements**: Many assets can be replaced with files in modern formats, and the replacements can be higher fidelity. For example, graphics can be replaced with PNG images that have a higher resolution and alpha channel, music can be replaced with MP3 files etc. For graphics, the game seamlessly mixes assets of different resolutions. In other words, you can use a mixture of 4k backgrounds and original resolution sprites, if you so desire, and everything will be combined together properly (the high res art will appear at high resolution, while original art will be upscaled).
 
-I made a video demonstrating this, and explaining how to use it: https://youtu.be/bqF6EVP2qoA
+**Mod manager**: This makes it possible to organize mods using directories, enable/disable individual mods from within the game, and specify the order in which mods are loaded.
+
+## How to install mods
+
+As of version 0.8.5, there are two ways of adding mods/replacement files to the game: In the `mods` directory, or at the top level. The former is the recommended way.
+
+### `mods` directory
+
+The game looks for a directory called `mods` within the game directory (i.e. where `NUKEM2.CMP` is located). If it exists, every subdirectory of the `mods` directory is considered a mod. Here's an example:
+
+![Directory structure of game files with mods](images/mod_dirs.png)
+
+This directory structure will be reflected in the game's mod manager as follows:
+
+![Mod manager in the game](images/mod_manager.png)
+
+Files within each mod directory are treated as replacement files. E.g., a file called `L1.MNI` in a mod directory will be used instead of the corresponding file from `NUKEM2.CMP`. If multiple mods are enabled that all contain a version of the same file, the version from the bottom-most mod (as per the ordering in the options menu) will be used. In other words, mods can override content from other mods, and the order is determined via the mod manager in the options menu.
+
+In addition to replacing files from the `.CMP` file, a mod directory can also contain replacements in modern formats. These need to follow the naming scheme described in the next section. For example, a file called `kickbuta.mp3` would replace the music file `KICKBUTA.IMF`.
+
+### Top-level replacements
+
+In addition to the `mods` directory, it's also possible to put replacement files directly next to the `.CMP` file. This matches the modding support offered by the original DOS version, and was the only option offered by older versions of RigelEngine (before 0.8.5). 
+
+It's also possible to use high-fidelity replacements at the top level, but the files must be placed in a directory called `asset_replacements`. This is different from the `mods` directory approach, where high-fidelity and original format files are placed next to each other.
+
+Top-level replacement files will only be loaded if the corresponding checkbox in the options menu is ticked. However, it's not possible to control the loading of individual files at the top level, it's an "all or nothing" situation. Because of that, I would strongly recommend using the `mods` directory approach nowadays.
+
+### Complete example
+
+Here's an example which consists of both top-level and `mods`-dir replacements:
+
+![Directory structure for all mod locations](images/mod_dirs_complete.png)
+
+## Replacement file naming schemes
+
+I also made a video demonstrating high-fidelity replacements: https://youtu.be/bqF6EVP2qoA
+Note that the video was made before the introduction of the mod manager, and is thus using the top-level approach.
 
 | Type | Naming scheme | Supported formats | Notes |
 | --- | --- | --- | --- |
