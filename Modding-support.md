@@ -37,6 +37,8 @@ Here's an example which consists of both top-level and `mods`-dir replacements:
 
 ![Directory structure for all mod locations](images/mod_dirs_complete.png)
 
+# Creating mods
+
 ## Replacement file naming schemes
 
 I also made a video demonstrating high-fidelity replacements: https://youtu.be/bqF6EVP2qoA
