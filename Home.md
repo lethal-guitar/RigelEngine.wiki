@@ -9,7 +9,7 @@
 
 * [Architecture overview](Architecture-overview)
 * [Rendering backend](Rendering-backend)
-* [DukeScript](DukeScript)## 
+* [DukeScript](DukeScript)
 
 ### Command line options
 
