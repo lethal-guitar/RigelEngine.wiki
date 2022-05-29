@@ -2,13 +2,14 @@
 
 ## Modding support
 
-See [Modding support](Modding-support)
+* [Modding support](Modding-support)
+* [List of mods](List-of-mods)
 
 ## Info for developers
 
 * [Architecture overview](Architecture-overview)
 * [Rendering backend](Rendering-backend)
-* [DukeScript](DukeScript)
+* [DukeScript](DukeScript)## 
 
 ### Command line options
 
