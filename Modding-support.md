@@ -41,7 +41,7 @@ Here's an example which consists of both top-level and `mods`-dir replacements:
 
 ## Replacement file naming schemes
 
-I also made a video demonstrating high-fidelity replacements: https://youtu.be/bqF6EVP2qoA
+I also made a video demonstrating high-fidelity replacements, and the naming schemes used: https://youtu.be/bqF6EVP2qoA
 Note that the video was made before the introduction of the mod manager, and is thus using the top-level approach.
 
 | Type | Naming scheme | Supported formats | Notes |
