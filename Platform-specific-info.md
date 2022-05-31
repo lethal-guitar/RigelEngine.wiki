@@ -42,6 +42,8 @@ If the game crashes at startup or fails with an error, this could mean that eith
 
 # Linux
 
+**Note:** For distros other than Ubuntu/Mint/Debian or similar, consider using the [Flatpak](https://flathub.org/apps/details/io.github.lethal_guitar.RigelEngine) instead of the `.deb` package.
+
 ## Requirements
 
 You need a 64-bit system.
@@ -50,14 +52,13 @@ I've tested the package on the following distros:
 
 * Ubuntu 18.04
 * Ubuntu 20.04
+* Ubuntu 22.04
 * Linux Mint 19 (Mate)
 * Linux Mint 20.2 (Cinnamon)
 
 Older versions of these distros won't work, because their libc is too old.
 
 Other Debian or Ubuntu based distros should work as long as they have at least libc version 2.27, but I haven't tested it.
-
-In theory, the included binary could run on other distros (not based on Debian) as long as all dependencies are met. But I haven't tested that. I'm planning to provide a Flatpak in the future for other distros.
 
 ## Installation
 
