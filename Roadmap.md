@@ -3,9 +3,9 @@
 Focus: More & improved modding support, polishing
 
 * Widescreen improvements: Center x if screen wider than level, add support for forced ultra-wide at 4k
-* Mod manager
+* ~Mod manager~
 * Finish smooth framerate mode
-* Implement cloak effect shader
+* ~Implement cloak effect shader~
 * ~Fix top row not affected by screen shake in wide-screen mode~
 * Fix projectile collision discrepancy https://github.com/lethal-guitar/RigelEngine/issues/611
 
@@ -13,7 +13,7 @@ Maybe:
 
 * Fix https://github.com/lethal-guitar/RigelEngine/issues/641
 * Include Readme file in downloads with common troubleshooting info
-* Create AppImage or Flatpak for Linux
+* ~Create AppImage or Flatpak for Linux~
 * Contribute package to RetroPi
 * Create PPA?
 
