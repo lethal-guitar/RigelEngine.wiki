@@ -11,7 +11,7 @@ Focus: More & improved modding support, polishing
 
 Maybe:
 
-* Fix https://github.com/lethal-guitar/RigelEngine/issues/641
+* ~Fix https://github.com/lethal-guitar/RigelEngine/issues/641~
 * Include Readme file in downloads with common troubleshooting info
 * ~Create AppImage or Flatpak for Linux~
 * Contribute package to RetroPi
