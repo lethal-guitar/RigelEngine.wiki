@@ -47,6 +47,7 @@ RigelEngine aims to match the original gameplay as close as possible, while also
 * No loading screen when starting a new game/loading a saved game
 * No message boxes that delay loading or saving a game
 * Menus are much more responsive
+* Limitations on the maximum number of objects in a level have been removed.
 * In the "save game" menu, pressing ESC (or gamepad button B) while entering text for a saved game goes back to the list of saved game slots, instead of leaving the "save game" menu.
 * Improved gamepad support: Common modern controllers (Xbox, Dualshock, etc.) are supported out of the box without any calibration or configuration needed.
 * A new pause menu allows access to save/load/help/quit menus when using a gamepad (open using start button)
