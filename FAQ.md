@@ -22,7 +22,7 @@ That said, if you are still determined to edit your saved games and/or high scor
 
 RigelEngine's gamepad support is based on SDL2, which supports a lot of common gamepads out of the box.
 
-If your controller is not recognized by the game, you can create a mapping for it and provide a game controller DB file for the game by setting the environment variable `SDL_GAMECONTROLLERCONFIG_FILE` to point to that database file. Also check if your controller is already in the [community DB file](https://github.com/gabomdq/SDL_GameControllerDB).
+If your controller is not recognized by the game, you can use [SDL2 Gamepad Tool](https://generalarcade.com/gamepadtool) to create a mapping for it. Or create a game controller DB file and set the environment variable `SDL_GAMECONTROLLERCONFIG_FILE` to point to it. Also check if your controller is already in the [community DB file](https://github.com/gabomdq/SDL_GameControllerDB).
 
 An in-game controller mapping feature is planned for the future.
 
@@ -42,11 +42,15 @@ Absolutely - as long as you respect the project's GPLv2 license, and have owners
 
 That being said, unless you want to make a game that's extremely similar to Duke Nukem II, I wouldn't necessarily recommend it. You'd be constrained by the asset and level formats of the original game, and there aren't many content creation tools that work with these formats. If your main goal is to make a 2D platforming game, then you might want to consider using something like Godot, Unity, or GameMaker Studio instead.
 
-## Is RigelEngine an emulator?
+## Source port, engine recreation, emulator - what exactly is RigelEngine?
 
-No, RigelEngine is native code. The original game's assembly code was used as basis to write a new version of the game executable from scratch. The end result is portable C++ code that runs natively on modern operating systems.
+RigelEngine is native code, not an emulator. It does include an emulator for the OPL2 (music chip found on AdLib/Soundblaster cards from the DOS era) in order to play back music and some sound effects, but that's the only part relying on emulation.
 
-RigelEngine does include an emulator for the OPL2 (music chip found on AdLib/Soundblaster cards from the DOS era) in order to play back music and some sound effects, but that's the only part relying on emulation.
+It's not a source port either, since there is no source code that could have been ported. Instead, the original game's assembly code was used as reference to write a new version of the game executable (`.exe`) from scratch. 
+
+Like in the original, this executable implements both the engine as well as the game logic (behavior of enemies, player control code etc.). So the most accurate way to describe RigelEngine would be "game executable recreation". "Engine recreation" isn't too far off, but doesn't convey the significant amount of game logic code that's also part of the project. Personally, I usually call it "game recreation" for short, although that's not quite correct since the whole game also consists of art assets, levels etc., which have not been recreated for RigelEngine (it requires the original game's data files to run).
+
+Later games often have a clearer distinction between "engine" and "game", as it became more common to implement game logic either in a scripting language, or as a separate dynamic library (`.dll`) that would be loaded by the engine (some older games, especially point & click adventures, already worked with scripting languages at the time of the original game's release, and even before). But Duke Nukem II doesn't have that kind of distinction, so the executable is more than "just" an engine.
 
 ## What's different from the original game?
 
