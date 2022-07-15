@@ -13,4 +13,4 @@
 | Name | Levels replaced | Description | Author(s) | Download link |
 | --- | --- | --- | --- | --- |
 | SNP1 | E2L1 | Custom Duke II level made with K1n9_Duk3's Enormous Tool. This was done solely as a way to learn about Duke II editing, so the layout is simple. The background clouds are based on a stock photo (link to resource is in the text file), and the IMF music was made in OpenMPT. | Snooping One aka snoopin1 | https://www.dropbox.com/s/9qrx8idjg7fbatb/SNP1.ZIP?dl=0 |
-| RooDuke 1 Level | E1L1 | Custom level with custom backdrop and music. | Roobar | https://cdn.discordapp.com/attachments/888020045341556756/980470195682410526/RooDuke_1_Level.rar |
+| Roobar's Duke Nukem II Mod v.0.3 | E1L1, E1L2, E1L3 | 3 new levels (all the levels are fully playtested), 3 new backgrounds, 1 new music track | Roobar | https://cdn.discordapp.com/attachments/888020045341556756/997590006078124042/RooDuke_v0.3.rar |
