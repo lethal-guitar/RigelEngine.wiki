@@ -21,7 +21,7 @@ This directory structure will be reflected in the game's mod manager as follows:
 
 Files within each mod directory are treated as replacement files. E.g., a file called `L1.MNI` in a mod directory will be used instead of the corresponding file from `NUKEM2.CMP`. If multiple mods are enabled that all contain a version of the same file, the version from the bottom-most mod (as per the ordering in the options menu) will be used. In other words, mods can override content from other mods, and the order is determined via the mod manager in the options menu.
 
-In addition to replacing files from the `.CMP` file, a mod directory can also contain replacements in modern formats. These need to follow the naming scheme described in the next section. For example, a file called `kickbuta.mp3` would replace the music file `KICKBUTA.IMF`.
+In addition to replacing files from the `.CMP` file, a mod directory can also contain replacements in modern formats. These need to follow the [naming scheme described below](https://github.com/lethal-guitar/RigelEngine/wiki/Modding-support#replacement-file-naming-schemes). For example, a file called `kickbuta.mp3` would replace the music file `KICKBUTA.IMF`.
 
 ### Top-level replacements
 
