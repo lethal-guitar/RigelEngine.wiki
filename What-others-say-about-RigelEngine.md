@@ -21,6 +21,7 @@
 * https://bagogames.com/top-10-games-to-play-on-a-10-year-old-linux-laptop/
 * https://hackaday.com/2019/06/08/hail-to-the-king-baby-reverse-engineering-duke/
 * https://www.talospace.com/2022/07/tonights-game-on-openpower-duke-nukem-ii.html
+* https://minirevver.weebly.com/duke-nukem-ii.html
 
 ## Other languages
 
