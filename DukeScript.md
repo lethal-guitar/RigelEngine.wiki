@@ -70,23 +70,23 @@ Here's an example (using an escape character for the marker byte):
 //XYTEXT 2 5 \xEF13402
 ```
 
-This will draw sprite 134, frame 2 at position 3,6.
+This will draw sprite 134, frame 2 at position 4,6.
 
 I don't know why the ability to draw images was implemented this way, it seems a dedicated "draw sprite" command would have been easier to use - but that's what they did.
 
 #### `SETCURRENTPAGE`
 
-Has no effect in RigelEngine. In the original implementation, this command makes sure that any subsequent commands draw to the front buffer, and thus show up on screen. This is my hypothesis, but it needs more detailed inspection to figure out what exactly it's doing. Since it's unnecessary for RigelEngine, I didn't bother investigating further so far.
+Has no effect in RigelEngine. In the original implementation, this command makes sure that any subsequent commands draw to the front buffer, and thus show up on screen.
 
 ### Timing control commands
 
 #### `WAIT`
 
-Pauses script execution until the user presses any key. Animations like the news reporter's talking mouth or the spinning arrow menu selection cursor continue to play. If the Escape key is pressed, script execution will be terminated immediately.
+Pauses script execution until the user presses any key. If a menu selection cursor is currently enabled, it will be animated. If the Escape key is pressed, script execution will be terminated immediately.
 
 #### `DELAY <duration>`
 
-Pauses script execution until the specified amount of time has elapsed, or the user presses any key. If the Escape key is pressed, script execution will be terminated immediately. Animations keep playing, like with `WAIT`. The duration is specified using ticks, which are based on a 140 Hz timer. This means that a value of 140 results in waiting roughly one second, and a value of 1 is roughly 7 ms.
+Pauses script execution until the specified amount of time has elapsed, or the user presses any key. If the Escape key is pressed, script execution will be terminated immediately. Displays the talking news reporter animation if it was enabled using `BABBLEON`. The duration is specified using ticks, which are based on a 140 Hz timer. This means that a value of 140 results in waiting roughly one second, and a value of 1 is roughly 7 ms.
 
 #### `EXITTODEMO`
 
@@ -108,7 +108,7 @@ Shows the names of all saved games as 8 lines of big text. The line correspondin
 
 #### `BABBLEON <duration>`
 
-Starts a sprite-based animation of a talking mouth (actor ID 297), matching the "news reporter" background image `STORY1.MNI`. The animation will continue to play while a `DELAY` or `WAIT` command is running. The animation stops after the given duration has elapsed, or when a `BABBLEOFF` command is issued. The duration is specified in ticks (see above).
+Starts a sprite-based animation of a talking mouth (actor ID 297), matching the "news reporter" background image `STORY1.MNI`. The animation will play while a `DELAY` command is running. The animation stops after the given duration has elapsed, or when a `BABBLEOFF` command is issued. The duration is specified in ticks (see above).
 
 #### `BABBLEOFF`
 
@@ -120,7 +120,9 @@ These commands allow showing a message box on screen. A message box is defined u
 
 #### `CENTERWINDOW <y> <width> <height>`
 
-Marks the start of a message box declaration of the given size, at the given y position. Any subsequent `CWTEXT` and `SKLINE` commands will be included in the message box. The message box declaration is complete once any other type of command besides the aforementioned two is encountered. At that point, the message box slide in animation is shown, the text is drawn into the message box, and then script execution continues.
+In RigelEngine, this marks the start of a message box declaration of the given size, at the given y position. Any subsequent `CWTEXT` and `SKLINE` commands will be included in the message box. The message box declaration is complete once any other type of command besides the aforementioned two is encountered. At that point, the message box slide in animation is shown, the text is drawn into the message box, and then script execution continues.
+
+In the original, this command immediately shows the message box slide in animation.
 
 #### `CWTEXT <text>`
 
@@ -241,11 +243,20 @@ The basic principle is enhanced by a few additional commands.
 
 Sets up persistent selection for the current script. This means that the selected page index will be stored when the script terminates, and restored when the script is executed again later, even if other scripts have been run in the meantime. This isn't saved on disk however, so it gets reset when quitting and restarting the game.
 
-The index argument specifies a slot to use for persisting selection. There are 8 persistent selection storage slots in total. Different scripts can use different slots in order to have their selection persisted independently of each other. The initial value for all slots is 0, except for slot 0, which is initially 2 (1-based indexing) - this is so that the difficulty selection menu, which uses that slot index, starts out at "Medium" by default.
+The index argument specifies a slot to use for persisting selection. There are 20 persistent selection storage slots in total. Different scripts can use different slots in order to have their selection persisted independently of each other. The initial value for all slots is 0, except for slot 0, which is initially 2 (1-based indexing) - this is so that the difficulty selection menu, which uses that slot index, starts out at "Medium" by default.
 
 #### `TOGGS <x_pos> <count> [<y_pos> <id>]`
 
-Sets up a series (with `count` specifying the number) of check boxes at the specified x position (given in tiles). For each checkbox, a pair of y position (in tiles) and ID has to be specified. The IDs are used to TODO.
+Sets up a series (with `count` specifying the number) of check boxes at the specified x position (given in tiles). For each checkbox, a pair of y position (in tiles) and ID has to be specified. The IDs are used to define what happens when a checkbox is toggled. The original game handles the following IDs:
+
+ID | Effect
+--- | ---
+`S` | Toggle Soundblaster sounds
+`L` | Toggle AdLib sounds
+`P` | Toggle PC Speaker sounds
+`M` | Toggle music
+
+RigelEngine doesn't implement this functionality, since its options menu is completely different.
 
 To specify three checkboxes at positions `4,4`, `4,6`, and `4,9` with IDs A, B, and C, you would write:
 
