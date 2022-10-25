@@ -26,6 +26,7 @@
 ## Other languages
 
 * https://www.high-voltage.cz/sortky/rigelengine-moderni-engine-pro-duke-nukem-2/ (Czech)
+* https://habr.com/ru/company/ruvds/blog/695224/
 
 # Forum posts
 
