@@ -116,25 +116,30 @@ Stops currently running news reporter talking mouth animation (started via `BABB
 
 ### Message boxes
 
-These commands allow showing a message box on screen. A message box is defined using multiple commands, one to start the declaration, and one subsequent command for each line of text.
+These commands allow showing a message box on screen. A message box is defined using multiple commands, one to draw the box/frame itself, and subsequent commands for drawing the text.
+
+Note that it's technically possible to show sprites within message boxes, but the game doesn't do that in any of its scripts. And it would also require manual positioning, unlike the text drawing functions which automatically position text to be centered within the message box.
 
 #### `CENTERWINDOW <y> <width> <height>`
 
-In RigelEngine, this marks the start of a message box declaration of the given size, at the given y position. Any subsequent `CWTEXT` and `SKLINE` commands will be included in the message box. The message box declaration is complete once any other type of command besides the aforementioned two is encountered. At that point, the message box slide in animation is shown, the text is drawn into the message box, and then script execution continues.
+Draws a message box frame of the given dimensions at the given `y` position. The message box' appearance is animated with a quick slide-in.
+The `x` position of the message box is determined automatically, making the box appear horizontally centered on screen. If a `SHIFTWIN` command appeared previously, the box' horizontal position will be shifted to the left by 3 tiles.
 
-In the original, this command immediately shows the message box slide in animation.
+Also defines the vertical starting position for any subsequent `CWTEXT` and `SKLINE` commands.
 
 #### `CWTEXT <text>`
 
-Adds the given text to the message box as one line.
+Draws the given text, usually into a previously drawn message box frame. The `x` coordinate is determined automatically, to make the text appear centered within the message box. The `y` coordinate is also implicit. It's initially the top of the message box, with each `CWTEXT` or `SKLINE` command advancing it by one. This means that multiple `CWTEXT` commands in a row will produce three separate lines of text.
+
+Note that there is no clipping to keep the text within the message box frame, the text will overflow outside of the message box if too long.
 
 #### `SKLINE`
 
-Adds an empty line to the message box.
+Adds an empty line to a previously drawn message box. It essentially advances the implicit `y` position used by `CWTEXT` as if a line of text had been drawn, but without drawing any text.
 
 #### `SHIFTWIN`
 
-Offsets any subsequent message boxes to the left by 3 tiles. Cannot be undone except by executing a new script. This is used for in-game message boxes, to make them appear centered inside the gameplay area of the screen (which is made smaller compared to the full screen due to the HUD). Note that this command has no arguments, the offset is hardcoded. But some of the DukeScript files supply an argument when using this command. My theory is that the command required an argument at some point, but this was changed during development, and not at all the scripts were updated.
+Offsets any subsequent message boxes to the left by 3 tiles. Cannot be undone except by executing a new script. This is used for in-game message boxes, to make them appear centered inside the gameplay area of the screen (which is made smaller compared to the full screen due to the HUD). Note that this command has no arguments, the offset is hardcoded. But some of the DukeScript files supply an argument when using this command. My theory is that the command required an argument at some point, but this was changed during development, and not all of the scripts were updated.
 
 ## Paged scripts
 
