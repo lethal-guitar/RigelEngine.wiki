@@ -68,14 +68,14 @@ This is a list of bugs that occur in the original Duke Nukem II, but are fixed i
 * When dying while cloaked (e.g. by touching a force field/reactor) and respawning at a checkpoint, Duke stops being cloaked, but the item remains in his inventory, preventing a new cloak from spawning.
 * When music playback is disabled, the Apogee Logo movie will keep playing forever until a key is pressed, instead of moving on to the intro movie
 * Placing a Blue Guard enemy in the air will cause the game to lock up due to infinite recursion
-* The missile is missing one frame of animation in its "launch" sequence when shot from the left side
-* The horizontal sliding door actor has incorrect collision initially: The rightmost tile is not solid, and shots can pass through. Once the door has opened and closed once, it behaves correctly.
 * The game can crash on some levels when playing on hard difficulty and opening the help screen while in-game.
-* When jumping off an elevator while in the air, Duke can sometimes clip through the elevator when reaching the ground.
-* The turkey shows a floating 100 when picked up, even though it doesn't give any score.
 * The boss health bar for the episode 3 boss is not proportional
 * Ammo display is not proportional when using the flame thrower
+* Secret Bonus 4 can't be obtained on levels that contain the collectable N-U-K-E-M letters
 * Various minor animation glitches
+* The horizontal sliding door actor has incorrect collision initially: The rightmost tile is not solid, and shots can pass through. Once the door has opened and closed once, it behaves correctly.
+* When jumping off an elevator while in the air, Duke can sometimes clip through the elevator when reaching the ground.
+* The turkey shows a floating 100 when picked up, even though it doesn't give any score.
 
 ### Preserved bugs
 
