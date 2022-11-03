@@ -52,6 +52,8 @@ Does a fade-in of the whole screen.
 
 Loads full-screen image and palette from the given file, draws the image onto the screen (replacing anything previously visible), and sets the palette for any subsequent drawing commands.
 
+Note that the palette doesn't actually become effective until the next `FADEIN` command. The `LOADRAW` command is thus typically placed in-between a pair of `FADEOUT` and `FADEIN` commands.
+
 #### `GETPAL <filename>`
 
 Loads a palette from the given file. Any subsequent sprite and text drawing commands will use this palette.
