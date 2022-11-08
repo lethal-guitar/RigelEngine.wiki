@@ -31,7 +31,9 @@ make RigelEngine
 make RigelEngine -j$(nproc)
 ```
 
-## How to get best performance
+## How to get best performance (Pi 3/Zero)
+
+For Pi 4, you can ignore this section. Just running the game normally should give you a solid 60 FPS at 1080p without issues. For older Pis, read on.
 
 I have tested the project on a Pi 3 model B, Pi 1 model B, and Pi Zero, all of them running Raspbian Buster (aka Raspberry Pi OS).
 
@@ -57,10 +59,10 @@ Unfortunately, the version of SDL shipping with Raspberry Pi OS does not include
 
 Game startup takes more than 10 seconds on a Pi 1 - so you'll need a bit of patience. Once RigelEngine has started, loading a save or starting a new game is still instantaneous, even on the Pi 1.
 
-At 1080p resolution, my Pi 1 model B only manages 50 FPS when in-game. It seems the stock clock speeds of the Pi 1 are not quite high enough to run the game at 60 FPS at that resolution. To get a smoother experience on the Pi 1, you have several options:
+At 1080p resolution, my Pi 1 model B doesn't quite manage holding 60 FPS when in-game. It seems the stock clock speeds of the Pi 1 are not quite high enough to run the game at 60 FPS at that resolution. To get a smoother experience on the Pi 1, you have several options:
 
 * Reduce the resolution. At 720p (1280x720), I had no trouble reaching a stable 60 FPS.
-* Cap the frame rate at 30 FPS by disabling V-Sync and using the FPS limiter (both settings can be found in RigelEngine's options menu). Since the game logic only runs at 15 FPS anyway, you don't lose much by limiting rendering to 30 FPS, and you will have smoother frame pacing.
+* Cap the frame rate at 30 FPS by disabling V-Sync and using the FPS limiter (both settings can be found in RigelEngine's options menu).
 * Overclock your Pi to the same clock speeds used by the Pi Zero (1
 CPU @ 1 GHz, GPU @ 400 MHz). Given that the hardware is the same on both systems, and the Pi Zero runs at these clock speeds out of the box, this should be pretty safe.
 
