@@ -8,15 +8,14 @@ If you're using RetroPie, you can use [this build script](https://github.com/Exa
 
 For fast compilation, using a cross compiler would be best. I'm planning to create Docker images to make this easy, but I haven't taken the time do to that yet, so right now, building on device is the easiest option (unless you already have a cross-compiler based on GCC 8 or newer ready to go - in which case you should use it, by all means!). 
 
-Building on device is perfectly doable (assuming you have at least a Pi 3), but a full rebuild from scratch does take around 40 to 60 minutes. After the first build, incremental changes take much less time to compile depending on which files are touched.
-
+Building on device is perfectly doable, but on a Pi 3, a full rebuild from scratch takes around 40 to 60 minutes. After the first build, incremental changes take much less time to compile depending on which files are touched.
 On a Pi 4, a full rebuild takes only about 6 minutes.
 
 Make sure you're building the OpenGL ES version of RigelEngine by passing `-DUSE_GL_ES=ON` to CMake. Otherwise, it will compile fine, but you will get an error when trying to launch the game - or it might use software emulation, which is awfully slow.
 
 ⚠️ On Pi 3, make sure to run `make` single-threaded (without the `-j` option). Even though the Pi 3 has multiple CPU cores, it doesn't have enough RAM for more than one GCC to run at the same time (at least for this particular project, which uses a lot of modern C++ features. You can probably get away with it for a C project). This causes a multi-job build to take *longer* than a single-job one, because the system will start swapping memory to SD card and that slows it down tremendously.
 
-On Pi 4, you can build multithreaded withouts issues, since it has enough RAM.
+On Pi 4, you can build multi-threaded withouts issues, since it has enough RAM.
 
 Full build instructions:
 
@@ -24,7 +23,12 @@ Full build instructions:
 mkdir build
 cd build
 cmake .. -DUSE_GL_ES=ON -DCMAKE_BUILD_TYPE=Release
+
+# On Pi 3:
 make RigelEngine
+
+# On Pi 4:
+make RigelEngine -j$(nproc)
 ```
 
 ## How to get best performance
