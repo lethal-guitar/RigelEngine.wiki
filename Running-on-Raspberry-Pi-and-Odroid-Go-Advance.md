@@ -2,7 +2,7 @@
 
 ## Building via RetroPie
 
-If you're using RetroPie, you can use [this build script](https://github.com/Exarkuniv/Rigelengine-RPi) made by [@Exarkuniv](https://github.com/Exarkuniv) to build the project easily. Tested successfully on Pi 4 and 3.
+If you're using RetroPie, you can use [this build script](https://github.com/Exarkuniv/RetroPie-Extra/blob/master/scriptmodules/ports/rigelengine.sh) made by [@Exarkuniv](https://github.com/Exarkuniv) to build the project easily. Tested successfully on Pi 4 and 3.
 
 Note: You might need to adjust the git revision set in the script to make it use the latest release.
 
