@@ -4,6 +4,8 @@
 
 If you're using RetroPie, you can use [this build script](https://github.com/Exarkuniv/Rigelengine-RPi) made by [@Exarkuniv](https://github.com/Exarkuniv) to build the project easily. Tested successfully on Pi 4 and 3.
 
+Note: You might need to adjust the git revision set in the script to make it use the latest release.
+
 ## Building manually
 
 For fast compilation, using a cross compiler would be best. I'm planning to create Docker images to make this easy, but I haven't taken the time do to that yet, so right now, building on device is the easiest option (unless you already have a cross-compiler based on GCC 8 or newer ready to go - in which case you should use it, by all means!). 
