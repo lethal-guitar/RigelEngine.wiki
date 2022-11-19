@@ -38,7 +38,7 @@ Make sure your graphics card fulfills the requirements (OpenGL 3.0 or OpenGL ES 
 
 ## Can I use RigelEngine as game engine to make a completely new game?
 
-Absolutely - as long as you respect the project's GPLv2 license, and have ownership over all assets/game data that you want to use, you're free to use the code as you like. You may also commercially sell games created with the code, as long as you keep the code itself open source (art assets etc. don't need to be open source, only the engine code).
+Absolutely - as long as you respect the project's GPLv2 license, and have ownership over all assets/game data that you want to use, you're free to use the code as you like. You may also commercially sell games created with the code, as long as you keep the code itself open source (art assets etc. don't need to be open source, only the engine code). Other license models which don't require open-sourcing your code are available for purchase. Contact me under the email address in my GitHub profile.
 
 That being said, unless you want to make a game that's extremely similar to Duke Nukem II, I wouldn't necessarily recommend it. You'd be constrained by the asset and level formats of the original game, and there aren't many content creation tools that work with these formats. If your main goal is to make a 2D platforming game, then you might want to consider using something like Godot, Unity, or GameMaker Studio instead.
 
