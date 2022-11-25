@@ -67,7 +67,7 @@ This is a list of bugs that occur in the original Duke Nukem II, but are fixed i
 
 * When dying while cloaked (e.g. by touching a force field/reactor) and respawning at a checkpoint, Duke stops being cloaked, but the item remains in his inventory, preventing a new cloak from spawning.
 * When music playback is disabled, the Apogee Logo movie will keep playing forever until a key is pressed, instead of moving on to the intro movie
-* Placing a Blue Guard enemy in the air will cause the game to lock up due to infinite recursion
+* Placing a Blue Guard enemy in the air will cause the game to lock up due to an infinite loop
 * The game can crash on some levels when playing on hard difficulty and opening the help screen while in-game.
 * The boss health bar for the episode 3 boss is not proportional
 * Ammo display is not proportional when using the flame thrower
@@ -81,7 +81,7 @@ This is a list of bugs that occur in the original Duke Nukem II, but are fixed i
 
 Not all the bugs in the original game have been fixed, in order to keep the experience as close to the original as possible.
 
-* Watch bots (the robot with the big eye that jumps around a lot) can sometimes clip through the ceiling when jumping, damaging Duke even though he should be safe.
+* Various enemies have wonky collision detection and can clip through walls under the right circumstances
 * The collectable letters (N, U, K, E, M) each give 10.100 points instead of just 100. Contrary to what the game says, there is no additional 10.000 point bonus when collecting the letters out of order.
 * Bonus 6 (all red boxes with fire bombs opened) is always given in case a level doesn't contain any fire bombs. This is not the case for other bonuses (aside from 7).
 * Similarly, bonus 7 is awarded if a level does not contain any bonus globes.
