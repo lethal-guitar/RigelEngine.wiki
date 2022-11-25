@@ -1,5 +1,7 @@
 In order to play back the pre-recorded demo, RigelEngine needs to match the original executable's behavior perfectly. But that includes replicating many smaller bugs, quirks, and limitations. For a smoother experience, RigelEngine runs in an Enhanced Mode by default. This removes limitations and fixes bugs, at the cost of not being quite 100 % faithful to the original anymore in some minor details. This page explains what the differences are.
 
+Any differences not explicitly listed here are considered bugs. Please report if you find any!
+
 ## Removed limitations
 
 * Unlimited particle effects: The original game can only show up to 320 particles at the same time. In Enhanced Mode, there is no limitation, resulting in richer effects.
@@ -28,6 +30,10 @@ The following changes aren't really bugs, but cases where the original game is i
 * When the fire button is already held down while collecting rapid fire, Duke sometimes starts shooting on the very next frame, sometimes only the frame after the next. In enhanced mode, it always starts on the next frame.
 * The white flash indicating an enemy taking damage applies only to parts of an enemy's sprite for certain enemies. This is made more consistent in Enhanced Mode.
 * Burnable walls like the wooden beams in some of the cave levels don't always burn up completely from a single hit. In Enhanced Mode, this is more consistent.
+
+## Other differences
+
+* The radar doesn't show irrelevant objects like background decorations in Enhanced Mode.
 
 ## Technical background
 
