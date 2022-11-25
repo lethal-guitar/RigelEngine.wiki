@@ -27,6 +27,7 @@ The following changes aren't really bugs, but cases where the original game is i
 
 * When the fire button is already held down while collecting rapid fire, Duke sometimes starts shooting on the very next frame, sometimes only the frame after the next. In enhanced mode, it always starts on the next frame.
 * The white flash indicating an enemy taking damage applies only to parts of an enemy's sprite for certain enemies. This is made more consistent in Enhanced Mode.
+* Burnable walls like the wooden beams in some of the cave levels don't always burn up completely from a single hit. In Enhanced Mode, this is more consistent.
 
 ## Technical background
 
