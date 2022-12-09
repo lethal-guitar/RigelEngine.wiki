@@ -18,10 +18,11 @@ These bugs occur in Classic Mode, but not in Enhanced Mode.
 
 * When shooting rockets or normal shots to the left or downwards (i.e. while hanging on a climbing pipe/vine/etc.), the position at which the shot appears is slightly off. With the rocket in particular, this means it takes a little bit longer for shots to reach their target.
 * When the player fires a shot right before jumping or landing on the ground, it's not possible to fire a shot on the frame following the jumping/landing animation, even though it normally is.
-* After shooting off an aggressive prisoner's hand, it still has collision detection with the player's shots during the death animation, which can cause shots to be stopped.
-* The missile that flys up and destroys part of the ceiling has one frame of animation skipped depending on which side (left or right) it was shot at.
+* After shooting off an aggressive prisoner's hand, the creature still has collision detection with the player's shots during its death animation, which can cause shots to be stopped.
+* The missile that flies up and destroys part of the ceiling has one frame of animation skipped depending on which side (left or right) it was shot at.
 * It's possible to destroy laser turret with the normal shot if the player picks up a weapon or enters the ship before the shot reaches the turret.
 * Debris from exploding walls disappears too early.
+* When the stone shell covering the green lizard/dragon creature bursts, parts of it are positioned incorrectly. 
 
 ## More consistent gameplay
 
