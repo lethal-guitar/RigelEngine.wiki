@@ -10,7 +10,7 @@ Any differences not explicitly listed here are considered bugs. Please report if
 * Unlimited number of enemies, objects, destructible walls etc. The original limits these.
 * In the original, only one wall explosion effect can occur at the same time. In Enhanced Mode, there is no limitation.
 
-It may seem like these limitations are purely visual (aside from the number of shots), but they also affect random number generation and thus impact gameplay. For example, the Blue Guard enemy uses random numbers to decide whether to fire a shot at the player. Imagine that the player is shooting an item box while a Blue Guard is looking at them. The exploding box normally creates particle effects.nu If the max number of particles is already visible however, then no additional particles will be created, which means that the random number generator will be in a different state when the Blue Guard makes its decision, and the situation might play out differently. This applies to many other enemies as well.
+It may seem like these limitations are purely visual (aside from the number of shots), but they also affect random number generation and thus impact gameplay. For example, the Blue Guard enemy uses random numbers to decide whether to fire a shot at the player. Imagine that the player is shooting an item box while a Blue Guard is looking at them. The exploding box normally creates particle effects. If the max number of particles is already visible however, then no additional particles will be created, which means that the random number generator will be in a different state when the Blue Guard makes its decision, and the situation might play out differently. This applies to many other enemies as well.
 
 ## Fixed bugs & glitches
 
