@@ -22,7 +22,8 @@ These bugs occur in Classic Mode, but not in Enhanced Mode.
 * The missile that flies up and destroys part of the ceiling has one frame of animation skipped depending on which side (left or right) it was shot at.
 * It's possible to destroy laser turret with the normal shot if the player picks up a weapon or enters the ship before the shot reaches the turret.
 * Debris from exploding walls disappears too early.
-* When the stone shell covering the green lizard/dragon creature bursts, parts of it are positioned incorrectly. 
+* When the stone shell covering the green lizard/dragon creature bursts, parts of it are positioned incorrectly.
+* Enemy laser shots can fly through walls under certain conditions.
 
 ## More consistent gameplay
 
