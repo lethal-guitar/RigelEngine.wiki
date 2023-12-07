@@ -24,8 +24,6 @@ RigelEngine's gamepad support is based on SDL2, which supports a lot of common g
 
 If your controller is not recognized by the game, you can use [SDL2 Gamepad Tool](https://generalarcade.com/gamepadtool) to create a mapping for it. Or create a game controller DB file and set the environment variable `SDL_GAMECONTROLLERCONFIG_FILE` to point to it. Also check if your controller is already in the [community DB file](https://github.com/gabomdq/SDL_GameControllerDB).
 
-An in-game controller mapping feature is planned for the future.
-
 ## There's a "missing DLL" error on Windows, what can I do?
 
 Install the [Visual Studio 2019 Redistributable](https://aka.ms/vs/16/release/vc_redist.x64.exe).
@@ -38,7 +36,7 @@ Make sure your graphics card fulfills the requirements (OpenGL 3.0 or OpenGL ES 
 
 ## Can I use RigelEngine as game engine to make a completely new game?
 
-Absolutely - as long as you respect the project's GPLv2 license, and have ownership over all assets/game data that you want to use, you're free to use the code as you like. You may also commercially sell games created with the code, as long as you keep the code itself open source (art assets etc. don't need to be open source, only the engine code). Other license models which don't require open-sourcing your code are available for purchase. Contact me under the email address in my GitHub profile.
+Absolutely - as long as you respect the project's GPLv2 license, and have ownership of all assets/game data that you want to use, you're free to use the code as you like. You may also commercially sell games created with the code, as long as you keep the code itself open source (art assets etc. don't need to be open source, only the engine code). Other license models which don't require open-sourcing your code are available for purchase. Contact me under the email address in my GitHub profile.
 
 That being said, unless you want to make a game that's extremely similar to Duke Nukem II, I wouldn't necessarily recommend it. You'd be constrained by the asset and level formats of the original game, and there aren't many content creation tools that work with these formats. If your main goal is to make a 2D platforming game, then you might want to consider using something like Godot, Unity, or GameMaker Studio instead.
 
@@ -58,9 +56,19 @@ See [list of differences](https://github.com/lethal-guitar/RigelEngine/wiki#diff
 
 ## Could RigelEngine run Duke Nukem 1 as well?
 
-No, Duke Nukem 1 uses a completely different engine, so it would have to be recreated separately. Supporting both of these games with a single engine would only complicate things.
+No, Duke Nukem 1 uses a fairly different engine, so it would have to be recreated separately. Supporting both of these games with a single engine would only complicate things.
 
 Aside from that, there is already a (unrelated) recreation project for Duke 1: [ReDuke](http://k1n9duk3.shikadi.net/reduke.html)
+
+## Hang on, there's this Duke 1 remaster for Evercade, and that's also based on RigelEngine. Will that be ported back to this open-source project at some point?
+
+[Duke Nukem 1 & 2 Remastered for Evercade](https://lethalguitar.wordpress.com/2023/10/03/duke-nukem-12-remastered) is indeed based on (parts of) the code in this repository. But the Duke 1 portion was developed under contract specifically for the Evercade release. Releasing that code as open-source isn't up to me.
+
+And even if I could release the code, it would only be the game logic - the menu system would still need to be implemented separately (the remaster uses its own, newly created menu system).
+
+## This repository is under a GPL license. Doesn't that mean that the sources for the Evercade version have to be made available?
+
+It doesn't, because I relicensed the relevant code under a non-GPL license for use in the Evercade version.
 
 ## Could RigelEngine run Cosmo's Cosmic Adventure?
 
