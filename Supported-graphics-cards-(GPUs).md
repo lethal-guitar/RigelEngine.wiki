@@ -28,7 +28,7 @@ These are GPUs on which I've personally tested the game. This list is _not_ mean
 * Nvidia
   * 8800 GTS, 512 MB variant (2007)
   * GTX 980 Ti (2015)
-  * GT 710 (2016)
+  * GT 710 1 GB (2016)
   * RTX 2080 Ti (2018)
 
 ### Mobile
